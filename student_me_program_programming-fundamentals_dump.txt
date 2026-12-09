@@ -1,0 +1,546 @@
+https://intra.42.tech/student/me/program/programming-fundamentals
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.[--app-shell-gutter:1.5rem].py-(--app-shell-gutter).[--app-shell-measure:var(--width-4xl)].grid.content-start>
+  <header.flex.h-14.shrink-0.items-center.gap-4.-mt-(--app-shell-gutter).mb-(--app-shell-gutter)>
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.md:flex>
+      <span.sr-only> "Ton campus : Marseille"
+      <svg.lucide.lucide-map-pin.size-4>
+      <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.tabular-nums>
+      <span.sr-only> "Heure locale sur ton campus de Marseille"
+      <svg.lucide.lucide-clock.size-4>
+      <span> "mer. 09 déc. · "
+        <span.text-brand-950.dark:text-white.font-semibold> "18:48:52"
+  <div.flex.flex-col.gap-10>
+    <div.flex.flex-col.gap-2.items-stretch.justify-stretch.flex-nowrap.scroll-mt-6>
+      <div.pb-2>
+        <nav.min-w-0 aria-label="Breadcrumb">
+          <ol.m-0.inline-flex.max-w-full.list-none.items-center.gap-1.rounded-xs.border>
+            <li.shrink-0>
+              <a.hover:underline.text-brand-950.dark:text-white href="/student/home" aria-label="Accueil">
+                <svg.lucide.lucide-house.lucide-home.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+            <li.shrink-0.select-none.text-brand-950.dark:text-white> "/"
+            <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-1000>
+              <span.block.truncate.before:inline-block.before:content-[''].text-brand-950.dark:text-white> "Learn"
+            <li.shrink-0.select-none.text-brand-950.dark:text-white> "/"
+            <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-1000>
+              <a.block.truncate.before:inline-block.before:content-[''].hover:underline.text-brand-950.dark:text-white.active href="/student/me/program"> "Mon programme"
+            <li.shrink-0.select-none.text-brand-950.dark:text-white> "/"
+            <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-10>
+              <span.block.truncate.before:inline-block.before:content-[''].text-black/50.dark:text-white/50> "Programming Fundamentals"
+      <div.flex.flex-row.gap-3.items-start.justify-between.flex-wrap.min-h-12>
+        <div.flex.flex-row.gap-2.items-start.justify-stretch.flex-nowrap.min-w-0.max-sm:flex-wrap>
+          <div.flex.shrink-0>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+          <h1.tracking-tight.font-mono.text-trim.text-4xl.text-brand-950.dark:text-white.min-w-0.wrap-anywhere> "Programming"
+            <span.bg-linear-to-r.from-pink-400.to-purple-300.bg-clip-text.text-transparent> "Fundamentals"
+          <div.flex.h-12.shrink-0.items-center>
+        <div.flex.flex-row.gap-2.items-center.justify-stretch.flex-wrap.min-h-12>
+      <div.flex.flex-row.gap-2.items-center.justify-stretch.flex-wrap.gap-y-3>
+        <span.inline-flex.items-center.whitespace-nowrap.select-none.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border> "Commencé le"
+          <b.font-bold> "10 nov. 2026, 10:24"
+        <span.inline-flex.items-center.whitespace-nowrap.select-none.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border>
+          <span.text-trim> "v1.0.0"
+      <p.text-base.text-brand-900/70.dark:text-white/80.max-w-[74ch].whitespace-pre-line> "In the Programming Fundamentals module, you will master the art of C programming"
+    <div.grid.grid-cols-1.gap-10.lg:grid-cols-[22.5rem_minmax(0,1fr)]>
+      <div.flex.min-w-0.flex-col.gap-10>
+        <section.flex.flex-col.gap-3>
+          <div.flex.flex-row.gap-1.5.items-center.justify-stretch.flex-nowrap>
+            <span.text-base.text-black/60.dark:text-white/60.flex>
+              <svg.lucide.lucide-zap.size-4.5>
+            <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.font-sans.font-bold> "Activités"
+          <div.grid.grid-cols-[repeat(auto-fill,minmax(min(100%,max(18rem,calc(50%_-_1rem))),1fr))].gap-5>
+            <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+              <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+                  <span.text-base.font-semibold.break-words.text-brand-950.dark:text-white>
+                    <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-Libft?moduleId=pr"> "Libft"
+                  <span.text-sm.flex.flex-wrap.items-center.gap-x-3> "Projet"
+                  <span.flex.shrink-0.items-center.gap-1.5.@sm:hidden>
+                    <span.size-2.rounded-full.bg-green-500>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Réussi"
+                <span.flex.shrink-0.items-center.gap-1.5.@max-sm:hidden>
+                  <span.size-2.rounded-full.bg-green-500>
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Réussi"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+              <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+                  <span.text-base.font-semibold.break-words.text-brand-950.dark:text-white>
+                    <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-Printf?moduleId=p"> "Printf"
+                  <span.text-sm.flex.flex-wrap.items-center.gap-x-3> "Projet"
+                  <span.flex.shrink-0.items-center.gap-1.5.@sm:hidden>
+                    <span.size-2.rounded-full.bg-green-500>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Réussi"
+                <span.flex.shrink-0.items-center.gap-1.5.@max-sm:hidden>
+                  <span.size-2.rounded-full.bg-green-500>
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Réussi"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.border.bg-white/4.text-brand-950.dark:text-white.p-4.relative.flex.h-full>
+              <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+                  <span.text-base.font-semibold.break-words.text-brand-950.dark:text-white>
+                    <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-GetNextLine?modul"> "GetNextLine"
+                  <span.text-sm.flex.flex-wrap.items-center.gap-x-3> "Projet"
+                  <span.flex.shrink-0.items-center.gap-1.5.@sm:hidden>
+                    <span.size-2.rounded-full.bg-brand-500>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "En cours"
+                <span.flex.shrink-0.items-center.gap-1.5.@max-sm:hidden>
+                  <span.size-2.rounded-full.bg-brand-500>
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "En cours"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+              <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+                  <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                    <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-Push_Swap?moduleI"> "Push_Swap"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "Projet"
+                <button.inline-flex.items-center.justify-center.aspect-square.select-none.font-medium.uppercase.tracking-wide aria-label="Voir les prérequis" type="button">
+                  <span.text-base.text-black/60.dark:text-white/60.flex>
+                    <svg.lucide.lucide-lock.size-3.5>
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <section.flex.flex-col.gap-3>
+          <div.flex.flex-row.gap-1.5.items-center.justify-stretch.flex-nowrap>
+            <span.text-base.text-black/60.dark:text-white/60.flex>
+              <svg.lucide.lucide-flag.size-4.5>
+            <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.font-sans.font-bold> "Examen"
+          <div.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4>
+            <div.flex.flex-row.gap-2.items-start.justify-between.flex-nowrap>
+              <div.flex.flex-col.gap-0.5.items-stretch.justify-stretch.flex-nowrap.min-w-0>
+                <h3.font-semibold.tracking-tight.font-mono.text-trim.text-base.text-brand-950.dark:text-white> "Exam - Programming Fundamentals"
+                <span.text-xs.text-brand-900/70.dark:text-white/80> "Examen"
+              <div.flex.flex-row.gap-1.items-center.justify-stretch.flex-nowrap.shrink-0>
+                <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                  <span.text-trim> "Inscrit"
+            <div.flex.flex-col.gap-2.items-stretch.justify-stretch.flex-nowrap.mt-auto>
+              <div.shrink-0.border-solid.border-t.border-brand-900/20.dark:border-white/15.w-full role="separator">
+              <div.flex.flex-col.gap-1.5.items-stretch.justify-stretch.flex-nowrap>
+                <span.text-xs.text-brand-900/70.dark:text-white/80.uppercase> "Ta session"
+                <div.flex.flex-row.gap-2.items-start.justify-stretch.flex-nowrap>
+                  <div.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.flex>
+                    <span.text-xs.text-black/60.dark:text-white/60.uppercase.leading-none> "jeu."
+                    <span.font-bold.font-mono.text-[22px].leading-none.tabular-nums> "17"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.uppercase.leading-none> "déc."
+                  <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0>
+                    <span.text-base.font-mono.font-bold> "14:00 – 17:00 "
+                      <span.text-xs.text-brand-900/70.dark:text-white/80> "( 3 heures )"
+                    <span.text-sm.flex.items-center.gap-1.5>
+                      <svg.lucide.lucide-map-pin.size-3.5.shrink-0>
+                      <span.truncate> "C2"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.flex.items-center.gap-1.5>
+                      <svg.lucide.lucide-calendar-days.size-3.5.shrink-0>
+                      <span.truncate> "Clôture le 16 déc., 00:00"
+                  <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Se désinscrire"
+                <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Voir les autres sessions"
+                  <span.justify-center.inline-flex.shrink-0.items-center.-me-0.5>
+                    <svg.lucide.lucide-arrow-right>
+        <section.flex.flex-col.gap-3 aria-label="Compétences">
+          <div.flex.flex-wrap.items-baseline.justify-between.gap-x-4.gap-y-1>
+            <div.flex.flex-row.gap-1.5.items-center.justify-stretch.flex-nowrap>
+              <span.text-base.text-black/60.dark:text-white/60.flex>
+                <svg.lucide.lucide-gem.size-4.5>
+              <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.font-sans.font-bold> "Compétences"
+            <span.text-sm.text-brand-900/70.dark:text-white/80> "10 sur 18 acquises"
+          <div.grid.grid-cols-1.gap-2>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=build-systems%2Fautomated-compilati" aria-label="Automated Compilation, Acquise"> "Automated Compilation"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=programming-idioms%2Fdynamic-memory" aria-label="Dynamic Memory Allocation, Acquise"> "Dynamic Memory Allocation"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=software-engineering%2Flibrary-crea" aria-label="Library Creation, Acquise"> "Library Creation"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=software-engineering%2Flibrary-link" aria-label="Library Linking, Acquise"> "Library Linking"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=data-structures%2Flinked-lists" aria-label="Linked Lists, Acquise"> "Linked Lists"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=programming-idioms%2Fmemory-managem" aria-label="Memory Management & Pointers, Acquise"> "Memory Management & Pointers"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=programming-idioms%2Fstring-parsing" aria-label="String Parsing & Formatting, Acquise"> "String Parsing & Formatting"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Printf"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "4 déc. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "4 déc. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=data-structures%2Fstrings" aria-label="Strings, Acquise"> "Strings"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=programming-idioms%2Ftype-conversio" aria-label="Type Conversion & Representation, Acquise"> "Type Conversion & Representation"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Printf"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "4 déc. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "4 déc. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=programming-idioms%2Fvariadic-funct" aria-label="Variadic Functions, Acquise"> "Variadic Functions"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Printf"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "4 déc. 2026"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "4 déc. 2026"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=programming-idioms%2Fbuffered-i%2Fo" aria-label="Buffered I/O, En cours"> "Buffered I/O"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec GetNextLine"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "En cours"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "En cours"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                    <a href="/student/me/skills?skill=programming-idioms%2Fstate-manageme" aria-label="State Management in Functions, En cours"> "State Management in Functions"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec GetNextLine"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "En cours"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "En cours"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                    <a href="/student/me/skills?skill=algorithms%2Falgorithmic-strategy" aria-label="Algorithmic Strategy, À gagner"> "Algorithmic Strategy"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Push_Swap"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "À gagner"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "À gagner"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                    <a href="/student/me/skills?skill=programming-idioms%2Fcommand-line-a" aria-label="Command-Line Argument Parsing, À gagner"> "Command-Line Argument Parsing"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Push_Swap"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "À gagner"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "À gagner"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                    <a href="/student/me/skills?skill=algorithms%2Fcomplexity-analysis" aria-label="Complexity Analysis, À gagner"> "Complexity Analysis"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Push_Swap"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "À gagner"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "À gagner"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                    <a href="/student/me/skills?skill=programming-paradigms%2Fimperative-" aria-label="Imperative Programming, À gagner"> "Imperative Programming"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Push_Swap"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "À gagner"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "À gagner"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                    <a href="/student/me/skills?skill=algorithms%2Fsorting" aria-label="Sorting, À gagner"> "Sorting"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Push_Swap"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "À gagner"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "À gagner"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+            <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.items-center.gap-4>
+                <span.geodesic-badge.shrink-0>
+                  <svg>
+                <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                  <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                    <a href="/student/me/skills?skill=data-structures%2Fstacks" aria-label="Stacks, À gagner"> "Stacks"
+                  <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Push_Swap"
+                  <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "À gagner"
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "À gagner"
+                <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                  <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+      <section.flex.min-w-0.flex-col.gap-3.lg:col-start-1.lg:row-start-1>
+        <div.flex.flex-row.gap-1.5.items-center.justify-stretch.flex-nowrap>
+          <span.text-base.text-black/60.dark:text-white/60.flex>
+            <svg.lucide.lucide-route.size-4.5>
+          <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.font-sans.font-bold> "Conditions de validation"
+        <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+          <div.flex.flex-col.gap-2.border-b.border-brand-900/20.p-6.dark:border-white/15>
+            <p.text-xs.text-brand-900/70.dark:text-white/80.flex.items-center.gap-2.uppercase>
+              <span.flex-1.font-semibold> "Toutes les conditions suivantes"
+              <span.font-mono.font-medium> "2/5 validés"
+            <div.group/progress.w-full data-state="loading">
+              <div.relative.w-full.overflow-x-clip.rounded-full.bg-black/3.dark:bg-white/4.h-1 role="progressbar" aria-label="2 sur 5 validées" data-state="loading">
+                <div.h-full.rounded-full.bg-(--c-solid).group-data-[state=indeterminate]/progress:w-2/5.group-data-[state=indeterminate]/progress:animate-progress-indeterminate data-state="loading">
+          <div.p-6>
+            <ol.@container.relative.list-none>
+              <svg.pointer-events-none.absolute.left-0.top-0.overflow-visible>
+              <span.absolute.z-10.grid.h-5.min-w-5.-translate-x-1/2.-translate-y-1/2.place-items-center> "AND"
+              <li.contents>
+                <a.group/step.absolute.right-0.flex.-translate-y-1/2.items-center.rounded-sm.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-Libft?moduleId=pr" aria-label="Libft, Validé">
+                  <span.relative.grid.shrink-0.place-items-center.transition-[scale,filter].duration-150.group-hover/step:scale-110.group-hover/step:drop-shadow-[0_0_6px_rgb(171_159_248/0.8)]>
+                    <span.geodesic-badge>
+                      <svg>
+                  <span.shrink-0.border-t.border-dashed.border-brand-900/25.transition-colors.group-hover/step:border-white/50.group-data-echo/step:border-white/50.dark:border-white/25>
+                  <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).inset-ring-[0.5px]>
+                    <span.size-1.5.shrink-0.rounded-full.bg-green-500>
+                    <span.min-w-0.truncate.font-mono.text-xs.text-brand-950/90.dark:text-white/90> "Libft"
+              <li.contents>
+                <a.group/step.absolute.right-0.flex.-translate-y-1/2.items-center.rounded-sm.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-Printf?moduleId=p" aria-label="Printf, Validé">
+                  <span.relative.grid.shrink-0.place-items-center.transition-[scale,filter].duration-150.group-hover/step:scale-110.group-hover/step:drop-shadow-[0_0_6px_rgb(171_159_248/0.8)]>
+                    <span.geodesic-badge>
+                      <svg>
+                  <span.shrink-0.border-t.border-dashed.border-brand-900/25.transition-colors.group-hover/step:border-white/50.group-data-echo/step:border-white/50.dark:border-white/25>
+                  <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).inset-ring-[0.5px]>
+                    <span.size-1.5.shrink-0.rounded-full.bg-green-500>
+                    <span.min-w-0.truncate.font-mono.text-xs.text-brand-950/90.dark:text-white/90> "Printf"
+              <li.contents>
+                <a.group/step.absolute.right-0.flex.-translate-y-1/2.items-center.rounded-sm.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-GetNextLine?modul" aria-label="GetNextLine, En cours">
+                  <span.relative.grid.shrink-0.place-items-center.transition-[scale,filter].duration-150.group-hover/step:scale-110.group-hover/step:drop-shadow-[0_0_6px_rgb(171_159_248/0.8)]>
+                    <span.geodesic-badge>
+                      <svg>
+                  <span.shrink-0.border-t.border-dashed.border-brand-900/25.transition-colors.group-hover/step:border-white/50.group-data-echo/step:border-white/50.dark:border-white/25>
+                  <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).inset-ring-[0.5px]>
+                    <span.size-1.5.shrink-0.rounded-full.bg-pink-400>
+                    <span.min-w-0.truncate.font-mono.text-xs.text-brand-950/90.dark:text-white/90> "GetNextLine"
+              <li.contents>
+                <a.group/step.absolute.right-0.flex.-translate-y-1/2.items-center.rounded-sm.focus-visible:outline-none href="/student/me/projects/Common_Core-Project-C-Push_Swap?moduleI" aria-label="Push_Swap, Verrouillé">
+                  <span.relative.grid.shrink-0.place-items-center.transition-[scale,filter].duration-150.group-hover/step:scale-110.group-hover/step:drop-shadow-[0_0_6px_rgb(171_159_248/0.8)]>
+                    <span.geodesic-badge>
+                      <svg>
+                  <span.shrink-0.border-t.border-dashed.border-brand-900/25.transition-colors.group-hover/step:border-white/50.group-data-echo/step:border-white/50.dark:border-white/25>
+                  <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).inset-ring-[0.5px]>
+                    <span.size-1.5.shrink-0.rounded-full.bg-brand-900/30.dark:bg-white/35>
+                    <span.min-w-0.truncate.font-mono.text-xs.text-brand-950/90.dark:text-white/90> "Push_Swap"
+              <li.contents>
+                <a.group/step.absolute.right-0.flex.-translate-y-1/2.items-center.rounded-sm.focus-visible:outline-none href="/student/me/exams?exam=exam---programming-fundamentals" aria-label="Exam - Programming Fundamentals, Disponible">
+                  <span.relative.grid.shrink-0.place-items-center.transition-[scale,filter].duration-150.group-hover/step:scale-110.group-hover/step:drop-shadow-[0_0_6px_rgb(171_159_248/0.8)]>
+                    <span.geodesic-badge>
+                      <svg>
+                  <span.shrink-0.border-t.border-dashed.border-brand-900/25.transition-colors.group-hover/step:border-white/50.group-data-echo/step:border-white/50.dark:border-white/25>
+                  <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).inset-ring-[0.5px]>
+                    <span.size-1.5.shrink-0.rounded-full.bg-purple-400>
+                    <span.min-w-0.truncate.font-mono.text-xs.text-brand-950/90.dark:text-white/90> "Exam - Programming Fundamentals"
+
+--- TEXTE ---
+Ton campus : Marseille
+Marseille
+Heure locale sur ton campus de Marseille
+mer. 09 déc. · 18:48:52
+/
+Learn
+/
+Mon programme
+/
+Programming Fundamentals
+PROGRAMMING FUNDAMENTALS
+COMMENCÉ LE
+10 NOV. 2026, 10:24
+V1.0.0
+
+In the Programming Fundamentals module, you will master the art of C programming from the ground up, learning to build your own tools and libraries while understanding how memory really works. You will explore string manipulation, dynamic allocation, file I/O, and algorithmic problem-solving, developing the foundational skills that every great programmer needs. By the end, you will think like a computer and write code that is both elegant and efficient.
+
+ACTIVITÉS
+Libft
+Projet
+RÉUSSI
+Printf
+Projet
+RÉUSSI
+GetNextLine
+Projet
+EN COURS
+Push_Swap
+Projet
+EXAMEN
+EXAM - PROGRAMMING FUNDAMENTALS
+Examen
+Inscrit
+TA SESSION
+JEU.
+17
+DÉC.
+14:00 – 17:00 (3 heures)
+C2
+Clôture le 16 déc., 00:00
+SE DÉSINSCRIRE
+VOIR LES AUTRES SESSIONS
+COMPÉTENCES
+10 sur 18 acquises
+Automated Compilation
+Avec Libft
+21 NOV. 2026
+Dynamic Memory Allocation
+Avec Libft
+21 NOV. 2026
+Library Creation
+Avec Libft
+21 NOV. 2026
+Library Linking
+Avec Libft
+21 NOV. 2026
+Linked Lists
+Avec Libft
+21 NOV. 2026
+Memory Management & Pointers
+Avec Libft
+21 NOV. 2026
+String Parsing & Formatting
+Avec Printf
+4 DÉC. 2026
+Strings
+Avec Libft
+21 NOV. 2026
+Type Conversion & Representation
+Avec Printf
+4 DÉC. 2026
+Variadic Functions
+Avec Printf
+4 DÉC. 2026
+Buffered I/O
+Avec GetNextLine
+EN COURS
+State Management in Functions
+Avec GetNextLine
+EN COURS
+Algorithmic Strategy
+Avec Push_Swap
+À GAGNER
+Command-Line Argument Parsing
+Avec Push_Swap
+À GAGNER
+Complexity Analysis
+Avec Push_Swap
+À GAGNER
+Imperative Programming
+Avec Push_Swap
+À GAGNER
+Sorting
+Avec Push_Swap
+À GAGNER
+Stacks
+Avec Push_Swap
+À GAGNER
+CONDITIONS DE VALIDATION
+
+TOUTES LES CONDITIONS SUIVANTES
+2/5 VALIDÉS
+
+AND
+Libft
+Printf
+GetNextLine
+Push_Swap
+Exam - Programming Fundamentals

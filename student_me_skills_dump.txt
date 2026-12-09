@@ -1,0 +1,1106 @@
+https://intra.42.tech/student/me/skills
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.[--app-shell-gutter:1.5rem].py-(--app-shell-gutter).[--app-shell-measure:var(--width-4xl)].grid.content-start>
+  <header.flex.h-14.shrink-0.items-center.gap-4.-mt-(--app-shell-gutter).mb-(--app-shell-gutter)>
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.md:flex>
+      <span.sr-only> "Ton campus : Marseille"
+      <svg.lucide.lucide-map-pin.size-4>
+      <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.tabular-nums>
+      <span.sr-only> "Heure locale sur ton campus de Marseille"
+      <svg.lucide.lucide-clock.size-4>
+      <span> "mer. 09 déc. · "
+        <span.text-brand-950.dark:text-white.font-semibold> "18:48:32"
+  <div.flex.flex-col.gap-10>
+    <div.flex.flex-col.gap-2.items-stretch.justify-stretch.flex-nowrap.scroll-mt-6>
+      <div.pb-2>
+        <nav.min-w-0 aria-label="Breadcrumb">
+          <ol.m-0.inline-flex.max-w-full.list-none.items-center.gap-1.rounded-xs.border>
+            <li.shrink-0>
+              <a.hover:underline.text-brand-950.dark:text-white href="/student/home" aria-label="Accueil">
+                <svg.lucide.lucide-house.lucide-home.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+            <li.shrink-0.select-none.text-brand-950.dark:text-white> "/"
+            <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-1000>
+              <a.block.truncate.before:inline-block.before:content-[''].hover:underline.text-brand-950.dark:text-white.active href="/student/me"> "Mon profil"
+            <li.shrink-0.select-none.text-brand-950.dark:text-white> "/"
+            <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-10>
+              <span.block.truncate.before:inline-block.before:content-[''].text-black/50.dark:text-white/50> "Compétences"
+      <div.flex.flex-row.gap-3.items-start.justify-between.flex-wrap.min-h-12>
+        <div.flex.flex-row.gap-2.items-start.justify-stretch.flex-nowrap.min-w-0.max-sm:flex-wrap>
+          <div.flex.shrink-0>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+          <h1.tracking-tight.font-mono.text-trim.text-4xl.text-brand-950.dark:text-white.min-w-0.wrap-anywhere> "Mes"
+            <span.bg-linear-to-r.from-pink-400.to-purple-300.bg-clip-text.text-transparent> "compétences"
+      <div.flex.flex-row.gap-2.items-center.justify-stretch.flex-wrap.gap-y-3>
+        <span.inline-flex.items-center.whitespace-nowrap.select-none.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border>
+          <span.text-trim> "39 acquises"
+        <span.inline-flex.items-center.select-none.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border.forced-colors:border-[CanvasText]>
+          <span.text-trim> "Dernière : String Parsing & Formatting, le 4 déc. 2026"
+      <p.text-sm.text-brand-900/70.dark:text-white/80> "Ce que vous avez gagné, avec le projet ou l'examen qui l'a donné, et ce qu'il re"
+    <div.grid.items-start.gap-10.min-[88rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]>
+      <section.min-w-0 aria-label="Compétences">
+        <div.data-[orientation=vertical]:flex.flex.flex-col.gap-4>
+          <div.relative.flex.data-[orientation=horizontal]:border-b.data-[orientation=vertical]:flex-col.data-[orientation=vertical]:border-e.border-brand-900/20.dark:border-white/15.gap-2 role="tablist" aria-label="Afficher">
+            <div.z-0.box-border.[--indicator-duration:var(--duration-normal)].motion-reduce:[--indicator-duration:0s].data-[orientation=horizontal]:[--tabs-top:0px].data-[orientation=horizontal]:[--tabs-height:100%].data-[orientation=vertical]:[--tabs-left:0px].data-[orientation=vertical]:[--tabs-width:100%]>
+            <button.relative.z-1.cursor-pointer.text-center.font-medium.whitespace-nowrap.select-none.data-[orientation=vertical]:text-start role="tab" type="button"> "Toutes (340)"
+            <button.relative.z-1.cursor-pointer.text-center.font-medium.whitespace-nowrap.select-none.data-[orientation=vertical]:text-start role="tab" type="button"> "Acquises (39)"
+            <button.relative.z-1.cursor-pointer.text-center.font-medium.whitespace-nowrap.select-none.data-[orientation=vertical]:text-start role="tab" type="button"> "En cours (2)"
+            <button.relative.z-1.cursor-pointer.text-center.font-medium.whitespace-nowrap.select-none.data-[orientation=vertical]:text-start role="tab" type="button"> "À gagner (299)"
+          <div.rounded-xs.data-[orientation=horizontal]:mt-3.data-[orientation=vertical]:ms-4.data-[orientation=vertical]:min-w-0.data-[orientation=vertical]:flex-1.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500 role="tabpanel" data-state="open">
+            <div.flex.flex-col.gap-3>
+              <div.relative.flex.w-full.flex-col.gap-1.5 role="group">
+                <label.inline-flex.items-center.font-medium.select-none.text-trim.text-brand-900/70.dark:text-white/80.data-disabled:opacity-60>
+                  <span> "Rechercher une compétence"
+                <div.group/input.relative.rounded-input.border.outline-none.text-brand-950.dark:text-white.transition-[color,box-shadow,border-color]>
+                  <span.inline-flex.shrink-0.items-center.justify-center.text-black/50.dark:text-white/50>
+                    <svg.lucide.lucide-search.size-4>
+                  <input.w-full.flex-1.min-w-0.appearance-none.border-0.bg-transparent.p-0.m-0 type="search">
+              <div.flex.flex-col.gap-2>
+                <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.pt-3> "Acquises (39)"
+                <div.flex.flex-col.border.text-brand-950.border-brand-900/20.dark:text-white.p-4.group>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "String Parsing & Formatting"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Printf"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "4 déc. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "4 déc. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Type Conversion & Representation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Printf"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "4 déc. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "4 déc. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Variadic Functions"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Printf"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "4 déc. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "4 déc. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Automated Compilation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Linked Lists"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Strings"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Dynamic Memory Allocation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Memory Management & Pointers"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Library Creation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Library Linking"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Libft"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "21 nov. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "21 nov. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Use function Pointers"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Function Pointers"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "22 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "22 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Send and receive information to and from a program using processus arguments (ar"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C System Interface"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "20 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "20 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand and use strings"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C strings"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "20 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "20 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand the concept of heap, and perform dynamic memory allocation and deallo"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Memory Management"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "18 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "18 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand and use arrays"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Pointers"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "3 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "3 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand the concept of memory address, and use pointers, the referencing (&) "
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Pointers"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "3 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "3 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Express repetitions of the execution flow with recursion"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Algorithmics Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "1 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "1 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Pass parameters and return values"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Algorithmics Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "1 oct. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "1 oct. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Use the write system call"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Characters Arithmetics"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "30 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "30 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Define functions by defining their arguments and return types"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Express branching of the execution flow with conditional statements"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Express repetitions of the execution flow with loops"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand the concept of constants"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand the concept of variables"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand the fundamentals of compilation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand the primitive data types"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Use of the basic arithmetic and comparison operators"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Use the syntax and semantics fundamentals"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Use the find and grep commands to locate specific resources by using basic regul"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Shell searching and finding"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "29 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "29 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand and populate the .gitignore file"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Git Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand and use fundamental Git commands"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Git Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand standard input/output operations"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Git Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Create and add content to a simple file on the file system"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Shell Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Create and use symbolic links"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Shell Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Create, remove, rename, copy, and move files and directories"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Shell Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Run basic shell commands such as 'ls' and 'cd', and their most common options"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Shell Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Understand file attributes and ownership"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Shell Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Use 'chmod' to set file permissions"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Shell Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Generate and use SSH key pairs"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec C Project Tutorial"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.sm:hidden> "28 sept. 2026"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.hidden> "28 sept. 2026"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.pt-3> "En cours (2)"
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "Buffered I/O"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec GetNextLine"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-950.dark:*:text-white>
+                        <button type="button"> "State Management in Functions"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec GetNextLine"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide.pt-3> "À gagner (299)"
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "2D Rendering"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Nibbler, A_maze_ing ou Pacman"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "3D Rendering Algorithms"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec DoomNukem, Bomberman, HumanGL ou Swifty_proteins"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "3D Transformation & Animation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec HumanGL"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Abstract Classes"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec DataDeck"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Active Listening"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec ft_resume"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Add Parallax Scrolling effect to your page"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Discovery web 1x2"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Advanced Network Engineering"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Badass"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Advanced Packet Crafting & Analysis"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec ft_nmap, ft_ping ou ft_traceroute"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Advanced Routing Protocols"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Badass"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Advanced Terminal Control"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec ft_select"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Agentic Pipelines"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Agent Smith"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Algorithmic Strategy"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Push_Swap"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Anonymous Functions"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec FuncMage"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "API Design"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Ft_transcendance"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "API Integration"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Swifty_companion, Swifty_proteins, Hypertube ou call_me_maybe"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Application Binary Interface Compliance"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec libasm"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Application Database Architecture"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Music_room, ft_hangouts ou Matcha"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Application Database Integration"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Music_room, ft_hangouts ou Matcha"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Application Packaging & Deployment"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Fix_me, Swingy, Pacman ou Ft_transcendance"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Application Security"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Ft_transcendance"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Applied Linear Algebra"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec matrix"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Apply CSS styles to a web page to modify its appearance"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Discovery web 1x0"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Assembly Language Programming"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec libasm"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Associative Arrays"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Data Quest"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Asynchronous Programming"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec The Answer Protocol, tree_nity ou Ft_transcendance"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Automation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Born2beRoot"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Autonomous Agent Design"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Zappy ou Learn2Slither"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Back-End Development"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Ft_transcendance"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Background Service Engineering"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Matt_daemon, Taskmaster ou ft_Shield"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Basic Data Types"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Growing Code"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Being able to demonstrate your programming proficiency within the context of the"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Exam - Piscine 02"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Binary Obfuscation & Packing"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Pestilence, famine ou woody_woodpacker"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Chain of Thought"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Agent Smith"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "Chunking Strategy"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec RAG against the machine"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <div.flex.items-center.gap-4>
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-0.5>
+                      <div.*:text-start.*:font-semibold.*:break-words.*:after:absolute.*:after:inset-0.*:focus-visible:outline-none.*:text-brand-900/70.dark:*:text-white/80>
+                        <button type="button"> "CI/CD & Deployment Automation"
+                      <span.text-sm.text-brand-900/70.dark:text-white/80> "Avec Inception_of_things"
+                    <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+                      <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+                <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+
+--- TEXTE ---
+Ton campus : Marseille
+Marseille
+Heure locale sur ton campus de Marseille
+mer. 09 déc. · 18:48:32
+/
+Mon profil
+/
+Compétences
+MES COMPÉTENCES
+39 ACQUISES
+DERNIÈRE : STRING PARSING & FORMATTING, LE 4 DÉC. 2026
+
+Ce que vous avez gagné, avec le projet ou l'examen qui l'a donné, et ce qu'il reste à gagner.
+
+Toutes (340)
+Acquises (39)
+En cours (2)
+À gagner (299)
+Rechercher une compétence
+
+ACQUISES (39)
+
+String Parsing & Formatting
+Avec Printf
+4 DÉC. 2026
+Type Conversion & Representation
+Avec Printf
+4 DÉC. 2026
+Variadic Functions
+Avec Printf
+4 DÉC. 2026
+Automated Compilation
+Avec Libft
+21 NOV. 2026
+Linked Lists
+Avec Libft
+21 NOV. 2026
+Strings
+Avec Libft
+21 NOV. 2026
+Dynamic Memory Allocation
+Avec Libft
+21 NOV. 2026
+Memory Management & Pointers
+Avec Libft
+21 NOV. 2026
+Library Creation
+Avec Libft
+21 NOV. 2026
+Library Linking
+Avec Libft
+21 NOV. 2026
+Use function Pointers
+Avec C Function Pointers
+22 OCT. 2026
+Send and receive information to and from a program using processus arguments (argc/argv) and return status ($?)
+Avec C System Interface
+20 OCT. 2026
+Understand and use strings
+Avec C strings
+20 OCT. 2026
+Understand the concept of heap, and perform dynamic memory allocation and deallocation
+Avec C Memory Management
+18 OCT. 2026
+Understand and use arrays
+Avec C Pointers
+3 OCT. 2026
+Understand the concept of memory address, and use pointers, the referencing (&) and dereferencing (*) operators
+Avec C Pointers
+3 OCT. 2026
+Express repetitions of the execution flow with recursion
+Avec C Algorithmics Fundamentals
+1 OCT. 2026
+Pass parameters and return values
+Avec C Algorithmics Fundamentals
+1 OCT. 2026
+Use the write system call
+Avec C Characters Arithmetics
+30 SEPT. 2026
+Define functions by defining their arguments and return types
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Express branching of the execution flow with conditional statements
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Express repetitions of the execution flow with loops
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Understand the concept of constants
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Understand the concept of variables
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Understand the fundamentals of compilation
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Understand the primitive data types
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Use of the basic arithmetic and comparison operators
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Use the syntax and semantics fundamentals
+Avec C Programming Fundamentals
+29 SEPT. 2026
+Use the find and grep commands to locate specific resources by using basic regular expressions
+Avec Shell searching and finding
+29 SEPT. 2026
+Understand and populate the .gitignore file
+Avec Git Fundamentals
+28 SEPT. 2026
+Understand and use fundamental Git commands
+Avec Git Fundamentals
+28 SEPT. 2026
+Understand standard input/output operations
+Avec Git Fundamentals
+28 SEPT. 2026
+Create and add content to a simple file on the file system
+Avec Shell Fundamentals
+28 SEPT. 2026
+Create and use symbolic links
+Avec Shell Fundamentals
+28 SEPT. 2026
+Create, remove, rename, copy, and move files and directories
+Avec Shell Fundamentals
+28 SEPT. 2026
+Run basic shell commands such as 'ls' and 'cd', and their most common options
+Avec Shell Fundamentals
+28 SEPT. 2026
+Understand file attributes and ownership
+Avec Shell Fundamentals
+28 SEPT. 2026
+Use 'chmod' to set file permissions
+Avec Shell Fundamentals
+28 SEPT. 2026
+Generate and use SSH key pairs
+Avec C Project Tutorial
+28 SEPT. 2026
+
+EN COURS (2)
+
+Buffered I/O
+Avec GetNextLine
+State Management in Functions
+Avec GetNextLine
+
+À GAGNER (299)
+
+2D Rendering
+Avec Nibbler, A_maze_ing ou Pacman
+3D Rendering Algorithms
+Avec DoomNukem, Bomberman, HumanGL ou Swifty_proteins
+3D Transformation & Animation
+Avec HumanGL
+Abstract Classes
+Avec DataDeck
+Active Listening
+Avec ft_resume
+Add Parallax Scrolling effect to your page
+Avec Discovery web 1x2
+Advanced Network Engineering
+Avec Badass
+Advanced Packet Crafting & Analysis
+Avec ft_nmap, ft_ping ou ft_traceroute
+Advanced Routing Protocols
+Avec Badass
+Advanced Terminal Control
+Avec ft_select
+Agentic Pipelines
+Avec Agent Smith
+Algorithmic Strategy
+Avec Push_Swap
+Anonymous Functions
+Avec FuncMage
+API Design
+Avec Ft_transcendance
+API Integration
+Avec Swifty_companion, Swifty_proteins, Hypertube ou call_me_maybe
+Application Binary Interface Compliance
+Avec libasm
+Application Database Architecture
+Avec Music_room, ft_hangouts ou Matcha
+Application Database Integration
+Avec Music_room, ft_hangouts ou Matcha
+Application Packaging & Deployment
+Avec Fix_me, Swingy, Pacman ou Ft_transcendance
+Application Security
+Avec Ft_transcendance
+Applied Linear Algebra
+Avec matrix
+Apply CSS styles to a web page to modify its appearance
+Avec Discovery web 1x0
+Assembly Language Programming
+Avec libasm
+Associative Arrays
+Avec Data Quest
+Asynchronous Programming
+Avec The Answer Protocol, tree_nity ou Ft_transcendance
+Automation
+Avec Born2beRoot
+Autonomous Agent Design
+Avec Zappy ou Le

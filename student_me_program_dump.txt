@@ -1,0 +1,182 @@
+https://intra.42.tech/student/me/program
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.[--app-shell-gutter:1.5rem].py-(--app-shell-gutter).[--app-shell-measure:var(--width-4xl)].grid.content-start>
+  <header.flex.h-14.shrink-0.items-center.gap-4.-mt-(--app-shell-gutter).mb-(--app-shell-gutter)>
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.md:flex>
+      <span.sr-only> "Ton campus : Marseille"
+      <svg.lucide.lucide-map-pin.size-4>
+      <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.tabular-nums>
+      <span.sr-only> "Heure locale sur ton campus de Marseille"
+      <svg.lucide.lucide-clock.size-4>
+      <span> "mer. 09 déc. · "
+        <span.text-brand-950.dark:text-white.font-semibold> "18:48:40"
+  <div.flex.flex-col.gap-10>
+    <div.flex.flex-col.gap-2.items-stretch.justify-stretch.flex-nowrap.scroll-mt-6>
+      <div.pb-2>
+        <nav.min-w-0 aria-label="Breadcrumb">
+          <ol.m-0.inline-flex.max-w-full.list-none.items-center.gap-1.rounded-xs.border>
+            <li.shrink-0>
+              <a.hover:underline.text-brand-950.dark:text-white href="/student/home" aria-label="Accueil">
+                <svg.lucide.lucide-house.lucide-home.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+            <li.shrink-0.select-none.text-brand-950.dark:text-white> "/"
+            <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-1000>
+              <span.block.truncate.before:inline-block.before:content-[''].text-brand-950.dark:text-white> "Learn"
+            <li.shrink-0.select-none.text-brand-950.dark:text-white> "/"
+            <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-10>
+              <span.block.truncate.before:inline-block.before:content-[''].text-black/50.dark:text-white/50> "Mon programme"
+      <div.flex.flex-row.gap-3.items-start.justify-between.flex-wrap.min-h-12>
+        <div.flex.flex-row.gap-2.items-start.justify-stretch.flex-nowrap.min-w-0.max-sm:flex-wrap>
+          <h1.tracking-tight.font-mono.text-trim.text-4xl.text-brand-950.dark:text-white.min-w-0.wrap-anywhere> "Common"
+            <span.bg-linear-to-r.from-pink-400.to-purple-300.bg-clip-text.text-transparent> "core"
+          <div.flex.h-12.shrink-0.items-center>
+      <div.flex.flex-row.gap-2.items-center.justify-stretch.flex-wrap.gap-y-3>
+        <span.inline-flex.items-center.whitespace-nowrap.select-none.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border> "Commencé le"
+          <b.font-bold> "8 nov. 2026"
+        <span.inline-flex.items-center.whitespace-nowrap.select-none.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border data-state="closed"> "programme"
+          <b.font-bold> "v1.0.0"
+      <p.text-sm.text-brand-900/70.dark:text-white/80> "Ton programme, module par module. Chacun est un ensemble de compétences que tu a"
+    <section.flex.flex-col.gap-3>
+      <div.flex.flex-row.gap-1.5.items-center.justify-stretch.flex-nowrap>
+        <span.text-base.text-black/60.dark:text-white/60.flex>
+          <svg.lucide.lucide-orbit.size-4.5>
+        <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.font-sans.font-bold> "Modules"
+      <div.grid.grid-cols-[repeat(auto-fill,minmax(min(100%,max(18rem,calc(50%_-_1rem))),1fr))].gap-5>
+        <div.border.isolate.border-transparent.bg-white/4.text-brand-950.dark:text-white.before:absolute.before:-inset-px>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-950.dark:text-white>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/programming-fundamentals"> "Programming Fundamentals"
+              <span.text-sm.flex.flex-wrap.items-center.gap-x-3> "5 activités"
+                <span.font-mono.text-xs> "v1.0.0"
+              <span.flex.shrink-0.items-center.gap-1.5.@sm:hidden>
+                <span.size-2.rounded-full.bg-pink-400>
+                <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "En cours"
+            <span.flex.shrink-0.items-center.gap-1.5.@max-sm:hidden>
+              <span.size-2.rounded-full.bg-pink-400>
+              <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "En cours"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/systems-and-networks-administration"> "Systems And Networks Administration"
+              <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "4 activités"
+                <span.font-mono.text-xs> "v1.0.0"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/object-oriented-programming"> "Object Oriented Programming"
+              <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "14 activités"
+                <span.font-mono.text-xs> "v1.0.0"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/algorithmics"> "Algorithmics"
+              <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "3 activités"
+                <span.font-mono.text-xs> "v1.0.0"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/artificial-intelligence"> "Artificial intelligence"
+              <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "3 activités"
+                <span.font-mono.text-xs> "v1.0.0"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/system-and-network-programming"> "System and Network Programming"
+              <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "4 activités"
+                <span.font-mono.text-xs> "v1.0.1"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/web-programming"> "Web Programming"
+              <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "1 activité"
+                <span.font-mono.text-xs> "v1.0.0"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+        <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.relative>
+          <div.flex.flex-row.gap-4.items-center.justify-stretch.flex-nowrap.@container.flex-1>
+            <span.geodesic-badge.shrink-0>
+              <svg>
+            <div.flex.flex-col.gap-1.items-stretch.justify-stretch.flex-nowrap.min-w-0.flex-1>
+              <span.text-base.font-semibold.break-words.text-brand-900/70.dark:text-white/80>
+                <a.after:absolute.after:inset-0.focus-visible:outline-none href="/student/me/program/experience-pro-introduction"> "Introduction to Professional Experiences"
+              <span.text-sm.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-3> "1 activité"
+                <span.font-mono.text-xs> "v1.0.0"
+            <span.text-base.text-brand-900/70.dark:text-white/80.flex.shrink-0>
+              <svg.lucide.lucide-chevron-right.size-5.transition-transform.group-hover:translate-x-0.5.rtl:-scale-x-100>
+
+--- TEXTE ---
+Ton campus : Marseille
+Marseille
+Heure locale sur ton campus de Marseille
+mer. 09 déc. · 18:48:40
+/
+Learn
+/
+Mon programme
+COMMON CORE
+COMMENCÉ LE
+8 NOV. 2026
+PROGRAMME
+V1.0.0
+
+Ton programme, module par module. Chacun est un ensemble de compétences que tu acquiers en terminant ses activités.
+
+MODULES
+Programming Fundamentals
+v1.0.0
+5 activités
+EN COURS
+Systems And Networks Administration
+v1.0.0
+4 activités
+Object Oriented Programming
+v1.0.0
+14 activités
+Algorithmics
+v1.0.0
+3 activités
+Artificial intelligence
+v1.0.0
+3 activités
+System and Network Programming
+v1.0.1
+4 activités
+Web Programming
+v1.0.0
+1 activité
+Introduction to Professional Experiences
+v1.0.0
+1 activité

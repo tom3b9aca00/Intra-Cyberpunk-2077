@@ -1,0 +1,264 @@
+https://intra.42.tech/student/me
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.[--app-shell-gutter:1.5rem].py-(--app-shell-gutter).[--app-shell-measure:var(--width-4xl)].grid.content-start>
+  <div.flex.flex-col.gap-6>
+    <div.flex.flex-col.gap-6>
+      <div.animate-enter>
+        <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+          <div.flex.flex-col.gap-4.p-6.@4xl:flex-row.@4xl:gap-10>
+            <div.relative.z-[1].flex.min-w-0.flex-1.flex-col.justify-center.gap-4>
+              <div.flex.items-center.gap-4>
+                <div.relative.inline-flex.shrink-0.items-center.justify-center.overflow-hidden.select-none.bg-brand-900/6>
+                  <svg.absolute.size-0>
+                  <img.size-full.object-cover data-state="visible">
+                  <span.flex.items-center.justify-center.font-medium.leading-none data-state="hidden"> "T"
+                <div.flex.min-w-0.flex-1.flex-col.gap-1>
+                  <h1.tracking-tight.text-trim.text-4xl.text-brand-950.dark:text-white.break-words.font-sans.font-bold>
+                    <span.bg-linear-to-r.from-pink-300.to-purple-300.bg-clip-text.text-transparent> "tommilli"
+                  <p.text-lg.text-brand-900/70.dark:text-white/80> "Tom Milliard"
+                <div.self-start>
+              <span.text-base.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-5.gap-y-2>
+                <span.flex.items-center.gap-1.5.font-mono.text-xs.font-medium.uppercase.tracking-wide> "Marseille"
+                  <svg.lucide.lucide-building2.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <a.flex.items-center.gap-1.5.font-mono.text-xs.font-medium.uppercase.tracking-wide href="/student/me/program"> "Common core"
+                  <svg.lucide.lucide-package.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+              <div.flex.flex-wrap.items-center.gap-2>
+                <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Modifier le profil"
+                  <span.justify-center.inline-flex.shrink-0.items-center.-ms-1>
+                    <svg.lucide.lucide-pencil.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Aperçu"
+                  <span.justify-center.inline-flex.shrink-0.items-center.-ms-1>
+                    <svg.lucide.lucide-eye.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+            <div.relative.-mx-6.-mb-6.h-60.shrink-0.[--planet-drop:0.75rem].[--planet-end:-60px].[--planet:13rem]>
+              <span.geodesic-badge.absolute.end-(--planet-end).top-[calc(50%+var(--planet-drop))].-translate-y-1/2>
+                <svg>
+      <div.grid.items-start.gap-6.lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]>
+        <section.flex.min-w-0.flex-col.gap-6>
+          <div.group/block.relative.isolate.flex.flex-col.motion-safe:transition-opacity.motion-safe:duration-200>
+            <span.pointer-events-none.absolute.-inset-2.-z-10.rounded-[calc(var(--radius-card)+0.5rem)].motion-safe:transition-[background-color,opacity].motion-safe:duration-200.opacity-0>
+            <button.absolute.start-1/2.-top-4.z-10.flex.h-4.w-9.-translate-x-1/2 role="button" aria-label="Déplacer En cours" type="button">
+              <svg.lucide.lucide-grip-horizontal.shrink-0.[&_*]:[vector-effect:non-scaling-stroke].size-3.5>
+            <div.flex.min-h-8.items-center.gap-2.pb-3>
+              <span.flex.text-(--color-text-secondary)>
+                <svg.lucide.lucide-folder-open.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+              <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.min-w-0.flex-1.break-words> "En cours"
+              <div.flex.cursor-default.items-center.gap-1.motion-safe:transition-opacity.motion-safe:duration-200.pointer-events-none.opacity-0>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Monter En cours" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-up.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Descendre En cours" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-down.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Déplacer En cours dans la colonne latérale" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-left-right.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+            <div.flex.flex-col.gap-3>
+              <div.grid.grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))].gap-3>
+                <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.flex>
+                  <a.group.relative.-mx-1.5.-my-1.flex.items-center.gap-1.5.rounded-sm href="/student/me/projects/Common_Core-Project-C-GetNextLine">
+                    <span.geodesic-badge.-ms-1>
+                      <svg>
+                    <span.text-base.min-w-0.flex-1.truncate.font-semibold.underline-offset-4.group-hover:underline> "GetNextLine"
+                    <svg.lucide.lucide-chevron-right.text-brand-900/70.dark:text-white/80.-me-1.5.size-4.shrink-0.rtl:-scale-x-100>
+                  <div.flex.flex-wrap.items-center.gap-2>
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                      <span.text-trim> "Programming Fundamentals"
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                      <span.text-trim> "En évaluation"
+                  <div.flex-1>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.flex.items-center.gap-1.5.font-mono.font-medium> "Démarré il y a 10 jours"
+                      <svg.lucide.lucide-rocket.size-3.shrink-0>
+                  <div.shrink-0.border-solid.border-t.border-brand-900/20.dark:border-white/15.w-full role="separator">
+                  <div.flex.flex-wrap.items-center.justify-between.gap-2>
+                    <span.flex.items-center.gap-2>
+                      <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Sujet"
+                        <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
+                          <svg.lucide.lucide-download.size-3>
+                      <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Git"
+                        <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
+                          <svg.lucide.lucide-git-pull-request.size-3>
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                      <svg.lucide.lucide-user.size-3>
+                      <span.text-trim> "Solo"
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                <button.flex.w-full.items-center.gap-3.px-4.py-3.text-start.hover:bg-neutral-500/10 type="button">
+                  <span.geodesic-badge>
+                    <svg>
+                  <span.flex.min-w-0.flex-1.flex-col>
+                    <span.text-base.font-semibold> "2 projets validés"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80> "Tout l'historique, avec chaque tentative"
+                  <svg.lucide.lucide-chevron-down.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke].motion-safe:transition-transform>
+                <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[0fr] data-state="closed">
+                  <div.min-h-0.min-w-0.overflow-clip>
+                    <ul.grid.grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))].gap-3.border-t.border-neutral-500/20.p-4>
+                      <li.flex.min-w-0.flex-col.items-center.gap-0.5.px-1.py-2.text-center>
+                        <span.mb-2.block>
+                          <span.geodesic-badge>
+                            <svg>
+                        <span.text-base.w-full.font-semibold.break-words> "Libft"
+                      <li.flex.min-w-0.flex-col.items-center.gap-0.5.px-1.py-2.text-center>
+                        <span.mb-2.block>
+                          <span.geodesic-badge>
+                            <svg>
+                        <span.text-base.w-full.font-semibold.break-words> "Printf"
+          <div.group/block.relative.isolate.flex.flex-col.motion-safe:transition-opacity.motion-safe:duration-200>
+            <span.pointer-events-none.absolute.-inset-2.-z-10.rounded-[calc(var(--radius-card)+0.5rem)].motion-safe:transition-[background-color,opacity].motion-safe:duration-200.opacity-0>
+            <button.absolute.start-1/2.-top-4.z-10.flex.h-4.w-9.-translate-x-1/2 role="button" aria-label="Déplacer À propos" type="button">
+              <svg.lucide.lucide-grip-horizontal.shrink-0.[&_*]:[vector-effect:non-scaling-stroke].size-3.5>
+            <div.flex.min-h-8.items-center.gap-2.pb-3>
+              <span.flex.text-(--color-text-secondary)>
+                <svg.lucide.lucide-user.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+              <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.min-w-0.flex-1.break-words> "À propos"
+              <div.flex.cursor-default.items-center.gap-1.motion-safe:transition-opacity.motion-safe:duration-200.pointer-events-none.opacity-0>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Monter À propos" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-up.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Descendre À propos" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-down.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Déplacer À propos dans la colonne latérale" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-left-right.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+            <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.flex>
+              <div.grid.gap-6.@lg:grid-cols-2>
+                <div.flex.min-w-0.flex-col.gap-2>
+                  <p.text-xs.text-brand-900/70.dark:text-white/80.font-semibold.uppercase.tracking-wide> "Technologies préférées"
+                  <p.text-sm.text-black/60.dark:text-white/60> "Rien de choisi pour l'instant."
+                <div.flex.min-w-0.flex-col.gap-2>
+                  <p.text-xs.text-brand-900/70.dark:text-white/80.font-semibold.uppercase.tracking-wide> "Centres d'intérêt"
+                  <ul.flex.flex-wrap.gap-2>
+                    <li>
+                      <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                        <span.text-trim> "Escalade"
+                    <li>
+                      <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                        <span.text-trim> "Jeux de société"
+                    <li>
+                      <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                        <span.text-trim> "Science-fiction"
+          <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[0fr] data-state="closed">
+            <div.min-h-0.min-w-0.overflow-clip>
+              <div.flex.min-h-24.items-center.justify-center.rounded-card.border.border-dashed.p-4>
+                <p.text-sm.text-brand-900/70.dark:text-white/80> "Déposez un bloc ici"
+        <section.flex.min-w-0.flex-col.gap-6>
+          <div.group/block.relative.isolate.flex.flex-col.motion-safe:transition-opacity.motion-safe:duration-200>
+            <span.pointer-events-none.absolute.-inset-2.-z-10.rounded-[calc(var(--radius-card)+0.5rem)].motion-safe:transition-[background-color,opacity].motion-safe:duration-200.opacity-0>
+            <button.absolute.start-1/2.-top-4.z-10.flex.h-4.w-9.-translate-x-1/2 role="button" aria-label="Déplacer Compétences" type="button">
+              <svg.lucide.lucide-grip-horizontal.shrink-0.[&_*]:[vector-effect:non-scaling-stroke].size-3.5>
+            <div.flex.min-h-8.items-center.gap-2.pb-3>
+              <span.flex.text-(--color-text-secondary)>
+                <svg.lucide.lucide-gem.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+              <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.min-w-0.flex-1.break-words> "Compétences"
+              <div.flex.cursor-default.items-center.gap-1.motion-safe:transition-opacity.motion-safe:duration-200.pointer-events-none.opacity-0>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Monter Compétences" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-up.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Descendre Compétences" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-down.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Déplacer Compétences dans la colonne large" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-left-right.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+            <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.flex>
+              <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase.tracking-wide> "6 mises en avant"
+              <ul.grid.grid-cols-3.gap-x-3.gap-y-5.@lg:grid-cols-6>
+                <li.flex.min-w-0.flex-col.items-center.gap-2.text-center>
+                  <span.geodesic-badge>
+                    <svg>
+                  <span.flex.h-8.w-full.items-center.justify-center>
+                    <span.line-clamp-2.break-words.text-xs/4 data-state="closed"> "String Parsing & Formatting"
+                <li.flex.min-w-0.flex-col.items-center.gap-2.text-center>
+                  <span.geodesic-badge>
+                    <svg>
+                  <span.flex.h-8.w-full.items-center.justify-center>
+                    <span.line-clamp-2.break-words.text-xs/4 data-state="closed"> "Type Conversion & Representation"
+                <li.flex.min-w-0.flex-col.items-center.gap-2.text-center>
+                  <span.geodesic-badge>
+                    <svg>
+                  <span.flex.h-8.w-full.items-center.justify-center>
+                    <span.line-clamp-2.break-words.text-xs/4 data-state="closed"> "Variadic Functions"
+                <li.flex.min-w-0.flex-col.items-center.gap-2.text-center>
+                  <span.geodesic-badge>
+                    <svg>
+                  <span.flex.h-8.w-full.items-center.justify-center>
+                    <span.line-clamp-2.break-words.text-xs/4 data-state="closed"> "Automated Compilation"
+                <li.flex.min-w-0.flex-col.items-center.gap-2.text-center>
+                  <span.geodesic-badge>
+                    <svg>
+                  <span.flex.h-8.w-full.items-center.justify-center>
+                    <span.line-clamp-2.break-words.text-xs/4 data-state="closed"> "Linked Lists"
+                <li.flex.min-w-0.flex-col.items-center.gap-2.text-center>
+                  <span.geodesic-badge>
+                    <svg>
+                  <span.flex.h-8.w-full.items-center.justify-center>
+                    <span.line-clamp-2.break-words.text-xs/4 data-state="closed"> "Strings"
+              <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/me/skills"> "Voir les 39 compétences"
+                <span.justify-center.inline-flex.shrink-0.items-center.-me-1>
+                  <svg.lucide.lucide-arrow-right.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke].rtl:-scale-x-100>
+          <div.group/block.relative.isolate.flex.flex-col.motion-safe:transition-opacity.motion-safe:duration-200>
+            <span.pointer-events-none.absolute.-inset-2.-z-10.rounded-[calc(var(--radius-card)+0.5rem)].motion-safe:transition-[background-color,opacity].motion-safe:duration-200.opacity-0>
+            <button.absolute.start-1/2.-top-4.z-10.flex.h-4.w-9.-translate-x-1/2 role="button" aria-label="Déplacer Ailleurs" type="button">
+              <svg.lucide.lucide-grip-horizontal.shrink-0.[&_*]:[vector-effect:non-scaling-stroke].size-3.5>
+            <div.flex.min-h-8.items-center.gap-2.pb-3>
+              <span.flex.text-(--color-text-secondary)>
+                <svg.lucide.lucide-link2.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+              <h2.tracking-tight.text-trim.text-lg.text-brand-950.dark:text-white.min-w-0.flex-1.break-words> "Ailleurs"
+              <div.flex.cursor-default.items-center.gap-1.motion-safe:transition-opacity.motion-safe:duration-200.pointer-events-none.opacity-0>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Monter Ailleurs" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-up.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Descendre Ailleurs" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-down.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Déplacer Ailleurs dans la colonne large" data-state="closed" type="button">
+                  <svg.lucide.lucide-arrow-left-right.size-4.shrink-0.[&_*]:[vector-effect:non-scaling-stroke]>
+            <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.flex>
+              <p.text-sm.text-black/60.dark:text-white/60> "Nulle part ailleurs pour l'instant."
+          <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[0fr] data-state="closed">
+            <div.min-h-0.min-w-0.overflow-clip>
+              <div.flex.min-h-24.items-center.justify-center.rounded-card.border.border-dashed.p-4>
+                <p.text-sm.text-brand-900/70.dark:text-white/80> "Déposez un bloc ici"
+      <div> "Pour saisir un bloc, appuyez sur Espace ou Entrée. Déplacez-le avec les flèches,"
+      <div role="status">
+      <p.sr-only>
+
+--- TEXTE ---
+TOMMILLI
+
+Tom Milliard
+
+MARSEILLE
+COMMON CORE
+MODIFIER LE PROFIL
+APERÇU
+EN COURS
+GetNextLine
+Programming Fundamentals
+En évaluation
+DÉMARRÉ IL Y A 10 JOURS
+SUJET
+GIT
+Solo
+2 projets validés
+Tout l'historique, avec chaque tentative
+Libft
+Printf
+À PROPOS
+
+TECHNOLOGIES PRÉFÉRÉES
+
+Rien de choisi pour l'instant.
+
+CENTRES D'INTÉRÊT
+
+Escalade
+Jeux de société
+Science-fiction
+
+Déposez un bloc ici
+
+COMPÉTENCES
+
+6 MISES EN AVANT
+
+String Parsing & Formatting
+Type Conversion & Representation
+Variadic Functions
+Automated Compilation
+Linked Lists
+Strings
+VOIR LES 39 COMPÉTENCES
+AILLEURS
+
+Nulle part ailleurs pour l'instant.
+
+Déposez un bloc ici

@@ -1,0 +1,177 @@
+https://intra.42.tech/student/me/exams
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.relative.flex.flex-col.has-[[data-skills-page]]:[scrollbar-gutter:stable]>
+  <header.flex.h-14.shrink-0.items-center.gap-4.px-4.md:px-8>
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.md:flex>
+      <span.sr-only> "Ton campus : Marseille"
+      <svg.lucide.lucide-map-pin.size-4>
+      <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.tabular-nums>
+      <span.sr-only> "Heure locale sur ton campus de Marseille"
+      <svg.lucide.lucide-clock.size-4>
+      <span> "mer. 09 déc. · "
+        <span.text-brand-950.dark:text-white.font-semibold> "17:31:20"
+    <div.tm-rtm>
+      <div.tm-rtm-outer>
+        <div.tm-rtm-row>
+          <button.tm-rtm-btn aria-label="RTM" type="button">
+            <img.tm-rtm-btn-logo>
+          <div.tm-rtm-inner-1-arret>
+            <div.tm-rtm-info-viewport>
+              <div.tm-rtm-info-track>
+                <span.tm-rtm-info> "Configurer l'arrêt"
+          <div.tm-rtm-inner-2-heure1>
+            <span.tm-rtm-time> "--:--"
+          <div.tm-rtm-inner-3-heure2>
+            <span.tm-rtm-time> "--:--"
+          <div.tm-rtm-inner-4-news>
+            <div.tm-rtm-viewport>
+              <div.tm-rtm-track.is-status.is-summary>
+                <span.tm-rtm-item> "Alertes : 2 / Daily : 3"
+  <div.min-h-0.flex-1>
+    <main.mx-auto.flex.w-full.max-w-6xl.flex-col.gap-10.p-4.md:p-8>
+      <div.flex.flex-col.gap-2.items-stretch.justify-stretch.flex-nowrap.scroll-mt-6>
+        <div.pb-2>
+          <nav.min-w-0 aria-label="Breadcrumb">
+            <ol.m-0.inline-flex.max-w-full.list-none.items-center.gap-1.rounded-xs.border>
+              <li.min-w-[1ch].hover:shrink.has-focus-visible:shrink.shrink-10>
+                <span.block.truncate.before:inline-block.before:content-[''].text-black/50.dark:text-white/50> "Examens"
+        <div.flex.flex-row.gap-3.items-start.justify-between.flex-wrap.min-h-12>
+          <div.flex.flex-row.gap-2.items-start.justify-stretch.flex-nowrap.min-w-0.max-sm:flex-wrap>
+            <h1.tracking-tight.font-mono.text-trim.text-4xl.text-brand-950.dark:text-white.min-w-0.wrap-anywhere> "Examens"
+            <div.flex.h-12.shrink-0.items-center>
+        <p.text-sm.text-brand-900/70.dark:text-white/80> "Sessions, inscriptions et résultats."
+      <div.grid.items-start.gap-8.lg:grid-cols-[360px_minmax(0,1fr)]>
+        <div.hidden.lg:sticky.lg:top-8.lg:block>
+          <div.xs-scene>
+            <svg.xs-svg>
+        <div.min-w-0>
+          <ol.relative.flex.flex-col.gap-2>
+            <li.xs-row>
+              <div.flex.flex-col.rounded-card.border.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                <div.flex.h-[73px].items-center.gap-2.pr-3.5>
+                  <button.flex.h-full.min-w-0.flex-1.items-center.gap-3.5.pl-3.5.text-left type="button">
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <span.flex.min-w-0.flex-1.flex-col>
+                      <span.text-sm.truncate.font-bold> "Exam - Programming Fundamentals"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.truncate> "Programming Fundamentals"
+                  <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Mes inscriptions à cet examen" data-state="closed" type="button">
+                    <svg.lucide.lucide-history.size-3.5>
+                  <span.inline-flex.shrink-0.items-center.gap-1.5>
+                    <span.relative.inline-flex.shrink-0.align-middle>
+                      <span.z-0.inline-flex.items-center.justify-center.font-sans.font-medium.leading-none.whitespace-nowrap>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Inscrit"
+                <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[1fr] data-state="open">
+                  <div.min-h-0.min-w-0.overflow-clip>
+                    <div>
+                      <div.mx-3.5.border-t.border-inherit.py-5>
+                        <div.flex.flex-col.gap-4.items-stretch.justify-stretch.flex-nowrap>
+                          <div.flex.flex-col.gap-2.items-stretch.justify-stretch.flex-nowrap>
+                            <span.text-xs.text-brand-900/70.dark:text-white/80.uppercase> "Ta session"
+                            <div.flex.flex-row.gap-3.items-start.justify-stretch.flex-nowrap>
+                            <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Voir les autres sessions"
+            <li.xs-row>
+              <div.flex.flex-col.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white>
+                <div.flex.h-[73px].items-center.gap-2.pr-3.5>
+                  <button.flex.h-full.min-w-0.flex-1.items-center.gap-3.5.pl-3.5.text-left type="button">
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <span.flex.min-w-0.flex-1.flex-col>
+                      <span.text-sm.text-brand-900/70.dark:text-white/80.truncate.font-bold> "Exam - Basic Python Algorithms"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.truncate> "Systems And Networks Administration"
+                  <span.inline-flex.shrink-0.items-center.gap-1.5>
+                    <span.relative.inline-flex.shrink-0.align-middle>
+                      <span.z-0.inline-flex.items-center.justify-center.font-sans.font-medium.leading-none.whitespace-nowrap>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Verrouillé"
+                <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[0fr] data-state="closed">
+                  <div.min-h-0.min-w-0.overflow-clip>
+                    <div>
+            <li.xs-row>
+              <div.flex.flex-col.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white>
+                <div.flex.h-[73px].items-center.gap-2.pr-3.5>
+                  <button.flex.h-full.min-w-0.flex-1.items-center.gap-3.5.pl-3.5.text-left type="button">
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <span.flex.min-w-0.flex-1.flex-col>
+                      <span.text-sm.text-brand-900/70.dark:text-white/80.truncate.font-bold> "Exam - Medium Python Algorithms"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.truncate> "Object Oriented Programming"
+                  <span.inline-flex.shrink-0.items-center.gap-1.5>
+                    <span.relative.inline-flex.shrink-0.align-middle>
+                      <span.z-0.inline-flex.items-center.justify-center.font-sans.font-medium.leading-none.whitespace-nowrap>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Verrouillé"
+                <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[0fr] data-state="closed">
+                  <div.min-h-0.min-w-0.overflow-clip>
+                    <div>
+            <li.xs-row>
+              <div.flex.flex-col.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white>
+                <div.flex.h-[73px].items-center.gap-2.pr-3.5>
+                  <button.flex.h-full.min-w-0.flex-1.items-center.gap-3.5.pl-3.5.text-left type="button">
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <span.flex.min-w-0.flex-1.flex-col>
+                      <span.text-sm.text-brand-900/70.dark:text-white/80.truncate.font-bold> "Exam - Challenging Python Algorithms"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.truncate> "Algorithmics"
+                  <span.inline-flex.shrink-0.items-center.gap-1.5>
+                    <span.relative.inline-flex.shrink-0.align-middle>
+                      <span.z-0.inline-flex.items-center.justify-center.font-sans.font-medium.leading-none.whitespace-nowrap>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Verrouillé"
+                <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[0fr] data-state="closed">
+                  <div.min-h-0.min-w-0.overflow-clip>
+                    <div>
+            <li.xs-row>
+              <div.flex.flex-col.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white>
+                <div.flex.h-[73px].items-center.gap-2.pr-3.5>
+                  <button.flex.h-full.min-w-0.flex-1.items-center.gap-3.5.pl-3.5.text-left type="button">
+                    <span.geodesic-badge.shrink-0>
+                      <svg>
+                    <span.flex.min-w-0.flex-1.flex-col>
+                      <span.text-sm.text-brand-900/70.dark:text-white/80.truncate.font-bold> "Exam - In-Depth Python Algorithms"
+                      <span.text-xs.text-brand-900/70.dark:text-white/80.truncate> "System and Network Programming"
+                  <span.inline-flex.shrink-0.items-center.gap-1.5>
+                    <span.relative.inline-flex.shrink-0.align-middle>
+                      <span.z-0.inline-flex.items-center.justify-center.font-sans.font-medium.leading-none.whitespace-nowrap>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Verrouillé"
+                <div.grid.transition-[grid-template-rows].duration-300.ease-[cubic-bezier(0.16,1,0.3,1)].motion-reduce:transition-none.grid-rows-[0fr] data-state="closed">
+                  <div.min-h-0.min-w-0.overflow-clip>
+                    <div>
+
+--- TEXTE ---
+Ton campus : Marseille
+Marseille
+Heure locale sur ton campus de Marseille
+mer. 09 déc. · 17:31:20
+Configurer l'arrêt
+--:--
+--:--
+Alertes : 2 / Daily : 3
+Examens
+EXAMENS
+
+Sessions, inscriptions et résultats.
+
+0102030405SYSTEM AND NETWORKPROGRAMMINGALGORITHMICSOBJECT ORIENTEDPROGRAMMINGSYSTEMS AND NETWORKSADMINISTRATIONPROGRAMMINGFUNDAMENTALSINSCRITJEU 17 DÉC À 14:00
+Exam - Programming Fundamentals
+Programming Fundamentals
+INSCRIT
+TA SESSION
+JEU.
+17
+DÉC.
+14:00 – 17:00 (3 heures)
+C2
+Clôture le 16 déc., 00:00
+SE DÉSINSCRIRE
+VOIR LES AUTRES SESSIONS
+Exam - Basic Python Algorithms
+Systems And Networks Administration
+VERROUILLÉ
+Exam - Medium Python Algorithms
+Object Oriented Programming
+VERROUILLÉ
+Exam - Challenging Python Algorithms
+Algorithmics
+VERROUILLÉ
+Exam - In-Depth Python Algorithms
+System and Network Programming
+VERROUILLÉ

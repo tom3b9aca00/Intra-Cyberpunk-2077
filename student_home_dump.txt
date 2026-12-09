@@ -1,0 +1,284 @@
+https://intra.42.tech/student/home
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.[--app-shell-gutter:1.5rem].py-(--app-shell-gutter).[--app-shell-measure:var(--width-4xl)].grid.content-start>
+  <div.relative>
+    <div.flex.flex-col.gap-8.md:gap-10>
+      <div.animate-enter>
+        <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+          <div.absolute.end-4.top-4.z-10.flex.items-center.md:hidden.gap-1>
+          <div.flex.flex-col.gap-4.p-6.@4xl:flex-row.@4xl:gap-10>
+            <div.relative.z-[1].flex.min-w-0.flex-1.flex-col.gap-3>
+              <div.relative.inline-flex.shrink-0.items-center.justify-center.overflow-hidden.select-none.bg-brand-900/6>
+                <svg.absolute.size-0>
+                <img.size-full.object-cover data-state="visible">
+                <span.flex.items-center.justify-center.font-medium.leading-none data-state="hidden"> "T"
+              <h1.tracking-tight.font-mono.text-trim.text-4xl.text-brand-950.dark:text-white.font-bold.break-words> "Wake up samurai"
+                <span.bg-linear-to-r.from-pink-300.to-purple-300.bg-clip-text.text-transparent> "tommilli"
+              <div.flex.flex-wrap.items-center.gap-x-6.gap-y-2>
+                <p.text-sm.text-brand-900/70.dark:text-white/80.font-mono.font-semibold> "Common core"
+                <div.text-brand-900/70.dark:text-white/80.gap-2.items-center.font-mono.md:flex.flex.text-sm>
+                  <span.sr-only> "Ton campus : Marseille"
+                  <svg.lucide.lucide-map-pin.size-4>
+                  <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+                <div.text-brand-900/70.dark:text-white/80.gap-2.items-center.font-mono.tabular-nums.md:flex.flex>
+                  <span.sr-only> "Heure locale sur ton campus de Marseille"
+                  <svg.lucide.lucide-clock.size-4>
+                  <span> "mer. 09 déc. · "
+                    <span.text-brand-950.dark:text-white.font-semibold> "18:48:18"
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                <div.flex.items-center.gap-2>
+                  <svg.lucide.lucide-quote.text-brand-900/70.dark:text-white/80.size-4.shrink-0>
+                  <p.text-sm.text-brand-900/70.dark:text-white/80> "« Savoir lire du code est un super-pouvoir. Entraîne-le chaque jour. »"
+            <div.relative.-mx-6.-mb-6.h-60.shrink-0.[--planet-drop:0.75rem].[--planet-end:-60px].[--planet:13rem]>
+              <span.geodesic-badge.absolute.end-(--planet-end).top-[calc(50%+var(--planet-drop))].-translate-y-1/2>
+                <svg>
+              <a.group.absolute.start-6.top-[calc(50%+var(--planet-drop))].flex.-translate-y-1/2.items-center.gap-3 href="/student/me/time-to-learn">
+                <div.flex.flex-col.items-end.gap-0.5.text-end>
+                  <p.text-xl.font-mono.font-semibold.whitespace-nowrap> "M 2 26 jours"
+                    <span.text-brand-300> "·"
+                  <p.text-xs.font-mono.font-medium.whitespace-nowrap.uppercase.group-hover:underline> "Avant ton objectif · 4 janv."
+                  <span.mt-1.flex.items-center.gap-1.5.font-mono.text-xs.font-medium.whitespace-nowrap> "Pegasus"
+                    <span.relative.inline-block.shrink-0>
+                      <span.absolute>
+                        <img.block.size-full.max-w-none>
+                <span.min-w-6.flex-1.border-t.border-dotted.border-brand-950/50.dark:border-white/70>
+                <span.-ms-3.flex.shrink-0.rounded-full.bg-brand-950.shadow-[0_0_10px_var(--color-brand-300)]>
+                  <span.relative.inline-block.shrink-0>
+                    <span.absolute>
+                      <img.block.size-full.max-w-none>
+      <div.grid.grid-cols-1.gap-8.md:gap-10.lg:grid-cols-[minmax(0,1fr)_340px]>
+        <div.flex.min-w-0.flex-col.gap-8.md:gap-10.enter-children>
+          <section.flex.w-full.flex-col.gap-4>
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+                <svg.lucide.lucide-calendar-days>
+                <span> "À venir"
+              <div.ms-auto>
+                <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/agenda/calendar"> "Ouvrir le calendrier"
+                  <span.justify-center.inline-flex.shrink-0.items-center.-me-0.5>
+                    <svg.lucide.lucide-arrow-right>
+            <div.min-w-0>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                <div.gap-4.border-brand-900/10.dark:border-white/8.relative.flex.items-center.border-b.p-4>
+                  <span.bg-brand-900/10.dark:bg-white/16.text-brand-900/70.dark:text-white/80.flex.size-11.shrink-0.items-center>
+                    <svg.lucide.lucide-calendar-days.size-5>
+                  <div.min-w-0.flex-1>
+                    <span.text-brand-950.dark:text-white.text-sm.font-bold> "Disponible pour des corrections ?"
+                    <div.text-brand-900/70.dark:text-white/80.mt-0.5.text-xs> "Ajoute tes créneaux dans le calendrier pour être assigné comme correcteur"
+                  <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/agenda/calendar"> "Ouvrir le calendrier"
+                    <span.justify-center.inline-flex.shrink-0.items-center.-me-0.5>
+                      <svg.lucide.lucide-arrow-right>
+                <div.flex.animate-fade-in.flex-col.gap-4.p-4>
+                  <section.flex.flex-col.gap-4>
+                    <ol.flex.flex-col.gap-4>
+                      <li.flex.flex-col.gap-4.[&>ol]:grid-cols-[3.5rem_1fr].[&>ol]:gap-x-3.sm:[&>ol]:grid-cols-[4rem_1fr].sm:[&>ol]:gap-x-4.[&_li:has(>div_[data-run-milestone])>div:first-child>span]:hidden>
+                        <div.flex.items-center.gap-2.w-full.tracking-wide.font-mono.text-xs.font-semibold>
+                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1.hidden role="separator">
+                          <span.shrink-0.text-xs.text-black/60.dark:text-white/60> "mar. 8 déc."
+                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1 role="separator">
+                        <ol.grid.grid-cols-[max-content_minmax(0,1fr)].items-start.gap-x-3.gap-y-3>
+                          <li.col-span-2.grid.grid-cols-subgrid.items-start>
+                            <div.col-start-1.flex.flex-col.h-full.items-end.justify-center.gap-0.5.pt-0.5>
+                              <time.text-brand-950.tabular-nums.dark:text-white.text-end.font-mono.text-sm.font-bold> "20:00"
+                              <span.text-black/50.tabular-nums.dark:text-white/50.text-end.font-mono.text-xs> "30min"
+                            <div.col-start-2.min-w-0>
+                              <div.flex.items-center.gap-2>
+                                <div.flex.w-full.min-w-0.items-center.gap-3>
+                      <li.flex.flex-col.gap-4.[&>ol]:grid-cols-[3.5rem_1fr].[&>ol]:gap-x-3.sm:[&>ol]:grid-cols-[4rem_1fr].sm:[&>ol]:gap-x-4.[&_li:has(>div_[data-run-milestone])>div:first-child>span]:hidden>
+                        <div.flex.items-center.gap-2.w-full.tracking-wide.font-mono.text-xs.font-semibold>
+                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1.hidden role="separator">
+                          <span.shrink-0.text-xs.text-black/60.dark:text-white/60> "aujourd’hui"
+                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1 role="separator">
+                        <ol.grid.grid-cols-[max-content_minmax(0,1fr)].items-start.gap-x-3.gap-y-3>
+                          <li.col-span-2.grid.grid-cols-subgrid.items-start>
+                            <div.col-start-1.flex.flex-col.h-full.items-end.justify-center.gap-0.5.pt-0.5>
+                              <time.text-brand-950.tabular-nums.dark:text-white.text-end.font-mono.text-sm.font-bold> "13:00"
+                              <span.text-black/50.tabular-nums.dark:text-white/50.text-end.font-mono.text-xs> "30min"
+                            <div.col-start-2.min-w-0>
+                              <div.flex.items-center.gap-2>
+                                <div.flex.w-full.min-w-0.items-center.gap-3>
+          <section.flex.w-full.flex-col.gap-4>
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+                <span.relative.inline-flex.shrink-0.items-center>
+                  <svg.lucide.lucide-lightbulb.size-4.sq-bulb>
+                <span> "Suggestions"
+            <div.min-w-0>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                <div.flex.animate-fade-in.items-center.gap-4.p-4.text-start>
+                  <span.flex.shrink-0>
+                    <span.geodesic-badge>
+                      <svg>
+                  <div.flex.min-w-0.flex-col.items-start.gap-1>
+                    <p.text-base.font-semibold> "Rien à faire pour l'instant"
+                    <p.text-sm.text-brand-900/70.dark:text-white/80> "Tu es à jour, de nouvelles suggestions apparaîtront ici dès qu'il y aura quelque"
+                    <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/me/holygraph"> "Ouvrir le Holy Graph"
+          <section.flex.w-full.flex-col.gap-4>
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+                <svg.lucide.lucide-rocket>
+                <span> "En cours"
+            <div.min-w-0>
+              <div.grid.grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))].gap-4.animate-fade-in>
+                <div.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4>
+                  <div.flex.items-start.gap-3>
+                    <div.flex.min-w-0.flex-1.flex-col.gap-1>
+                      <span.text-sm.truncate.font-semibold> "Exam - Programming Fundamentals"
+                      <span.text-xs.text-black/60.dark:text-white/60.truncate> "Programming Fundamentals"
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                      <span.text-trim> "Inscrit"
+                  <div.flex.flex-1.flex-col.gap-1>
+                    <span.text-xs.flex.items-center.gap-1.5>
+                      <svg.lucide.lucide-calendar-days.size-3.5.shrink-0>
+                      <span.truncate> "jeu. 17 déc. · 14:00 – 17:00"
+                    <span.text-xs.text-black/60.dark:text-white/60.flex.items-center.gap-1.5>
+                      <svg.lucide.lucide-map-pin.size-3.5.shrink-0>
+                      <span.truncate> "C2"
+                  <div.flex.flex-wrap.items-center.justify-between.gap-2>
+                    <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/me/exams?exam=exam---programming-fundamentals"> "Voir l'exam"
+                      <span.justify-center.inline-flex.shrink-0.items-center.-me-0.5>
+                        <svg.lucide.lucide-arrow-right>
+                <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.flex>
+                  <a.group.relative.-mx-1.5.-my-1.flex.items-center.gap-1.5.rounded-sm href="/student/me/projects/Common_Core-Project-C-GetNextLine">
+                    <span.geodesic-badge.-ms-1>
+                      <svg>
+                    <span.text-base.min-w-0.flex-1.truncate.font-semibold.underline-offset-4.group-hover:underline> "GetNextLine"
+                    <svg.lucide.lucide-chevron-right.text-brand-900/70.dark:text-white/80.-me-1.5.size-4.shrink-0.rtl:-scale-x-100>
+                  <div.flex.flex-wrap.items-center.gap-2>
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                      <span.text-trim> "Programming Fundamentals"
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                      <span.text-trim> "En évaluation"
+                  <div.flex-1>
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.flex.items-center.gap-1.5.font-mono.font-medium> "Démarré il y a 10 jours"
+                      <svg.lucide.lucide-rocket.size-3.shrink-0>
+                  <div.shrink-0.border-solid.border-t.border-brand-900/20.dark:border-white/15.w-full role="separator">
+                  <div.flex.flex-wrap.items-center.justify-between.gap-2>
+                    <span.flex.items-center.gap-2>
+                      <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Sujet"
+                        <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
+                          <svg.lucide.lucide-download.size-3>
+                      <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Git"
+                        <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
+                          <svg.lucide.lucide-git-pull-request.size-3>
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                      <svg.lucide.lucide-user.size-3>
+                      <span.text-trim> "Solo"
+        <div.flex.min-w-0.flex-col.gap-8.md:gap-10.enter-children>
+          <section.flex.w-full.flex-col.gap-4>
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+                <svg.lucide.lucide-inbox>
+                <span> "Action requise"
+              <div.ms-auto>
+                <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                  <span.font-mono.font-bold> "0"
+            <div.min-w-0>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                <div.flex.animate-fade-in.flex-col.items-center.gap-3.px-8.py-10.text-center>
+                  <span.flex>
+                    <span.geodesic-badge>
+                      <svg>
+                  <div.flex.flex-col.gap-1>
+                    <p.text-base.font-semibold.text-balance> "Pas de panique"
+                    <p.text-sm.text-brand-900/70.dark:text-white/80.text-balance> "Rien ne t'attend pour le moment. Dès que quelque chose arrive, tu le verras ici."
+          <section.flex.w-full.flex-col.gap-4>
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+                <svg.lucide.lucide-flag>
+                <span> "Victoires"
+            <div.min-w-0>
+              <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.w-full>
+                <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Validés"
+                <div.grid.grid-cols-2.gap-3>
+                  <a.group.flex.min-w-0.cursor-pointer.flex-col.items-center.gap-0.5.rounded-md href="/student/me/projects/Common_Core-Project-C-Printf">
+                    <span.mb-2.block.motion-safe:transition-transform.motion-safe:duration-200.motion-safe:ease-out.group-hover:-translate-y-1.group-focus-visible:-translate-y-1>
+                      <span.geodesic-badge>
+                        <svg>
+                    <span.text-base.w-full.font-semibold.break-words> "Printf"
+                    <span.text-xs.text-green-500> "Projet validé"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "4 déc. 2026"
+                  <a.group.flex.min-w-0.cursor-pointer.flex-col.items-center.gap-0.5.rounded-md href="/student/me/program/memory-management">
+                    <span.mb-2.block.motion-safe:transition-transform.motion-safe:duration-200.motion-safe:ease-out.group-hover:-translate-y-1.group-focus-visible:-translate-y-1>
+                      <span.geodesic-badge>
+                        <svg>
+                    <span.text-base.w-full.font-semibold.break-words> "Memory management"
+                    <span.text-xs.text-green-500> "Module validé"
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "20 oct. 2026"
+
+--- TEXTE ---
+WAKE UP SAMURAI TOMMILLI
+
+Common core
+
+Ton campus : Marseille
+Marseille
+Heure locale sur ton campus de Marseille
+mer. 09 déc. · 18:48:18
+
+« Savoir lire du code est un super-pouvoir. Entraîne-le chaque jour. »
+
+M2 · 26 jours
+
+AVANT TON OBJECTIF · 4 JANV.
+
+PEGASUS
+À VENIR
+OUVRIR LE CALENDRIER
+Disponible pour des corrections ?
+Ajoute tes créneaux dans le calendrier pour être assigné comme correcteur
+OUVRIR LE CALENDRIER
+MAR. 8 DÉC.
+20:00
+30min
+GetNextLine
+VOUS ÊTES CORRIGÉ·E
+jpanicuc
+SIGNALER UNE ABSENCE
+ACCÉDER AU PROJET
+AUJOURD’HUI
+13:00
+30min
+Libft
+VOUS CORRIGEZ
+jpanicuc
+SIGNALER UNE ABSENCE
+DÉMARRER LA CORRECTION
+SUGGESTIONS
+
+Rien à faire pour l'instant
+
+Tu es à jour, de nouvelles suggestions apparaîtront ici dès qu'il y aura quelque chose à faire.
+
+OUVRIR LE HOLY GRAPH
+EN COURS
+Exam - Programming Fundamentals
+Programming Fundamentals
+Inscrit
+jeu. 17 déc. · 14:00 – 17:00
+C2
+VOIR L'EXAM
+GetNextLine
+Programming Fundamentals
+En évaluation
+DÉMARRÉ IL Y A 10 JOURS
+SUJET
+GIT
+Solo
+ACTION REQUISE
+0
+
+Pas de panique
+
+Rien ne t'attend pour le moment. Dès que quelque chose arrive, tu le verras ici.
+
+VICTOIRES
+
+VALIDÉS
+
+Printf
+Projet validé
+4 DÉC. 2026
+Memory management
+Module validé
+20 OCT. 2026

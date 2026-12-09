@@ -1,0 +1,147 @@
+https://intra.42.tech/student/agenda/absences
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.relative.flex.flex-col.has-[[data-skills-page]]:[scrollbar-gutter:stable]>
+  <header.flex.h-14.shrink-0.items-center.gap-4.px-4.md:px-8>
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.md:flex>
+      <span.sr-only> "Ton campus : Marseille"
+      <svg.lucide.lucide-map-pin.size-4>
+      <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.tabular-nums>
+      <span.sr-only> "Heure locale sur ton campus de Marseille"
+      <svg.lucide.lucide-clock.size-4>
+      <span> "mer. 09 déc. · "
+        <span.text-brand-950.dark:text-white.font-semibold> "17:52:53"
+  <div.min-h-0.flex-1>
+    <div.gap-6.p-4.md:p-6.flex.w-full.flex-col>
+      <section.gap-6.flex.flex-col>
+        <header.gap-3.flex.flex-wrap.items-center>
+          <div.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.border.[:where(&)_svg]:shrink-0>
+            <svg.lucide.lucide-calendar-off>
+          <div.flex.min-w-0.flex-col.gap-1>
+            <div.gap-2.flex.flex-wrap.items-center>
+              <h2.font-semibold.tracking-tight.font-mono.text-trim.text-2xl.text-brand-950.dark:text-white> "Mes absences"
+            <p.text-sm.text-black/60.dark:text-white/60> "Demande les jours où tu seras absent·e, et suis ce que le staff en dit."
+          <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Demander une absence"
+            <span.justify-center.inline-flex.shrink-0.items-center.-ms-1>
+              <svg.lucide.lucide-plus>
+        <div.flex.flex-col.gap-3>
+          <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Voir mes jours d'absence"
+            <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
+              <svg.lucide.lucide-chevron-down>
+        <div.flex.w-full.flex-col.overflow-hidden.contain-layout.rounded-xl.border.border-brand-900/20>
+          <div.flex.shrink-0.items-center.justify-between.gap-2.border-b.border-brand-900/20.px-3>
+            <div.ms-auto.flex.max-w-full.shrink-0.flex-wrap.items-center.justify-end.gap-2>
+              <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Effacer les filtres"
+                <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
+                  <svg.lucide.lucide-filter-x>
+          <div.table-scroll-frame.flex.flex-1.flex-col.min-h-64>
+            <section.peer.table-scroll-x.min-h-0.w-full.flex-1.overflow-auto.focus-visible:outline-none>
+              <table.w-full.border-separate.border-spacing-0.text-start.text-brand-950.dark:text-white.table-auto>
+                <thead>
+                  <tr>
+                    <th.relative>
+                      <div.flex.items-center.gap-3.justify-start>
+                        <span.flex.flex-row.items-center.justify-center> "Type"
+                        <button.transition-colors.rounded-xxs.size-4.shrink-0.inline-flex.cursor-pointer.items-center.gap-1 aria-label="Filter Type" data-state="closed" type="button">
+                          <svg.lucide.lucide-list-filter.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                    <th.relative>
+                      <div.flex.items-center.gap-3.justify-start>
+                        <span.flex.flex-row.items-center.justify-center> "Premier jour"
+                        <button.transition-colors.rounded-xxs.size-4.shrink-0.inline-flex.cursor-pointer.items-center.gap-1 aria-label="Filter Premier jour" data-state="closed" type="button">
+                          <svg.lucide.lucide-list-filter.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                    <th.relative>
+                      <div.flex.items-center.gap-3.justify-start>
+                        <span.flex.flex-row.items-center.justify-center> "Dernier jour"
+                        <button.transition-colors.rounded-xxs.size-4.shrink-0.inline-flex.cursor-pointer.items-center.gap-1 aria-label="Filter Dernier jour" data-state="closed" type="button">
+                          <svg.lucide.lucide-list-filter.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                    <th.relative>
+                      <div.flex.items-center.gap-3.justify-start>
+                        <span.flex.flex-row.items-center.justify-center> "Durée"
+                        <button.transition-colors.rounded-xxs.size-4.shrink-0.inline-flex.cursor-pointer.items-center.gap-1 aria-label="Filter Durée" data-state="closed" type="button">
+                          <svg.lucide.lucide-list-filter.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                    <th.relative>
+                      <div.flex.items-center.gap-3.justify-start>
+                        <span.flex.flex-row.items-center.justify-center> "Statut"
+                        <button.transition-colors.rounded-xxs.size-4.shrink-0.inline-flex.cursor-pointer.items-center.gap-1 aria-label="Filter Statut" data-state="closed" type="button">
+                          <svg.lucide.lucide-list-filter.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                    <th.relative>
+                      <div.flex.items-center.gap-3.justify-start>
+                        <span.flex.flex-row.items-center.justify-center> "Demandée le"
+                        <button.transition-colors.rounded-xxs.size-4.shrink-0.inline-flex.cursor-pointer.items-center.gap-1 aria-label="Filter Demandée le" data-state="closed" type="button">
+                          <svg.lucide.lucide-list-filter.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                    <th.relative.text-end.justify-end>
+                      <div.flex.items-center.gap-3.justify-end>
+                        <span.flex.flex-row.items-center.justify-center>
+                <tbody>
+                  <tr>
+                    <td.py-6.text-center>
+                      <div.flex.flex-col.gap-3.items-center.justify-center.text-center.min-h-48.5.[--empty-state-title:var(--color-brand-950)]>
+                        <div.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.border.[:where(&)_svg]:shrink-0>
+                          <svg.lucide.lucide-search-alert.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                        <div.flex.flex-col>
+                          <p.text-(--empty-state-title)> "Tu n'as encore demandé aucune absence."
+                        <div.flex.flex-row.flex-wrap.gap-1.justify-center.items-center>
+                          <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Clear filters"
+                            <span.justify-center.inline-flex.shrink-0.items-center.-ms-1>
+            <div.table-fade-start.pointer-events-none.absolute.inset-y-0.start-0.w-6.rtl:-scale-x-100>
+            <div.table-fade-end.pointer-events-none.absolute.inset-y-0.end-0.w-6.rtl:-scale-x-100>
+            <div.pointer-events-none.absolute.inset-0.z-20.peer-focus-visible:ring-2.peer-focus-visible:ring-brand-500.peer-focus-visible:ring-inset>
+          <div.bg-brand-50/90.dark:bg-transparent.flex.shrink-0.flex-wrap.items-center.justify-between.gap-2>
+            <div.relative.flex.w-auto.flex-row-reverse.items-center.gap-3 role="group">
+              <label.inline-flex.items-center.font-medium.select-none.text-trim.text-brand-900/70.dark:text-white/80.data-disabled:opacity-60>
+                <span> "Rows per page"
+              <div.relative.w-24>
+                <div.group/input.relative.rounded-input.border.outline-none.text-brand-950.dark:text-white.transition-[color,box-shadow,border-color] data-state="closed">
+                  <button.flex.min-w-0.flex-1.cursor-pointer.items-center.bg-transparent.text-start.outline-none role="combobox" data-state="closed" type="button">
+                    <span.min-w-0.flex-1.truncate.text-start> "10"
+                  <button.shrink-0.text-black/50.transition-transform.dark:text-white/50.inline-flex.cursor-pointer.items-center.justify-center aria-label="Show options" type="button">
+                    <svg.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke]>
+                <select>
+                  <option> "10"
+                  <option> "20"
+                  <option> "50"
+            <div.flex.items-center.gap-3>
+              <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Previous page" type="button">
+                <svg.lucide.lucide-chevron-left.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke].rtl:-scale-x-100>
+              <button.inline.cursor-help.appearance-none.border-0.bg-transparent.p-0.[font:inherit].text-inherit data-state="closed" type="button">
+                <p.text-sm.text-black/60.dark:text-white/60> "1"
+              <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Next page" type="button">
+                <svg.lucide.lucide-chevron-right.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke].rtl:-scale-x-100>
+        <p.text-xs.text-black/60.dark:text-white/60> "0 absence sur 0"
+
+--- TEXTE ---
+Ton campus : Marseille
+Marseille
+Heure locale sur ton campus de Marseille
+mer. 09 déc. · 17:52:53
+MES ABSENCES
+
+Demande les jours où tu seras absent·e, et suis ce que le staff en dit.
+
+DEMANDER UNE ABSENCE
+VOIR MES JOURS D'ABSENCE
+EFFACER LES FILTRES
+Type
+	
+Premier jour
+	
+Dernier jour
+	
+Durée
+	
+Statut
+	
+Demandée le
+	
+
+
+
+Tu n'as encore demandé aucune absence.
+
+CLEAR FILTERS
+Rows per page
+10
+
+1
+
+0 absence sur 0

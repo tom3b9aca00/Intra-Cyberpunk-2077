@@ -1,0 +1,255 @@
+https://intra.42.tech/student/agenda/calendar
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.relative.flex.flex-col.has-[[data-skills-page]]:[scrollbar-gutter:stable]>
+  <header.flex.h-14.shrink-0.items-center.gap-4.px-4.md:px-8>
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.md:flex>
+      <span.sr-only> "Ton campus : Marseille"
+      <svg.lucide.lucide-map-pin.size-4>
+      <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.tabular-nums>
+      <span.sr-only> "Heure locale sur ton campus de Marseille"
+      <svg.lucide.lucide-clock.size-4>
+      <span> "mer. 09 déc. · "
+        <span.text-brand-950.dark:text-white.font-semibold> "17:44:41"
+    <div.tm-rtm>
+      <div.tm-rtm-outer>
+        <div.tm-rtm-row>
+          <button.tm-rtm-btn aria-label="RTM" type="button">
+            <img.tm-rtm-btn-logo>
+          <div.tm-rtm-inner-1-arret>
+            <div.tm-rtm-info-viewport>
+              <div.tm-rtm-info-track>
+                <span.tm-rtm-info> "Configurer l'arrêt"
+          <div.tm-rtm-inner-2-heure1>
+            <span.tm-rtm-time> "--:--"
+          <div.tm-rtm-inner-3-heure2>
+            <span.tm-rtm-time> "--:--"
+          <div.tm-rtm-inner-4-news>
+            <div.tm-rtm-viewport>
+              <div.tm-rtm-track>
+                <div.tm-rtm-group>
+                  <span.tm-rtm-item.is-alert> "Bus 65-107-144 : Marché de Noël Allauch Village"
+                  <span.tm-rtm-sep> "•"
+                  <span.tm-rtm-item.is-alert> "Bus 4, 4B, 15S, 50, 96, 98 : ouverture des centres commerciaux service renforcé"
+                  <span.tm-rtm-sep> "•"
+                  <span.tm-rtm-item.is-primary> "Bus 25, 36, 36B : travaux d'urgence rue Condorcet"
+                  <span.tm-rtm-sep> "•"
+                  <span.tm-rtm-item.is-primary> "P+R Rond-Point du Prado et Teisseire Dromel : évènement sportif stade CEPAC Vélo"
+                  <span.tm-rtm-sep> "•"
+                  <span.tm-rtm-item.is-primary> "Bus 28, 28B, 36, 36B : Réorganisation des terminus du Pole d’Echanges de Bougain"
+  <div.min-h-0.flex-1>
+    <div.gap-4.p-4.md:p-6.flex.h-full.min-h-0.w-full.flex-col>
+      <section.gap-4.flex.min-h-0.flex-1.flex-col>
+        <header.gap-3.flex.shrink-0.flex-wrap.items-center>
+          <div.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.border.[:where(&)_svg]:shrink-0>
+            <svg.lucide.lucide-calendar-days>
+          <div.flex.min-w-0.flex-col.gap-1>
+            <div.gap-2.flex.flex-wrap.items-center>
+              <h2.font-semibold.tracking-tight.font-mono.text-trim.text-2xl.text-brand-950.dark:text-white> "Calendrier"
+            <p.text-sm.text-black/60.dark:text-white/60> "Tout ce qui a une date — tes créneaux, tes corrections et les inscriptions à ven"
+          <div.gap-3.ms-auto.flex.items-center>
+            <label.relative.inline-flex.items-center.gap-2.select-none data-state="unchecked">
+              <span.inline-flex.shrink-0.items-center.rounded-sm.transition-colors.relative.bg-brand-900/10.dark:bg-white/16 data-state="unchecked">
+                <span.rounded-xs.bg-white.shadow-sm.transition-[inset].absolute.inset-s-0.5.data-[state=checked]:inset-s-1/2.size-3.5 data-state="unchecked">
+              <span.inline-flex.items-center.font-medium.select-none.text-trim.text-brand-900/70.dark:text-white/80.data-disabled:opacity-60 data-state="unchecked">
+                <span> "Tous les événements"
+              <input type="checkbox">
+        <div.group.relative.isolate.min-h-0.flex-1.[&_[data-testid^=draft-]]:border-dashed.[&_[data-testid^=draft-]]:border-(--c-text)/70.[&_[data-testid^=rush-mine-]]:bg-(--c-text)/30>
+          <div.flex.h-full.flex-col.overflow-hidden.rounded-sm.border.border-brand-900/20.dark:border-white/15>
+            <div.flex.shrink-0.flex-wrap.items-center.justify-between.gap-2.bg-white/4.border-b>
+              <h2.truncate.font-semibold.text-sm> "9–15 déc. 2026"
+              <div.flex.items-center.gap-1>
+                <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Now"
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Previous" type="button">
+                  <svg.lucide.lucide-chevron-left.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke].rtl:rotate-180>
+                <button.inline-flex.items-center.justify-center.aspect-square.shrink-0.select-none.font-medium.uppercase aria-label="Next" type="button">
+                  <svg.lucide.lucide-chevron-right.stroke-[1.5].[&_*]:[vector-effect:non-scaling-stroke].rtl:rotate-180>
+                <div.data-[orientation=vertical]:flex.ms-1>
+                  <div.relative.flex.data-[orientation=horizontal]:border-b.data-[orientation=vertical]:flex-col.data-[orientation=vertical]:border-e.border-brand-900/20.dark:border-white/15.gap-1.5 role="tablist">
+                    <div.z-0.box-border.[--indicator-duration:var(--duration-normal)].motion-reduce:[--indicator-duration:0s].data-[orientation=horizontal]:[--tabs-top:0px].data-[orientation=horizontal]:[--tabs-height:100%].data-[orientation=vertical]:[--tabs-left:0px].data-[orientation=vertical]:[--tabs-width:100%]>
+                    <button.relative.z-1.cursor-pointer.text-center.font-medium.whitespace-nowrap.select-none.data-[orientation=vertical]:text-start role="tab" type="button"> "Week"
+                    <button.relative.z-1.cursor-pointer.text-center.font-medium.whitespace-nowrap.select-none.data-[orientation=vertical]:text-start role="tab" type="button"> "Month"
+                    <button.relative.z-1.cursor-pointer.text-center.font-medium.whitespace-nowrap.select-none.data-[orientation=vertical]:text-start role="tab" type="button"> "Year"
+            <div.min-h-0.flex-1>
+              <div.flex.h-full.flex-col>
+                <div.min-h-0.flex-1>
+                  <div.relative.h-full.min-w-0.overflow-auto.@container.select-none.rtl:[--sch-inline-dir:-1]>
+                    <div.relative.grid.min-h-full.min-w-max.overflow-x-clip>
+                      <div.sticky.top-0.z-40.col-span-full.row-1.grid.border-b.border-brand-900/20>
+                        <div.sticky.inset-s-0.bg-brand-50/90.backdrop-blur-lg.dark:bg-brand-950/85>
+                        <button.truncate.px-2.py-2.text-center.text-sm.font-medium.hover:bg-black/5.dark:hover:bg-white/8 type="button"> "mer. 9"
+                        <button.truncate.px-2.py-2.text-center.text-sm.font-medium.hover:bg-black/5.dark:hover:bg-white/8 type="button"> "jeu. 10"
+                        <button.truncate.px-2.py-2.text-center.text-sm.font-medium.hover:bg-black/5.dark:hover:bg-white/8 type="button"> "ven. 11"
+                        <button.truncate.px-2.py-2.text-center.text-sm.font-medium.hover:bg-black/5.dark:hover:bg-white/8 type="button"> "sam. 12"
+                        <button.truncate.px-2.py-2.text-center.text-sm.font-medium.hover:bg-black/5.dark:hover:bg-white/8 type="button"> "dim. 13"
+                        <button.truncate.px-2.py-2.text-center.text-sm.font-medium.hover:bg-black/5.dark:hover:bg-white/8 type="button"> "lun. 14"
+                        <button.truncate.px-2.py-2.text-center.text-sm.font-medium.hover:bg-black/5.dark:hover:bg-white/8 type="button"> "mar. 15"
+                      <div.sticky.inset-s-0.z-30.row-2.flex.flex-col.border-e.bg-brand-50/90>
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "00 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "01 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "02 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "03 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "04 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "05 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "06 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "07 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "08 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "09 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "10 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "11 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "12 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "13 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "14 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "15 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "16 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "17 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "18 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "19 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "20 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "21 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "22 h"
+                        <div.flex-1.shrink-0.pe-2.text-end.text-[10px].text-black/50.dark:text-white/50.opacity-100> "23 h"
+                        <span.pointer-events-none.absolute.-inset-e-0.75.-translate-y-1/2.whitespace-nowrap.rounded-full.bg-(--sch-now-line-color).px-1.5> "17:44"
+                      <div.relative.col-[2/-1].row-2.min-w-0>
+                        <div.pointer-events-none.absolute.inset-x-0.[--sch-now-line-color:var(--color-red-500)].z-10>
+                          <div.absolute.inset-x-0.top-0.-translate-y-1/2.rounded-full.border-t.border-(--sch-now-line-color)/30>
+                      <div.pointer-events-none.relative.col-[2/-1].row-2.min-w-0.overflow-y-clip>
+                        <div.group/preview.pointer-events-none.absolute.hidden.rounded-sm.border-2.select-none.z-26>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.hidden.rounded-sm.border-2.select-none.z-26>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.hidden.rounded-sm.border-2.select-none.z-26>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.hidden.rounded-sm.border-2.select-none.z-26>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.hidden.rounded-sm.border-2.select-none.z-26>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.hidden.rounded-sm.border-2.select-none.z-26>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.hidden.rounded-sm.border-2.select-none.z-26>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.z-26.hidden.select-none.rounded-sm.[&:has([data-schedule-part=drag-ghost-label]:not(:empty))]:z-27>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.z-26.hidden.select-none.rounded-sm.[&:has([data-schedule-part=drag-ghost-label]:not(:empty))]:z-27>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.z-26.hidden.select-none.rounded-sm.[&:has([data-schedule-part=drag-ghost-label]:not(:empty))]:z-27>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.z-26.hidden.select-none.rounded-sm.[&:has([data-schedule-part=drag-ghost-label]:not(:empty))]:z-27>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.z-26.hidden.select-none.rounded-sm.[&:has([data-schedule-part=drag-ghost-label]:not(:empty))]:z-27>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.z-26.hidden.select-none.rounded-sm.[&:has([data-schedule-part=drag-ghost-label]:not(:empty))]:z-27>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                        <div.group/preview.pointer-events-none.absolute.z-26.hidden.select-none.rounded-sm.[&:has([data-schedule-part=drag-ghost-label]:not(:empty))]:z-27>
+                          <span.pointer-events-none.absolute.start-1.top-0.truncate.rounded-xs.px-1.py-px>
+                      <div.pointer-events-none.relative.col-[2/-1].row-2.min-w-0>
+                        <div.absolute.z-28.rounded-sm.opacity-0.outline-none.focus-visible:opacity-100.border-2.border-brand-500 role="application" aria-label="New event">
+                      <div.relative.row-2.h-full.overflow-y-clip>
+                        <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
+                        <div.pointer-events-auto.absolute.inset-0.cursor-not-allowed.bg-black/4.dark:bg-white/6>
+                        <button.@container-size/sch-chip.absolute.select-none.rounded-sm.px-2.text-start.text-xs.flex aria-label="Tu vas corriger jpanicuc sur Libft, 13:00 – 13:30" data-state="closed" type="button">
+                          <div.sticky.top-(--sch-header-height,0px).flex.items-start.gap-1.py-0.[@container_sch-chip_(height>=calc(1rem+4px))]:py-0.5.[@container_sch-chip_(height>=calc(1rem+8px))]:py-1>
+                            <div.min-w-0.flex-1>
+                        <div.pointer-events-none.absolute.inset-x-0.[--sch-now-line-color:var(--color-red-500)].z-20>
+                          <div.absolute.inset-x-0.top-0.-translate-y-1/2.rounded-full.border-t-2.border-(--sch-now-line-color)>
+                      <div.relative.row-2.h-full.overflow-y-clip.border-s.border-brand-900/20.dark:border-white/15>
+                        <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
+                      <div.relative.row-2.h-full.overflow-y-clip.border-s.border-brand-900/20.dark:border-white/15>
+                        <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
+                      <div.relative.row-2.h-full.overflow-y-clip.border-s.border-brand-900/20.dark:border-white/15>
+                        <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
+                      <div.relative.row-2.h-full.overflow-y-clip.border-s.border-brand-900/20.dark:border-white/15>
+                        <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
+                      <div.relative.row-2.h-full.overflow-y-clip.border-s.border-brand-900/20.dark:border-white/15>
+                        <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
+                      <div.relative.row-2.h-full.overflow-y-clip.border-s.border-brand-900/20.dark:border-white/15>
+                        <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
+                        <button.@container-size/sch-chip.absolute.select-none.rounded-sm.px-2.text-start.text-xs.flex aria-label="[Inside Tech] Dans les coulisses des data centers : entrepre" data-state="closed" type="button">
+                          <div.sticky.top-(--sch-header-height,0px).flex.items-start.gap-1.py-0.[@container_sch-chip_(height>=calc(1rem+4px))]:py-0.5.[@container_sch-chip_(height>=calc(1rem+8px))]:py-1>
+                            <span.mt-0.5.shrink-0.[&_svg]:size-3>
+                            <div.min-w-0.flex-1>
+                    <div.sr-only role="status">
+                    <span> "Arrow keys move the event: up and down by one slot, left and right by one day. H"
+                    <span> "Up and down arrows move this edge by one slot. Hold Shift for four slots, or Alt"
+                    <span> "Arrow keys pick a time slot: up and down by one slot, left and right by one day."
+          <div.pointer-events-none.absolute.inset-x-0.bottom-0.z-45.flex.justify-center.p-3>
+            <ul.gap-x-4.gap-y-1.px-3.py-1.5.flex.flex-wrap.items-center.justify-center>
+              <li.gap-2.flex.items-center> "Corrections"
+                <span.size-[9px].shrink-0.rounded-full.bg-(--c-text)>
+              <li.gap-2.flex.items-center> "Mes créneaux ouverts"
+                <span.size-[9px].shrink-0.rounded-full.bg-(--c-text)>
+              <li.gap-2.flex.items-center> "Brouillons"
+                <span.size-[9px].shrink-0.rounded-full.border.border-(--c-text).bg-(--c-soft).border-dashed>
+              <li.gap-2.flex.items-center> "Mes événements"
+                <span.size-[9px].shrink-0.rounded-full.bg-(--c-text)>
+
+--- TEXTE ---
+Ton campus : Marseille
+Marseille
+Heure locale sur ton campus de Marseille
+mer. 09 déc. · 17:44:41
+Configurer l'arrêt
+--:--
+--:--
+Bus 65-107-144 : Marché de Noël Allauch Village
+•
+Bus 4, 4B, 15S, 50, 96, 98 : ouverture des centres commerciaux service renforcé
+•
+Bus 25, 36, 36B : travaux d'urgence rue Condorcet
+•
+P+R Rond-Point du Prado et Teisseire Dromel : évènement sportif stade CEPAC Vélodrome
+•
+Bus 28, 28B, 36, 36B : Réorganisation des terminus du Pole d’Echanges de Bougainville
+CALENDRIER
+
+Tout ce qui a une date — tes créneaux, tes corrections et les inscriptions à venir.
+
+Tous les événements
+9–15 DÉC. 2026
+NOW
+Week
+Month
+Year
+mer. 9
+jeu. 10
+ven. 11
+sam. 12
+dim. 13
+lun. 14
+mar. 15
+00 h
+01 h
+02 h
+03 h
+04 h
+05 h
+06 h
+07 h
+08 h
+09 h
+10 h
+11 h
+12 h
+13 h
+14 h
+15 h
+16 h
+17 h
+18 h
+19 h
+20 h
+21 h
+22 h
+23 h
+17:44
+
+Tu vas corriger jpanicuc sur Libft
+
+[Inside Tech] Dans les coulisses des data centers : entrepreneuriat, IA et enjeux environnementaux 🌍
+
+10:30 – 12:00
+
+Corrections
+Mes créneaux ouverts
+Brouillons
+Mes événements
