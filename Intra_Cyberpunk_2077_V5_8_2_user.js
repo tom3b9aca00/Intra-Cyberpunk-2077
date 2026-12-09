@@ -567,6 +567,25 @@
     })[ch]);
   }
 
+  // Réglages (modifiables dans le panneau ⚙ RÉGLAGES)
+  const SET_KEY = 'ryb-settings';
+  const SET_DEFAULT = {
+    freq: 'normal', reminders: true, names: true, week: true, contracts: true, alerts: true, johnny: true,
+    effects: 'full', daynight: true, relic: true, flatline: true, breaches: true, countdown: true, tags: true
+  };
+
+  const rybSet = (() => {
+    try { return { ...SET_DEFAULT, ...JSON.parse(GM_getValue(SET_KEY, '{}')) }; } catch { return { ...SET_DEFAULT }; }
+  })();
+
+  function setOpt(key, value) {
+    rybSet[key] = value;
+    GM_setValue(SET_KEY, JSON.stringify(rybSet));
+  }
+
+  // minutes entre deux messages selon le réglage « Fréquence »
+  const MSG_FREQ = { off: null, rare: [15, 30], normal: [6, 14], often: [3, 6] };
+
   // ============================================================
   // 14b. FOND ANIMÉ CYBERPUNK (CSS uniquement : zéro calcul par image)
   // ============================================================
@@ -4371,12 +4390,20 @@
   function scheduleTakemura(first = false) {
     clearTimeout(tkTimer);
 
+    const every = MSG_FREQ[rybSet.freq];
+
+    // messages désactivés : on revérifie le réglage plus tard
+    if (!every) {
+      tkTimer = setTimeout(() => scheduleTakemura(), 5 * 60000);
+      return;
+    }
+
     const last = Number(GM_getValue(TK_LAST_KEY, 0)) || 0;
-    const range = first ? TK.firstDelay : TK.every;
+    const range = first ? TK.firstDelay : every;
     let delay = tkRand(range[0], range[1]) * 60000;
 
     // Respecte l'intervalle même après un rechargement de page.
-    const minGap = TK.every[0] * 60000;
+    const minGap = every[0] * 60000;
     delay = Math.max(delay, last + minGap - Date.now());
 
     tkTimer = setTimeout(async () => {
@@ -6641,6 +6668,8 @@
       </button>
       <div class="clan-cred"><em>CRED</em><b>1</b><span><i></i></span></div>
       <button type="button" class="clan-msgs" title="Historique des messages"><b class="m-ico">✉</b><span>MESSAGES</span></button>
+      <button type="button" class="clan-msgs clan-lex" title="Lexique de Night City"><b class="m-ico">❖</b><span>LEXIQUE</span></button>
+      <button type="button" class="clan-msgs clan-set" title="Réglages"><b class="m-ico">⚙</b><span>RÉGLAGES</span></button>
       <div class="clan-list" id="${CLAN_PICKER_ID}-list">
       ${CLANS.map(clan => `
         <button type="button" data-clan="${clan}" style="--c:${CLAN_INFO[clan].color}" aria-pressed="false" title="${CLAN_INFO[clan].name} \u2014 ${CLAN_INFO[clan].sub}">
@@ -6652,6 +6681,16 @@
     `;
 
     picker.addEventListener('click', event => {
+      if (event.target.closest('.clan-lex')) {
+        lexiconToggle();
+        return;
+      }
+
+      if (event.target.closest('.clan-set')) {
+        settingsToggle();
+        return;
+      }
+
       if (event.target.closest('.clan-msgs')) {
         msgHistoryToggle();
         return;
@@ -8491,7 +8530,7 @@
   let vbBreachTimer = 0;
 
   function vbBreach() {
-    if (CLAN !== 'voodoo' || document.hidden) return vbScheduleBreach();
+    if (CLAN !== 'voodoo' || document.hidden || !rybSet.breaches || rybSet.effects === 'reduced') return vbScheduleBreach();
 
     const w = 140 + Math.random() * 320;
     const h = 50 + Math.random() * 160;
@@ -10319,6 +10358,12 @@
       return { who: ids[0], contact: RYB_CONTACTS[ids[0]], thread: msgPick(ctx[key]) };
     }
 
+    const logins = rybSet.names ? msgJson(MSG_LOGINS_KEY, []) : [];
+    if (logins.length && Math.random() < .15) {
+      const spot = (CLAN_EVAL[CLAN] || CLAN_EVAL.nightcity).spot;
+      return { who: ids[0], contact: ids[0] === 'takemura' ? null : RYB_CONTACTS[ids[0]], thread: [{ text: spot(msgPick(logins)) }] };
+    }
+
     const who = msgPick(ids);
     if (who === 'takemura') return { who, contact: null, thread: nextThread() };
     return { who, contact: RYB_CONTACTS[who], thread: msgPick(CONTACT_THREADS[who]) };
@@ -10326,11 +10371,14 @@
 
   async function rybMessageTick() {
     const r = Math.random();
+    const pJohnny = johnnyChance();
+    const pAlert = pJohnny + (rybSet.alerts ? .12 : 0);
+    const pContract = pAlert + (rybSet.contracts ? .14 : 0);
 
-    if (r < .04) { rybJohnny(); return; }
-    if (r < .16) { rybAlert(); return; }
+    if (r < pJohnny) { rybJohnny(); return; }
+    if (r < pAlert) { rybAlert(); return; }
 
-    const m = r < .30 ? msgContract() : msgFromClan();
+    const m = r < pContract ? msgContract() : msgFromClan();
     await showTakemura(m.thread, m.contact, m.who);
   }
 
@@ -10390,10 +10438,19 @@
 
     keep.sort((a, b) => a.t - b.t);
     GM_setValue(MSG_AGENDA_KEY, JSON.stringify(keep.slice(0, 80)));
+
+    // logins des correcteurs / corrigés, pour les messages
+    const logins = msgJson(MSG_LOGINS_KEY, []);
+    let added = false;
+    for (const e of found) {
+      const info = msgEvalInfo(e.title);
+      if (info && !logins.includes(info.login)) { logins.push(info.login); added = true; }
+    }
+    if (added) GM_setValue(MSG_LOGINS_KEY, JSON.stringify(logins.slice(-30)));
   }
 
   function msgCheckAgenda() {
-    if (tkBusy || document.hidden || !document.body) return;
+    if (!rybSet.reminders || tkBusy || document.hidden || !document.body) return;
 
     const done = msgJson(MSG_AGENDA_DONE_KEY, []);
     const soon = msgJson(MSG_AGENDA_KEY, []).find(e => {
@@ -10409,7 +10466,11 @@
     const ids = CLAN_CONTACTS[CLAN] || CLAN_CONTACTS.nightcity;
     const ctx = CLAN_CONTEXT[CLAN] || CLAN_CONTEXT.nightcity;
     const min = Math.max(1, Math.round((soon.t - Date.now()) / 60000));
-    showTakemura(ctx.reminder(soon.title, min), ids[0] === 'takemura' ? null : RYB_CONTACTS[ids[0]], ids[0]);
+    const info = rybSet.names ? msgEvalInfo(soon.title) : null;
+    const evalT = info && (CLAN_EVAL[CLAN] || CLAN_EVAL.nightcity)[info.role];
+    const thread = evalT ? [{ text: evalT(info.login, info.project, min) }] : ctx.reminder(soon.title, min);
+
+    showTakemura(thread, ids[0] === 'takemura' ? null : RYB_CONTACTS[ids[0]], ids[0]);
   }
 
   setInterval(msgCheckAgenda, 60000);
@@ -10424,6 +10485,7 @@
     const saved = msgJson(MSG_PROGRESS_KEY, {});
     let changed = false;
     let success = null;
+    let failed = null;
 
     main.querySelectorAll('a[href*="/student/me/projects/"]').forEach(a => {
       const name = a.textContent.trim();
@@ -10432,6 +10494,7 @@
 
       if (saved[name] !== status) {
         if (saved[name] && saved[name] !== 'Réussi' && status === 'Réussi') success = name;
+        if (saved[name] && !MSG_FAIL_RE.test(saved[name]) && MSG_FAIL_RE.test(status)) failed = name;
         saved[name] = status;
         changed = true;
       }
@@ -10439,6 +10502,15 @@
 
     if (!changed) return;
     GM_setValue(MSG_PROGRESS_KEY, JSON.stringify(saved));
+
+    if (failed) {
+      const ids = CLAN_CONTACTS[CLAN] || CLAN_CONTACTS.nightcity;
+      const thread = (CLAN_FAIL[CLAN] || CLAN_FAIL.nightcity)(failed);
+      const contact = ids[0] === 'takemura' ? null : RYB_CONTACTS[ids[0]];
+      rybFlatline(failed);
+      const tryShow = () => (tkBusy ? setTimeout(tryShow, 4000) : showTakemura(thread, contact, ids[0]));
+      setTimeout(tryShow, rybSet.flatline ? 5200 : 1500);
+    }
 
     if (success) {
       const ids = CLAN_CONTACTS[CLAN] || CLAN_CONTACTS.nightcity;
@@ -10523,7 +10595,7 @@
     const el = document.createElement('div');
     el.id = CRED_TOAST_ID;
     el.setAttribute('role', 'status');
-    el.style.setProperty('--c', clanColor());
+    el.style.setProperty('--c', CLAN_INFO[CLAN]?.color || '#defe47');
     el.innerHTML = `<small>STREET CRED</small><b>NIVEAU ${level}</b><span>${escapeHtml(rank)}</span>`;
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 4200);
@@ -10811,7 +10883,7 @@
   // le lundi (une fois par semaine), quelques secondes après l'arrivée
   setTimeout(() => {
     const now = new Date();
-    if (now.getDay() !== 1 || GM_getValue(WEEK_KEY, '') === weekKey(now)) return;
+    if (!rybSet.week || now.getDay() !== 1 || GM_getValue(WEEK_KEY, '') === weekKey(now)) return;
     GM_setValue(WEEK_KEY, weekKey(now));
     weekSummaryShow();
   }, 20000);
@@ -10842,10 +10914,13 @@
     'msg             → historique des messages',
     'cred            → ta Street Cred',
     'semaine         → résumé de la semaine',
+    'reglages        → panneau de réglages',
+    'lexique [mot]   → lexique de l’argot (ou la définition d’un mot)',
+    'tag             → un clan rival tague ta page',
     'clear           → effacer · Échap → fermer'
   ];
 
-  const TERM_CMDS = ['accueil', 'profil', 'exam', 'cal', 'abs', 'prog', 'skills', 'clan ', 'msg', 'cred', 'semaine', 'aide', 'clear'];
+  const TERM_CMDS = ['accueil', 'profil', 'exam', 'cal', 'abs', 'prog', 'skills', 'clan ', 'msg', 'cred', 'semaine', 'reglages', 'lexique ', 'tag', 'aide', 'clear'];
   let termHist = [];
 
   // navigation sans recharger : lien existant, sinon l'historique du navigateur
@@ -10866,7 +10941,7 @@
 
     const el = document.createElement('div');
     el.id = TERM_ID;
-    el.style.setProperty('--c', clanColor());
+    el.style.setProperty('--c', CLAN_INFO[CLAN]?.color || '#defe47');
     el.innerHTML = `
       <div class="t-box" role="dialog" aria-label="Terminal">
         <div class="t-top"><span>NETRUNNER // ${escapeHtml(CLAN_INFO[CLAN].name)}</span><span>ÉCHAP POUR FERMER</span></div>
@@ -10924,7 +10999,7 @@
         if (!clan) { print('Clan inconnu. Essaie : nc, maelstrom, tyger, mox, voodoo, valentinos', 'err'); return; }
         print('Allégeance transférée : ' + CLAN_INFO[clan].name);
         setClan(clan);
-        el.style.setProperty('--c', clanColor());
+        el.style.setProperty('--c', CLAN_INFO[CLAN]?.color || '#defe47');
         el.querySelector('.t-top span').textContent = 'NETRUNNER // ' + CLAN_INFO[CLAN].name;
       } else if (cmd === 'msg' || cmd === 'messages') {
         close();
@@ -10936,6 +11011,22 @@
       } else if (cmd === 'semaine' || cmd === 'week') {
         close();
         weekSummaryShow();
+      } else if (cmd === 'lexique' || cmd === 'lex') {
+        const word = args.join(' ');
+        const found = word ? lexFind(word) : [];
+        if (!word) { close(); lexiconToggle(); }
+        else if (!found.length) print(`« ${word} » : inconnu au lexique.`, 'dim');
+        else found.slice(0, 4).forEach(e => {
+          print(`${e.w[0].toUpperCase()} (${e.o}) : ${e.m}`);
+          if (e.l) print(e.l, 'dim');
+        });
+      } else if (cmd === 'tag') {
+        close();
+        tagRemove(false);
+        rybTag(TAG_STYLES[arg] ? arg : null);
+      } else if (cmd === 'reglages' || cmd === 'réglages' || cmd === 'settings') {
+        close();
+        settingsToggle();
       } else if (cmd === 'johnny') {
         close();
         rybJohnny();
@@ -11007,6 +11098,1387 @@
     }
   }, true);
 
+  // ============================================================
+  // 14y. CORRECTEURS DANS LES MESSAGES, FLATLINED, JOUR / NUIT,
+  //      MODE RELIC, PANNEAU DE RÉGLAGES
+  // ============================================================
+
+  const MSG_LOGINS_KEY = 'ryb-logins';
+  const FLAT_ID = 'ryb-flatline';
+  const SKY_ID = 'ryb-sky';
+  const RELIC_ID = 'ryb-relic';
+  const SET_ID = 'ryb-settings';
+
+  // ---------- correcteurs : repérés dans les titres de l'agenda ----------
+  function msgEvalInfo(title) {
+    let m = /^Tu vas corriger\s+(\S+)\s+sur\s+(.+)$/i.exec(title || '');
+    if (m) return { role: 'you', login: m[1], project: m[2] };
+
+    m = /^(\S+)\s+va\s+te\s+corriger\s+sur\s+(.+)$/i.exec(title || '') ||
+      /corrig\S*\s+par\s+(\S+)\s+sur\s+(.+)$/i.exec(title || '');
+    if (m) return { role: 'them', login: m[1], project: m[2] };
+
+    return null;
+  }
+
+  const CLAN_EVAL = {
+    nightcity: {
+      you: (l, p, m) => `Dans ${m} minutes, vous évaluez ${l} sur ${p}. Soyez juste, mais exigeant.`,
+      them: (l, p, m) => `${l} vient évaluer votre ${p} dans ${m} minutes. Préparez votre défense.`,
+      spot: l => `J’ai remarqué un certain ${l} dans votre agenda. Restez sur vos gardes.`
+    },
+    maelstrom: {
+      you: (l, p, m) => `${l} passe sur le billard dans ${m} min. Sois sans pitié.`,
+      them: (l, p, m) => `${l} vient inspecter ton ${p} dans ${m} min. Ne flanche pas.`,
+      spot: l => `${l}… On a un dossier là-dessus. Rien de bon.`
+    },
+    tyger: {
+      you: (l, p, m) => `Tu juges ${l} sur ${p} dans ${m} minutes. Le clan attend de la rigueur.`,
+      them: (l, p, m) => `${l} évaluera ton ${p} dans ${m} minutes. Ne perds pas la face.`,
+      spot: l => `${l}. Un nom de plus dans les registres du clan.`
+    },
+    mox: {
+      you: (l, p, m) => `Tu corriges ${l} sur ${p} dans ${m} min. Sois sympa, mais honnête ♥`,
+      them: (l, p, m) => `${l} vient corriger ton ${p} dans ${m} min. Tu gères, on est avec toi ♥`,
+      spot: l => `T’as croisé ${l} ? S’il y a le moindre souci, tu me dis.`
+    },
+    voodoo: {
+      you: (l, p, m) => `${l} se connecte dans ${m} min pour ${p}. Teste ses défenses.`,
+      them: (l, p, m) => `${l} va sonder ton ${p} dans ${m} min. Ne laisse aucune faille.`,
+      spot: l => `${l} rôde sur le réseau. Je surveille. Méfie-toi.`
+    },
+    valentinos: {
+      you: (l, p, m) => `Tu corriges ${l} sur ${p} dans ${m} min. Sois juste, comme avec la familia.`,
+      them: (l, p, m) => `${l} vient voir ton ${p} dans ${m} min. ¡Ánimo, choom!`,
+      spot: l => `${l} ? C’est de la familia ou pas ? Je demande pour Mamá.`
+    }
+  };
+
+  // ---------- FLATLINED : un projet passe en échec ----------
+  const MSG_FAIL_RE = /échou|échec|raté|fail/i;
+
+  const CLAN_FAIL = {
+    nightcity: n => [{ text: `${n}. Un revers, pas une défaite. Relevez-vous.` }, { text: 'Le samouraï tombe sept fois et se relève huit.' }],
+    maelstrom: n => [{ text: `${n} t’a eu. Ça arrive. Remplace la pièce défectueuse et recommence.` }],
+    tyger: n => [{ text: `${n} : échec. Le clan te donne une seconde chance. Pas de troisième.` }],
+    mox: n => [{ text: `Hé… ${n}, c’est pas passé. C’est pas grave ♥` }, { text: 'Viens au Lizzie’s, on en parle, et on repart ensemble.' }],
+    voodoo: n => [{ text: `Le Blackwall a repoussé ${n}. Les loas t’éprouvent. Réessaie.` }],
+    valentinos: n => [{ text: `Choom… ${n}, c’est raté. Mais la familia ne laisse personne tomber.` }, { text: 'Mamá t’a gardé une assiette. Et après, on y retourne.' }]
+  };
+
+  function rybFlatline(project = 'PROJET') {
+    if (!rybSet.flatline || !document.body) return;
+    document.getElementById(FLAT_ID)?.remove();
+
+    const el = document.createElement('div');
+    el.id = FLAT_ID;
+    el.setAttribute('role', 'alert');
+    el.innerHTML = `
+      <svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60 H170 L185 60 L195 20 L210 100 L222 45 L232 60 H300 L312 60 L320 30 L332 92 L342 60 H600" />
+      </svg>
+      <b data-t="FLATLINED">FLATLINED</b>
+      <span>${escapeHtml(project)} // ÉCHEC</span>
+    `;
+
+    const close = () => el.remove();
+    el.addEventListener('click', close);
+    document.body.appendChild(el);
+    setTimeout(close, 4600);
+  }
+
+  // ---------- jour / nuit ----------
+  function rybTimeOfDay(h = new Date().getHours()) {
+    if (h >= 20 || h < 6) return 'night';
+    if (h < 9) return 'dawn';
+    if (h < 17) return 'day';
+    return 'dusk';
+  }
+
+  function ensureDayNight() {
+    const html = document.documentElement;
+    const want = rybSet.daynight ? rybTimeOfDay() : '';
+
+    if ((html.getAttribute('data-ryb-time') || '') !== want) {
+      if (want) html.setAttribute('data-ryb-time', want);
+      else html.removeAttribute('data-ryb-time');
+    }
+
+    let sky = document.getElementById(SKY_ID);
+    if (!want) { sky?.remove(); return; }
+
+    if (!sky && document.body) {
+      sky = document.createElement('div');
+      sky.id = SKY_ID;
+      sky.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sky);
+    }
+  }
+
+  setInterval(ensureDayNight, 5 * 60000);
+
+  // ---------- mode Relic : Johnny prend le dessus à haute Street Cred ----------
+  let relicTimer = 0;
+
+  function relicLevel() {
+    return typeof credCompute === 'function' ? credCompute().level : 1;
+  }
+
+  function rybRelicGlitch() {
+    if (!document.body || document.getElementById(RELIC_ID)) return;
+
+    const level = relicLevel();
+    const html = document.documentElement;
+
+    const el = document.createElement('div');
+    el.id = RELIC_ID;
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `
+      ${level >= 35 ? `<img src="${JOHNNY_BUST}" alt="">` : ''}
+      <span>RELIC // ERREUR DE SYNCHRONISATION // SILVERHAND.EXE</span>
+    `;
+
+    html.classList.add('ryb-relic-glitch');
+    document.body.appendChild(el);
+
+    setTimeout(() => {
+      el.remove();
+      html.classList.remove('ryb-relic-glitch');
+    }, 900);
+  }
+
+  function relicSchedule() {
+    clearTimeout(relicTimer);
+    if (!rybSet.relic) return;
+
+    const level = relicLevel();
+    // rien avant le niveau 20, puis de plus en plus souvent
+    const minutes = level < 20 ? 10 : Math.max(3, 16 - level / 4) * (0.6 + Math.random() * 0.8);
+
+    relicTimer = setTimeout(() => {
+      if (rybSet.relic && relicLevel() >= 20 && !document.hidden && rybSet.effects !== 'reduced') rybRelicGlitch();
+      relicSchedule();
+    }, minutes * 60000);
+  }
+
+  relicSchedule();
+
+  // probabilité de Johnny : 4 %, et jusqu'à 16 % à haute Street Cred en mode Relic
+  function johnnyChance() {
+    if (!rybSet.johnny) return 0;
+    const bonus = rybSet.relic ? Math.max(0, relicLevel() - 15) * 0.003 : 0;
+    return Math.min(0.16, 0.04 + bonus);
+  }
+
+  // ---------- panneau de réglages ----------
+  const SET_FIELDS = [
+    { h: 'MESSAGES' },
+    { k: 'freq', label: 'Fréquence', opts: [['off', 'Aucun'], ['rare', 'Rares'], ['normal', 'Normaux'], ['often', 'Fréquents']] },
+    { k: 'reminders', label: 'Rappels d’agenda (30 min avant)' },
+    { k: 'names', label: 'Noms des correcteurs dans les messages' },
+    { k: 'week', label: 'Résumé de la semaine (lundi)' },
+    { k: 'contracts', label: 'Contrats de fixer' },
+    { k: 'alerts', label: 'Alertes NCPD / NetWatch' },
+    { k: 'johnny', label: 'Johnny Silverhand' },
+    { h: 'EFFETS' },
+    { k: 'effects', label: 'Animations', opts: [['full', 'Complètes'], ['reduced', 'Réduites']] },
+    { k: 'daynight', label: 'Ambiance jour / nuit' },
+    { k: 'relic', label: 'Mode Relic (dès Street Cred 20)' },
+    { k: 'flatline', label: 'Écran FLATLINED en cas d’échec' },
+    { k: 'breaches', label: 'Brèches du Blackwall (Voodoo Boys)' },
+    { k: 'tags', label: 'Tags des clans rivaux' },
+    { h: 'HOME' },
+    { k: 'countdown', label: 'Compte à rebours sur la TV du Home' }
+  ];
+
+  function settingsApply(key) {
+    if (key === 'freq') scheduleTakemura();
+    if (key === 'relic') relicSchedule();
+    if (key === 'daynight') ensureDayNight();
+    if (key === 'breaches' && typeof vbScheduleBreach === 'function') vbScheduleBreach();
+    if (key === 'countdown') cdTick(true);
+    if (key === 'tags') tagSchedule(true);
+    ensureSettingsClasses();
+  }
+
+  function ensureSettingsClasses() {
+    const html = document.documentElement;
+    const calm = rybSet.effects === 'reduced';
+    if (html.classList.contains('ryb-calm') !== calm) html.classList.toggle('ryb-calm', calm);
+  }
+
+  function settingsToggle() {
+    const open = document.getElementById(SET_ID);
+    if (open) { open.remove(); return; }
+
+    const el = document.createElement('div');
+    el.id = SET_ID;
+    el.style.setProperty('--c', CLAN_INFO[CLAN]?.color || '#defe47');
+
+    const render = () => SET_FIELDS.map(f => {
+      if (f.h) return `<h3>${f.h}</h3>`;
+      if (f.opts) {
+        return `<div class="s-row"><span>${f.label}</span><div class="s-seg">${f.opts.map(([v, t]) =>
+          `<button type="button" data-k="${f.k}" data-v="${v}" aria-pressed="${rybSet[f.k] === v}">${t}</button>`).join('')}</div></div>`;
+      }
+      return `<label class="s-row"><span>${f.label}</span><input type="checkbox" data-k="${f.k}" ${rybSet[f.k] ? 'checked' : ''}></label>`;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="s-box" role="dialog" aria-label="Réglages">
+        <header>RÉGLAGES // ${escapeHtml(CLAN_INFO[CLAN]?.name || 'NIGHT CITY')}<button type="button" class="s-x" aria-label="Fermer">×</button></header>
+        <div class="s-body">${render()}</div>
+        <footer>
+          <button type="button" class="s-reset">Réglages par défaut</button>
+          <button type="button" class="s-clear">Effacer l’historique des messages</button>
+        </footer>
+      </div>
+    `;
+
+    const body = el.querySelector('.s-body');
+
+    el.addEventListener('click', event => {
+      if (event.target === el || event.target.closest('.s-x')) { el.remove(); return; }
+
+      const seg = event.target.closest('button[data-v]');
+      if (seg) {
+        setOpt(seg.dataset.k, seg.dataset.v);
+        body.innerHTML = render();
+        settingsApply(seg.dataset.k);
+        return;
+      }
+
+      if (event.target.closest('.s-reset')) {
+        Object.keys(SET_DEFAULT).forEach(k => setOpt(k, SET_DEFAULT[k]));
+        body.innerHTML = render();
+        Object.keys(SET_DEFAULT).forEach(settingsApply);
+        return;
+      }
+
+      if (event.target.closest('.s-clear')) {
+        GM_setValue(MSG_HISTORY_KEY, '[]');
+        event.target.textContent = 'Historique effacé';
+      }
+    });
+
+    el.addEventListener('change', event => {
+      const box = event.target.closest('input[data-k]');
+      if (!box) return;
+      setOpt(box.dataset.k, box.checked);
+      settingsApply(box.dataset.k);
+    });
+
+    el.addEventListener('keydown', event => {
+      if (event.key === 'Escape') el.remove();
+    });
+
+    document.body.appendChild(el);
+    el.querySelector('.s-x').focus();
+  }
+
+  GM_addStyle(`
+    /* ---------- FLATLINED ---------- */
+    #${FLAT_ID} {
+      position: fixed;
+      inset: 0;
+      z-index: 2147482900;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 10px;
+      cursor: pointer;
+      background: radial-gradient(ellipse at 50% 50%, #2a0006f0, #000 70%);
+      animation: fl-out .5s ease-in 4s forwards;
+    }
+
+    @keyframes fl-out { to { opacity: 0; visibility: hidden; } }
+
+    #${FLAT_ID} svg { width: min(70vw, 720px); height: 90px; overflow: visible; }
+
+    #${FLAT_ID} path {
+      fill: none;
+      stroke: #ff1f3d;
+      stroke-width: 3;
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      filter: drop-shadow(0 0 6px #ff1f3d);
+      animation: fl-ecg 1.6s linear forwards;
+    }
+
+    @keyframes fl-ecg { to { stroke-dashoffset: 0; } }
+
+    #${FLAT_ID} b {
+      position: relative;
+      color: #ff1f3d;
+      font: 900 clamp(46px, 9vw, 120px)/1 'Kode Mono', monospace;
+      letter-spacing: .1em;
+      text-shadow: 0 0 24px #ff1f3d;
+      opacity: 0;
+      animation: fl-in .5s steps(5) 1.5s forwards, fl-glitch 1.8s steps(1) 2s infinite;
+    }
+
+    #${FLAT_ID} b::after {
+      content: attr(data-t);
+      position: absolute;
+      inset: 0;
+      color: #00e5ff;
+      mix-blend-mode: screen;
+      clip-path: inset(40% 0 35% 0);
+      translate: 6px 0;
+      opacity: .7;
+    }
+
+    #${FLAT_ID} span {
+      color: #ffffffb3;
+      font: 700 13px 'Kode Mono', monospace;
+      letter-spacing: .3em;
+      opacity: 0;
+      animation: fl-in .3s steps(3) 2s forwards;
+    }
+
+    @keyframes fl-in { to { opacity: 1; } }
+
+    @keyframes fl-glitch {
+      0%, 100% { translate: 0 0; }
+      40% { translate: -5px 0; }
+      41% { translate: 4px 0; }
+      42% { translate: 0 0; }
+    }
+
+    /* ---------- jour / nuit ---------- */
+    #${SKY_ID} {
+      position: fixed;
+      inset: 0;
+      z-index: 2147480000;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      transition: opacity 2s, background 2s;
+    }
+
+    html[data-ryb-time="dawn"] #${SKY_ID} { background: linear-gradient(180deg, #ff9a6a, #ff5fa222 45%, #0000 75%); opacity: .45; }
+    html[data-ryb-time="day"] #${SKY_ID} { background: linear-gradient(180deg, #fff1c9, #ffe3a022 50%, #0000 80%); opacity: .35; }
+    html[data-ryb-time="dusk"] #${SKY_ID} { background: linear-gradient(180deg, #ff6a3d, #c13bff33 45%, #0000 80%); opacity: .45; }
+    html[data-ryb-time="night"] #${SKY_ID} { background: radial-gradient(ellipse at 50% 120%, #2a0a5a, #0000 60%); opacity: .5; }
+
+    /* la nuit, les néons s'intensifient ; le jour, ils se calment */
+    html[data-ryb-time="night"] :is([data-ryb-neon], #ryb-nightcity b, #ryb-mx-sign, #ryb-va-sign, #ryb-tc-sign) { filter: brightness(1.2) saturate(1.25); }
+    html[data-ryb-time="night"] #ryb-fx { opacity: 1; }
+    html[data-ryb-time="day"] :is([data-ryb-neon], #ryb-nightcity b) { filter: brightness(.9) saturate(.85); }
+    html[data-ryb-time="day"] #ryb-fx { opacity: .6; }
+    html[data-ryb-time="dawn"] #ryb-fx, html[data-ryb-time="dusk"] #ryb-fx { opacity: .8; }
+
+    /* ---------- mode Relic ---------- */
+    html.ryb-relic-glitch main { animation: relic-shake .9s steps(8); }
+
+    @keyframes relic-shake {
+      0%, 100% { translate: 0 0; }
+      15% { translate: -6px 0; }
+      30% { translate: 5px 2px; }
+      45% { translate: -3px -1px; }
+      60% { translate: 7px 0; }
+      75% { translate: -2px 1px; }
+    }
+
+    #${RELIC_ID} {
+      position: fixed;
+      inset: 0;
+      z-index: 2147482850;
+      pointer-events: none;
+      background:
+        linear-gradient(transparent 0 22%, #ff1a3a2e 22% 26%, transparent 26% 61%, #00e5ff26 61% 64%, transparent 64%),
+        repeating-linear-gradient(0deg, #ff1a3a14 0 2px, #0000 2px 5px);
+      mix-blend-mode: screen;
+      animation: relic-bands .9s steps(6) forwards;
+    }
+
+    @keyframes relic-bands {
+      0%   { opacity: 1; background-position: 0 0; }
+      50%  { opacity: .6; background-position: 0 30vh; }
+      100% { opacity: 0; background-position: 0 -20vh; }
+    }
+
+    #${RELIC_ID} img {
+      position: absolute;
+      right: 8vw;
+      bottom: 0;
+      height: 60vh;
+      opacity: .22;
+      filter: drop-shadow(0 0 20px #ff1a3a);
+      clip-path: inset(10% 0 30% 0);
+    }
+
+    #${RELIC_ID} span {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      translate: -50% 0;
+      padding: 3px 12px;
+      color: #fff;
+      background: #ff1a3a;
+      font: 700 12px 'Kode Mono', monospace;
+      letter-spacing: .26em;
+      white-space: nowrap;
+    }
+
+    /* ---------- animations réduites ---------- */
+    html.ryb-calm :is(#ryb-fx, #ryb-fx-top, #ryb-edges, #ryb-vb-layer, #ryb-va-layer, #ryb-mx-layer, #ryb-nightcity) *,
+    html.ryb-calm :is(#ryb-vb-layer, #ryb-va-layer, #ryb-mx-layer) { animation: none !important; }
+    html.ryb-calm #ryb-fx .ryb-rain, html.ryb-calm #ryb-fx .ryb-rain-msg { display: none !important; }
+
+    /* ---------- panneau de réglages ---------- */
+    #${SET_ID} {
+      --c: #defe47;
+      position: fixed;
+      inset: 0;
+      z-index: 2147482950;
+      display: grid;
+      place-items: center;
+      background: #000a;
+      backdrop-filter: blur(3px);
+    }
+
+    #${SET_ID} .s-box {
+      width: min(520px, calc(100vw - 32px));
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      color: #e8e8ea;
+      background: #060608f5;
+      border: 1px solid var(--c);
+      box-shadow: 0 0 40px color-mix(in oklab, var(--c) 22%, transparent), 0 30px 80px #000;
+      font: 500 13px 'Kode Mono', monospace;
+    }
+
+    #${SET_ID} header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      color: #000;
+      background: var(--c);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .22em;
+    }
+
+    #${SET_ID} .s-x { width: 22px; height: 22px; color: #000; background: none; border: 1px solid #0006; cursor: pointer; }
+
+    #${SET_ID} .s-body { overflow-y: auto; padding: 4px 14px 10px; scrollbar-width: thin; }
+
+    #${SET_ID} h3 {
+      margin: 14px 0 6px;
+      color: var(--c);
+      font: 700 10px 'Kode Mono', monospace;
+      letter-spacing: .3em;
+    }
+
+    #${SET_ID} .s-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #ffffff10;
+      cursor: pointer;
+    }
+
+    #${SET_ID} input[type="checkbox"] {
+      appearance: none;
+      width: 34px;
+      height: 16px;
+      flex: none;
+      position: relative;
+      background: #ffffff1a;
+      border: 1px solid #ffffff33;
+      cursor: pointer;
+    }
+
+    #${SET_ID} input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      background: #ffffff88;
+      transition: left .15s, background .15s;
+    }
+
+    #${SET_ID} input[type="checkbox"]:checked { border-color: var(--c); background: color-mix(in oklab, var(--c) 25%, transparent); }
+    #${SET_ID} input[type="checkbox"]:checked::after { left: 20px; background: var(--c); box-shadow: 0 0 6px var(--c); }
+    #${SET_ID} input:focus-visible, #${SET_ID} button:focus-visible { outline: 1px solid var(--c); outline-offset: 2px; }
+
+    #${SET_ID} .s-seg { display: flex; flex: none; }
+
+    #${SET_ID} .s-seg button {
+      padding: 3px 8px;
+      color: #ffffffaa;
+      background: #ffffff08;
+      border: 1px solid #ffffff22;
+      font: 500 11px 'Kode Mono', monospace;
+      cursor: pointer;
+    }
+
+    #${SET_ID} .s-seg button + button { border-left: 0; }
+    #${SET_ID} .s-seg button[aria-pressed="true"] { color: #000; background: var(--c); border-color: var(--c); }
+
+    #${SET_ID} footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid #ffffff14;
+    }
+
+    #${SET_ID} footer button {
+      padding: 5px 10px;
+      color: var(--c);
+      background: none;
+      border: 1px solid color-mix(in oklab, var(--c) 50%, transparent);
+      font: 500 11px 'Kode Mono', monospace;
+      cursor: pointer;
+    }
+
+    #${SET_ID} footer button:hover { color: #000; background: var(--c); }
+
+    @media (prefers-reduced-motion: reduce) {
+      #${FLAT_ID}, #${FLAT_ID} *, #${RELIC_ID}, html.ryb-relic-glitch main { animation: none !important; }
+      #${FLAT_ID} b, #${FLAT_ID} span { opacity: 1; }
+      #${FLAT_ID} path { stroke-dashoffset: 0; }
+    }
+  `);
+
+  // Raccourcis : Ctrl + Alt + Maj + S (réglages), F (flatlined), R (relic)
+  window.addEventListener('keydown', event => {
+    if (!(event.ctrlKey && event.altKey && event.shiftKey)) return;
+    if (event.code === 'KeyS') settingsToggle();
+    else if (event.code === 'KeyF') rybFlatline('TEST');
+    else if (event.code === 'KeyR') rybRelicGlitch();
+    else if (event.code === 'KeyL') lexiconToggle();
+    else if (event.code === 'KeyG') { tagRemove(false); rybTag(); }
+  });
+
+  // ============================================================
+  // 14z. COMPTE À REBOURS (TV du Home)
+  // ============================================================
+
+  const CD_ID = 'ryb-cd';
+
+  // ---------- compte à rebours : bandeau de JT sur la TV du Home ----------
+  const CD_TITLES = {
+    nightcity: 'PROCHAINE MISSION',
+    maelstrom: 'PROCHAIN RAID',
+    tyger: 'PROCHAIN CONTRAT',
+    mox: 'PROCHAIN RENDEZ-VOUS',
+    voodoo: 'PROCHAINE CONNEXION',
+    valentinos: 'PRÓXIMO TRABAJO'
+  };
+
+  function cdKind(title) {
+    const info = msgEvalInfo(title);
+    if (info) {
+      const who = rybSet.names ? info.login : 'un·e étudiant·e';
+      return info.role === 'you'
+        ? { tag: 'TU CORRIGES', text: `${who} · ${info.project}`, cls: 'eval' }
+        : { tag: 'ON TE CORRIGE', text: `${who} · ${info.project}`, cls: 'eval' };
+    }
+
+    if (/\bexam/i.test(title)) return { tag: 'EXAMEN', text: title.replace(/^exam(en)?\s*[-–:]\s*/i, ''), cls: 'exam' };
+    return { tag: 'ÉVÉNEMENT', text: title.replace(/^\[[^\]]+\]\s*/, ''), cls: 'event' };
+  }
+
+  function cdUpcoming(now = Date.now()) {
+    return msgJson(MSG_AGENDA_KEY, [])
+      .filter(e => e.t > now - 15 * 60000 && !/^Tu as été/i.test(e.title))
+      .sort((a, b) => a.t - b.t)
+      .slice(0, 3);
+  }
+
+  function cdFormat(ms) {
+    if (ms <= 0) return 'EN COURS';
+    const s = Math.floor(ms / 1000);
+    const d = Math.floor(s / 86400);
+    const hms = [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+    return d ? `T-${d}J ${hms}` : `T-${hms}`;
+  }
+
+  function cdWhen(t) {
+    const d = new Date(t);
+    const today = new Date();
+    const tomorrow = new Date(Date.now() + 86400000);
+    const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    if (d.toDateString() === today.toDateString()) return `AUJ. ${hm}`;
+    if (d.toDateString() === tomorrow.toDateString()) return `DEMAIN ${hm}`;
+    return `${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase()} ${hm}`;
+  }
+
+  let cdSig = '';
+  let cdNodes = [];
+
+  function cdTick(force = false) {
+    const tv = document.getElementById(TV_ID);
+    let el = document.getElementById(CD_ID);
+
+    if (!tv || !rybSet.countdown || document.hidden) {
+      if (!rybSet.countdown) el?.remove();
+      return;
+    }
+
+    if (!el || el.parentNode !== tv) {
+      el?.remove();
+      el = document.createElement('div');
+      el.id = CD_ID;
+      el.addEventListener('click', () => termGo('/student/agenda/calendar'));
+      tv.appendChild(el);
+      cdSig = '';
+    }
+
+    const now = Date.now();
+    const items = cdUpcoming(now);
+    const sig = [CLAN, rybSet.names, ...items.map(e => e.t + e.title)].join('|');
+
+    // structure reconstruite seulement si les événements changent
+    if (force || sig !== cdSig) {
+      cdSig = sig;
+      el.style.setProperty('--c', clanColor());
+
+      const [main, ...rest] = items;
+      const k = main && cdKind(main.title);
+
+      el.innerHTML = `
+        <div class="cd-bar ${k ? k.cls : 'none'}">
+          <div class="cd-tag">${CD_TITLES[CLAN] || CD_TITLES.nightcity}</div>
+          ${main ? `
+            <div class="cd-main">
+              <span class="cd-kind">${k.tag}</span>
+              <span class="cd-title">${escapeHtml(k.text)}</span>
+              <span class="cd-when">${cdWhen(main.t)}</span>
+            </div>
+            <div class="cd-time"> </div>
+          ` : `
+            <div class="cd-main"><span class="cd-title">AUCUNE MISSION EN VUE</span><span class="cd-when">OUVRE TON CALENDRIER POUR SYNCHRONISER</span></div>
+          `}
+        </div>
+        ${rest.length ? `<div class="cd-next">${rest.map(e => {
+          const r = cdKind(e.title);
+          return `<span><b>${r.tag}</b> ${escapeHtml(r.text)} <em> </em></span>`;
+        }).join('')}</div>` : ''}
+      `;
+
+      cdNodes = [el.querySelector('.cd-time'), ...el.querySelectorAll('.cd-next em')]
+        .map(n => n && n.firstChild);
+    }
+
+    // chaque seconde : texte seulement (aucun ajout d'élément)
+    items.forEach((e, i) => {
+      const node = cdNodes[i];
+      if (!node) return;
+      const text = i === 0 ? cdFormat(e.t - now) : cdFormat(e.t - now).replace('T-', '');
+      if (node.nodeValue !== text) node.nodeValue = text;
+    });
+
+    const left = items[0] ? items[0].t - now : Infinity;
+    const urgency = left <= 0 ? 'now' : left < 3600000 ? 'hot' : left < 86400000 ? 'warm' : '';
+    if ((el.getAttribute('data-urgency') || '') !== urgency) el.setAttribute('data-urgency', urgency);
+  }
+
+  setInterval(cdTick, 1000);
+
+  GM_addStyle(`
+    /* ---------- bandeau du compte à rebours ---------- */
+    #${CD_ID} {
+      --c: #defe47;
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      font-family: 'Kode Mono', monospace;
+      color: #fff;
+    }
+
+    #${CD_ID} .cd-bar,
+    #${CD_ID} .cd-next { pointer-events: auto; cursor: pointer; }
+
+    #${CD_ID} .cd-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      display: flex;
+      align-items: stretch;
+      min-height: 44px;
+      background: linear-gradient(90deg, #000000e6, #000000c0 70%, #0000009a);
+      border-top: 2px solid var(--c);
+    }
+
+    #${CD_ID} .cd-tag {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      color: #000;
+      background: var(--c);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      white-space: nowrap;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      padding-right: 20px;
+    }
+
+    #${CD_ID} .cd-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4px 12px;
+      gap: 1px;
+    }
+
+    #${CD_ID} .cd-kind { color: var(--c); font-size: 9px; letter-spacing: .24em; }
+    #${CD_ID} .cd-title { overflow: hidden; font-size: 14px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; text-transform: uppercase; }
+    #${CD_ID} .cd-when { color: #ffffff99; font-size: 10px; letter-spacing: .14em; }
+
+    #${CD_ID} .cd-time {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      color: var(--c);
+      font-size: clamp(16px, 2.4vw, 26px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .06em;
+      text-shadow: 0 0 12px var(--c);
+      white-space: nowrap;
+    }
+
+    #${CD_ID} .cd-bar.eval .cd-kind { color: #3fe0ff; }
+    #${CD_ID} .cd-bar.exam .cd-kind { color: #ff4d5e; }
+
+    #${CD_ID}[data-urgency="warm"] .cd-time { color: #ffb02e; text-shadow: 0 0 12px #ffb02e; }
+    #${CD_ID}[data-urgency="hot"] .cd-time,
+    #${CD_ID}[data-urgency="now"] .cd-time { color: #ff2a3a; text-shadow: 0 0 14px #ff2a3a; animation: cd-pulse 1s steps(2) infinite; }
+    #${CD_ID}[data-urgency="hot"] .cd-bar,
+    #${CD_ID}[data-urgency="now"] .cd-bar { border-top-color: #ff2a3a; }
+
+    @keyframes cd-pulse { 50% { opacity: .55; } }
+
+    #${CD_ID} .cd-next {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22px;
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      padding: 0 12px;
+      overflow: hidden;
+      background: #000000d9;
+      font-size: 10px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    #${CD_ID} .cd-next b { color: var(--c); font-weight: 700; }
+    #${CD_ID} .cd-next em { color: #ffffffaa; font-style: normal; font-variant-numeric: tabular-nums; }
+    #${CD_ID} .cd-next span::before { content: "▸ "; color: var(--c); }
+
+    html.ryb-calm #${CD_ID} .cd-time { animation: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #${CD_ID} .cd-time { animation: none !important; }
+    }
+  `);
+
+  // ============================================================
+  // 14aa. LEXIQUE DE NIGHT CITY (argot et lore, par clan)
+  // ============================================================
+
+  const LEX_PANEL_ID = 'ryb-lexicon';
+
+  // c : clan (nightcity = argot commun à toute la ville)
+  // w : le mot et ses variantes (la 1re est le titre)
+  // o : origine ; m : sens ; l : lore
+  const LEXICON = [
+    // ---------- Night City : argot de rue ----------
+    { c: 'nightcity', w: ['choom', 'chooms'], o: 'Argot de Night City', m: 'Ami, pote, frère d’armes.', l: 'Le mot qu’on entend à chaque coin de rue. Vient de l’anglais « chum ».' },
+    { c: 'nightcity', w: ['preem'], o: 'Argot de Night City', m: 'Génial, de première qualité.', l: 'Abréviation de « premium ». Un implant preem, un plan preem.' },
+    { c: 'nightcity', w: ['nova'], o: 'Argot de Night City', m: 'Cool, stylé, impressionnant.', l: 'Argot qui traîne dans la ville depuis les années 2020.' },
+    { c: 'nightcity', w: ['gonk', 'gonks'], o: 'Argot de Night City', m: 'Idiot, crétin.', l: 'L’insulte la plus courante de Night City. Rarement affectueuse.' },
+    { c: 'nightcity', w: ['eddies', 'eddie', '€$'], o: 'Argot de Night City', m: 'Eurodollars, l’argent.', l: 'L’eurodollar (€$) est la monnaie de référence depuis l’effondrement du dollar américain.' },
+    { c: 'nightcity', w: ['delta'], o: 'Argot de Night City', m: 'Filer, partir vite.', l: '« On delta ! » : on décroche avant que ça tourne mal.' },
+    { c: 'nightcity', w: ['flatline', 'flatlined', 'flatliné', 'flatlinée', 'flatliner'], o: 'Argot de Night City', m: 'Tuer, ou mourir.', l: 'L’électrocardiogramme qui devient plat. Les netrunners se font aussi flatliner par l’ICE.' },
+    { c: 'nightcity', w: ['chrome', 'chromé', 'chromée', 'chromés'], o: 'Argot de Night City', m: 'Implants cybernétiques.', l: 'Se faire chromer : se faire poser du cyberware. Trop de chrome mène à la cyberpsychose.' },
+    { c: 'nightcity', w: ['borg', 'full borg'], o: 'Argot de Night City', m: 'Personne dont le corps est presque entièrement mécanique.', l: 'Abréviation de « cyborg ». Peu de gens survivent assez longtemps pour devenir full borg.' },
+    { c: 'nightcity', w: ['cyberpsycho', 'cyberpsychos', 'cyberpsychose'], o: 'Argot de Night City', m: 'Personne qui a perdu son humanité à cause de ses implants.', l: 'Quand le chrome prend le dessus, le NCPD envoie MaxTac.' },
+    { c: 'nightcity', w: ['MaxTac'], o: 'NCPD', m: 'Unité d’élite du NCPD chargée des cyberpsychos.', l: 'Maximum Force Tactical Division. Quand MaxTac arrive, c’est que c’est déjà fini.' },
+    { c: 'nightcity', w: ['NCPD'], o: 'Institution', m: 'Night City Police Department.', l: 'Débordée, achetée, souvent absente. Les quartiers pauvres ne la voient presque jamais.' },
+    { c: 'nightcity', w: ['NetWatch'], o: 'Institution', m: 'Police du Net.', l: 'Elle maintient le Blackwall et traque les netrunners qui s’en approchent trop.' },
+    { c: 'nightcity', w: ['Blackwall'], o: 'Net', m: 'Pare-feu géant qui sépare le Net actuel de l’Ancien Net.', l: 'Construit par NetWatch pour enfermer les IA hostiles nées après le DataKrash.' },
+    { c: 'nightcity', w: ['ICE'], o: 'Net', m: 'Défenses informatiques d’un système.', l: 'Intrusion Countermeasures Electronics. Certaines ICE peuvent griller le cerveau d’un netrunner.' },
+    { c: 'nightcity', w: ['netrunner', 'netrunners', 'runner'], o: 'Rôle', m: 'Hacker qui plonge dans le Net par une interface neuronale.', l: 'Le corps reste dans une baignoire de glace pendant que l’esprit court dans le Net.' },
+    { c: 'nightcity', w: ['ripperdoc', 'ripperdocs', 'ripper'], o: 'Rôle', m: 'Médecin qui pose les implants, souvent clandestin.', l: 'À Night City, on choisit son ripperdoc avec plus de soin que son médecin.' },
+    { c: 'nightcity', w: ['fixer', 'fixers', 'fixeur'], o: 'Rôle', m: 'Intermédiaire qui distribue les contrats.', l: 'Chaque quartier a le sien. Rogue, la reine de l’Afterlife, est la plus célèbre.' },
+    { c: 'nightcity', w: ['merc', 'mercs', 'edgerunner', 'edgerunners'], o: 'Rôle', m: 'Mercenaire qui vit sur le fil.', l: 'Le rêve de tout edgerunner : finir légende… et pas en boisson à l’Afterlife.' },
+    { c: 'nightcity', w: ['corpo', 'corpos'], o: 'Argot de Night City', m: 'Employé·e d’une mégacorporation.', l: 'Costume impeccable, couteau dans le dos. Péjoratif dans la rue.' },
+    { c: 'nightcity', w: ['braindance', 'braindances'], o: 'Technologie', m: 'Enregistrement d’expérience à revivre : images, sons, sensations et émotions.', l: 'Divertissement, drogue ou preuve judiciaire, selon qui le monte.' },
+    { c: 'nightcity', w: ['shard', 'shards'], o: 'Technologie', m: 'Puce de données qu’on lit directement par implant.', l: 'Messages, livres, souvenirs : tout passe par les shards.' },
+    { c: 'nightcity', w: ['holo', 'holocall'], o: 'Technologie', m: 'Appel holographique.', l: 'Passe par l’implant : on voit son interlocuteur flotter devant soi.' },
+    { c: 'nightcity', w: ['Kiroshi'], o: 'Marque', m: 'Fabricant d’optiques cybernétiques.', l: 'Les yeux les plus répandus de Night City, avec scanner intégré.' },
+    { c: 'nightcity', w: ['Trauma Team'], o: 'Entreprise', m: 'Ambulance privée armée, sur abonnement.', l: 'Si tu n’as pas payé ton forfait, ils te laissent par terre. Même s’ils sont déjà là.' },
+    { c: 'nightcity', w: ['Relic'], o: 'Arasaka', m: 'Biopuce qui stocke une conscience numérique.', l: 'Celle qui contient Johnny Silverhand ne devait pas finir dans un crâne de merc.' },
+    { c: 'nightcity', w: ['Samurai'], o: 'Musique', m: 'Groupe de rock de Johnny Silverhand.', l: 'Rock anti-corpo des années 2010-2020. « Never Fade Away » est devenu un hymne.' },
+    { c: 'nightcity', w: ['Afterlife'], o: 'Lieu', m: 'Bar des mercenaires, à Watson.', l: 'Les cocktails portent le nom de légendes mortes. Y avoir le sien, c’est l’immortalité.' },
+    { c: 'nightcity', w: ['scop'], o: 'Argot de Night City', m: 'Nourriture synthétique bon marché.', l: 'Single Cell Protein : protéine de culture, aromatisée tant bien que mal.' },
+    { c: 'nightcity', w: ['gato', 'gatos'], o: 'Espagnol de rue', m: 'Gars, type.', l: '« Chat » en espagnol. Passé dans l’argot de toute la ville.' },
+    { c: 'nightcity', w: ['Night City'], o: 'Lieu', m: 'Ville libre de Californie du Nord.', l: 'Fondée sous le nom de Coronado City, rebaptisée en l’honneur de Richard Night, assassiné en 1998.' },
+    { c: 'nightcity', w: ['Badlands'], o: 'Lieu', m: 'Désert autour de Night City.', l: 'Le territoire des clans nomades, des raffineries abandonnées et des tempêtes de sable.' },
+    { c: 'nightcity', w: ['nomade', 'nomades'], o: 'Rôle', m: 'Membre d’un clan familial qui vit sur les routes.', l: 'Les Aldecaldos en sont le plus célèbre. Le clan avant tout.' },
+    { c: 'nightcity', w: ['Arasaka'], o: 'Mégacorpo', m: 'Corporation japonaise de sécurité et de finance.', l: 'Sa tour domine Night City. Johnny Silverhand l’a déjà fait sauter une fois.' },
+    { c: 'nightcity', w: ['Militech'], o: 'Mégacorpo', m: 'Fabricant d’armes américain.', l: 'Le grand rival d’Arasaka depuis la Quatrième Guerre corporatiste.' },
+    { c: 'nightcity', w: ['DataKrash'], o: 'Histoire', m: 'Effondrement du Net mondial, en 2022.', l: 'Causé par les virus de Rache Bartmoss. L’Ancien Net est devenu le territoire des IA.' },
+    { c: 'nightcity', w: ['Ancien Net', 'Old Net'], o: 'Net', m: 'Le Net d’avant le DataKrash.', l: 'Abandonné derrière le Blackwall, peuplé d’IA hostiles.' },
+    { c: 'nightcity', w: ['Combat Zone'], o: 'Lieu', m: 'Quartier abandonné par la loi.', l: 'Le NCPD n’y entre plus. Pacifica en est l’exemple le plus connu.' },
+
+    // ---------- Maelstrom ----------
+    { c: 'maelstrom', w: ['Maelstrom'], o: 'Gang', m: 'Gang de Northside, à Watson, obsédé par le chrome.', l: 'Visages remplacés par des grappes d’optiques rouges. Plus de chrome, moins d’humain.' },
+    { c: 'maelstrom', w: ['Totentanz'], o: 'Lieu Maelstrom', m: 'Boîte de nuit des Maelstrom, à Watson.', l: '« Danse de mort » en allemand. Musique industrielle et mauvaises rencontres.' },
+    { c: 'maelstrom', w: ['All Foods'], o: 'Lieu Maelstrom', m: 'Ancienne usine de conditionnement de viande, QG des Maelstrom.', l: 'Northside. L’odeur ne part jamais vraiment.' },
+    { c: 'maelstrom', w: ['Northside'], o: 'Lieu', m: 'Zone industrielle de Watson.', l: 'Usines fermées, entrepôts, et Maelstrom à chaque carrefour.' },
+    { c: 'maelstrom', w: ['Royce'], o: 'Maelstrom', m: 'Chef des Maelstrom en 2077.', l: 'Arrivé au pouvoir en renversant Brick. Imprévisible, même pour les siens.' },
+    { c: 'maelstrom', w: ['Brick'], o: 'Maelstrom', m: 'Ancien chef des Maelstrom.', l: 'Renversé par Royce, qui l’a gardé enfermé à All Foods.' },
+    { c: 'maelstrom', w: ['Dum Dum'], o: 'Maelstrom', m: 'Lieutenant de Royce.', l: 'Plus malin que sa réputation. Et beaucoup d’optiques.' },
+    { c: 'maelstrom', w: ['optiques'], o: 'Maelstrom', m: 'Yeux cybernétiques.', l: 'Chez les Maelstrom, on les multiplie jusqu’à ne plus avoir de visage.' },
+
+    // ---------- Tyger Claws ----------
+    { c: 'tyger', w: ['Tyger Claws', 'Tygers'], o: 'Gang', m: 'Gang japonais de Japantown et Westbrook.', l: 'Motos, katanas, irezumi. Ils tiennent les clubs, les jeux et les dollhouses du quartier.' },
+    { c: 'tyger', w: ['Japantown'], o: 'Lieu', m: 'Quartier de Westbrook.', l: 'Néons, marchés de nuit, et Tyger Claws à chaque étage.' },
+    { c: 'tyger', w: ['Westbrook'], o: 'Lieu', m: 'District riche de Night City.', l: 'Japantown et Charter Hill : luxe en haut, Tyger Claws en bas.' },
+    { c: 'tyger', w: ['Jig-Jig Street'], o: 'Lieu', m: 'Rue chaude de Japantown.', l: 'Tout s’y achète, surtout ce qu’on ne devrait pas.' },
+    { c: 'tyger', w: ['Clouds'], o: 'Lieu', m: 'Dollhouse de luxe à Japantown.', l: 'Sous la protection des Tyger Claws.' },
+    { c: 'tyger', w: ['Wakako', 'Wakako Okada'], o: 'Fixer', m: 'Fixer de Westbrook.', l: 'Vieille dame redoutable, liée aux Tyger Claws. Ne jamais la faire attendre.' },
+    { c: 'tyger', w: ['irezumi'], o: 'Japonais', m: 'Tatouage traditionnel japonais.', l: 'Les Tyger Claws les portent sur la peau… et parfois en néon sous la peau.' },
+    { c: 'tyger', w: ['oyabun'], o: 'Japonais', m: 'Chef d’un clan de type yakuza.', l: 'Littéralement « rôle de parent ». Les membres sont ses enfants.' },
+    { c: 'tyger', w: ['kobun'], o: 'Japonais', m: 'Subordonné d’un oyabun.', l: 'Littéralement « rôle d’enfant ».' },
+    { c: 'tyger', w: ['yakuza'], o: 'Japonais', m: 'Crime organisé japonais.', l: 'Les Tyger Claws en reprennent les codes et la hiérarchie.' },
+    { c: 'tyger', w: ['gaijin'], o: 'Japonais', m: 'Étranger, non-Japonais.', l: 'Rarement un compliment dans la bouche d’un Tyger Claw.' },
+    { c: 'tyger', w: ['kanpai'], o: 'Japonais', m: 'Santé ! (en trinquant)', l: 'À crier en levant son verre de saké.' },
+    { c: 'tyger', w: ['katana', 'katanas'], o: 'Japonais', m: 'Sabre japonais.', l: 'Arme fétiche des Tyger Claws, souvent à lame thermique ou monomoléculaire.' },
+
+    // ---------- Mox ----------
+    { c: 'mox', w: ['Mox'], o: 'Gang', m: 'Gang de Kabuki, né autour du Lizzie’s Bar.', l: 'Il protège les travailleur·euses du sexe et celles et ceux que personne d’autre ne protège.' },
+    { c: 'mox', w: ['Lizzie’s', 'Lizzie\'s', 'Lizzie’s Bar', 'Lizzie\'s Bar', 'Lizzie'], o: 'Lieu Mox', m: 'Bar et club de braindance à Kabuki, QG des Mox.', l: 'Néons roses, musique forte, et personne ne touche aux filles sans le regretter.' },
+    { c: 'mox', w: ['Kabuki'], o: 'Lieu', m: 'Marché et quartier de Watson.', l: 'Stands de rue, ripperdocs douteux, et le Lizzie’s au milieu.' },
+    { c: 'mox', w: ['doll', 'dolls', 'dollie', 'dollies'], o: 'Argot de Night City', m: 'Travailleur·euse du sexe équipé·e d’une puce de comportement.', l: 'La puce efface les souvenirs de la séance. Les Mox veillent sur leur sécurité.' },
+    { c: 'mox', w: ['joytoy', 'joytoys'], o: 'Argot de Night City', m: 'Travailleur·euse du sexe.', l: 'Un métier dangereux à Night City, d’où la raison d’être des Mox.' },
+    { c: 'mox', w: ['Judy', 'Judy Alvarez'], o: 'Mox', m: 'Technicienne braindance de génie.', l: 'Monte des BD au Lizzie’s. Loyale, idéaliste, et plongeuse dans l’âme.' },
+    { c: 'mox', w: ['Rita', 'Rita Wheeler'], o: 'Mox', m: 'Figure des Mox au Lizzie’s.', l: 'Elle tient la porte, et la crew.' },
+
+    // ---------- Voodoo Boys ----------
+    { c: 'voodoo', w: ['Voodoo Boys', 'VDB'], o: 'Gang', m: 'Netrunners haïtiens de Pacifica.', l: 'Ils cherchent à franchir le Blackwall pour contacter les IA, qu’ils voient comme des loas.' },
+    { c: 'voodoo', w: ['loa', 'loas', 'lwa'], o: 'Créole haïtien', m: 'Esprits du vaudou haïtien.', l: 'Pour les Voodoo Boys, les IA derrière le Blackwall sont des loas.' },
+    { c: 'voodoo', w: ['Maman Brigitte', 'Brigitte'], o: 'Vaudou / Voodoo Boys', m: 'Loa de la mort, gardienne des cimetières. Et cheffe des Voodoo Boys.', l: 'Elle a pris le nom de la loa. Elle plonge dans le Net depuis un bassin, entourée des siens.' },
+    { c: 'voodoo', w: ['Placide'], o: 'Voodoo Boys', m: 'Bras droit de Brigitte.', l: 'Chargé de la sécurité. Il ne fait confiance à personne, et surtout pas à toi.' },
+    { c: 'voodoo', w: ['vèvè', 'vèvès', 'veve'], o: 'Créole haïtien', m: 'Symbole sacré tracé pour appeler un loa.', l: 'Chaque loa a le sien. Les Voodoo Boys en tracent aussi en code.' },
+    { c: 'voodoo', w: ['Pacifica'], o: 'Lieu', m: 'District abandonné du sud-ouest de Night City.', l: 'Les investisseurs sont partis en laissant les chantiers. Voodoo Boys et Animals se partagent les ruines.' },
+    { c: 'voodoo', w: ['Byenveni'], o: 'Créole haïtien', m: 'Bienvenue.', l: 'Ce qui ne veut pas dire qu’on te fait confiance.' },
+    { c: 'voodoo', w: ['Pa fè konfyans', 'konfyans'], o: 'Créole haïtien', m: 'Ne fais pas confiance.', l: 'La première règle de Pacifica.' },
+    { c: 'voodoo', w: ['mèsi'], o: 'Créole haïtien', m: 'Merci.', l: '' },
+    { c: 'voodoo', w: ['zanmi'], o: 'Créole haïtien', m: 'Ami.', l: 'Du français « les amis ».' },
+    { c: 'voodoo', w: ['Bondye'], o: 'Créole haïtien', m: 'Dieu (le « bon Dieu »).', l: 'Dans le vaudou, Bondye est lointain : on s’adresse aux loas.' },
+    { c: 'voodoo', w: ['houngan', 'mambo'], o: 'Créole haïtien', m: 'Prêtre (houngan) et prêtresse (mambo) du vaudou.', l: '' },
+    { c: 'voodoo', w: ['kreyòl', 'créole'], o: 'Langue', m: 'Créole haïtien.', l: 'La langue des Voodoo Boys, qui rend leurs communications opaques pour NetWatch.' },
+    { c: 'voodoo', w: ['Rache Bartmoss', 'Bartmoss'], o: 'Histoire', m: 'Netrunner légendaire.', l: 'Ses virus, libérés après sa mort, ont causé le DataKrash.' },
+
+    // ---------- Valentinos ----------
+    { c: 'valentinos', w: ['Valentinos', 'Valentino'], o: 'Gang', m: 'Gang latino de Heywood.', l: 'Honneur, famille et foi. Or, chrome doré et belles voitures.' },
+    { c: 'valentinos', w: ['familia', 'la familia'], o: 'Espagnol', m: 'La famille.', l: 'La valeur sacrée des Valentinos. On ne trahit pas la familia.' },
+    { c: 'valentinos', w: ['Heywood'], o: 'Lieu', m: 'District du centre de Night City.', l: 'Cœur des Valentinos : barbecues, lowriders, fresques et autels.' },
+    { c: 'valentinos', w: ['El Coyote Cojo', 'Coyote Cojo'], o: 'Lieu', m: 'Bar de Mama Welles, à Heywood.', l: '« Le coyote boiteux ». On y vient pour la tequila, on y reste pour la familia.' },
+    { c: 'valentinos', w: ['Mama Welles', 'Mamá Welles'], o: 'Heywood', m: 'Patronne d’El Coyote Cojo, mère de Jackie.', l: 'Elle nourrit tout Heywood et ne se laisse impressionner par personne.' },
+    { c: 'valentinos', w: ['Jackie', 'Jackie Welles'], o: 'Heywood', m: 'Ancien Valentino devenu merc.', l: 'Grand cœur, gros calibre. Il rêvait de devenir une légende de Night City.' },
+    { c: 'valentinos', w: ['Padre'], o: 'Fixer', m: 'Fixer de Heywood.', l: 'Ancienne figure des Valentinos, respecté de tout le quartier. Il parle doucement, et on l’écoute.' },
+    { c: 'valentinos', w: ['ofrenda', 'ofrendas'], o: 'Espagnol', m: 'Autel dédié aux défunts.', l: 'Photos, bougies, fleurs et objets aimés. On y honore ceux qui sont partis.' },
+    { c: 'valentinos', w: ['hermano', 'hermanos', 'mano'], o: 'Espagnol', m: 'Frère.', l: 'Pas besoin d’être du même sang.' },
+    { c: 'valentinos', w: ['primo'], o: 'Espagnol', m: 'Cousin, pote.', l: '' },
+    { c: 'valentinos', w: ['vato', 'vatos'], o: 'Espagnol mexicain', m: 'Gars, mec.', l: 'Argot chicano.' },
+    { c: 'valentinos', w: ['órale'], o: 'Espagnol mexicain', m: 'D’accord ! Vas-y ! Allez !', l: 'Sert à tout : approuver, encourager, s’étonner.' },
+    { c: 'valentinos', w: ['ánimo'], o: 'Espagnol', m: 'Courage !', l: '' },
+    { c: 'valentinos', w: ['jefe'], o: 'Espagnol', m: 'Chef, patron.', l: '' },
+    { c: 'valentinos', w: ['chica', 'chicas'], o: 'Espagnol', m: 'Fille.', l: '' },
+    { c: 'valentinos', w: ['mamá'], o: 'Espagnol', m: 'Maman.', l: 'À Heywood, « Mamá », c’est souvent Mama Welles.' },
+    { c: 'valentinos', w: ['bendecido', 'bendecida'], o: 'Espagnol', m: 'Béni·e.', l: 'La foi tient une grande place chez les Valentinos.' },
+    { c: 'valentinos', w: ['bienvenido', 'bienvenida'], o: 'Espagnol', m: 'Bienvenue.', l: '' },
+    { c: 'valentinos', w: ['trabajo'], o: 'Espagnol', m: 'Travail, boulot.', l: '' },
+    { c: 'valentinos', w: ['abierto'], o: 'Espagnol', m: 'Ouvert.', l: '' },
+    { c: 'valentinos', w: ['cerrado'], o: 'Espagnol', m: 'Fermé.', l: '' },
+    { c: 'valentinos', w: ['por la familia'], o: 'Espagnol', m: 'Pour la famille.', l: 'Le serment des Valentinos.' }
+  ];
+
+  const LEX_CLANS = ['nightcity', 'maelstrom', 'tyger', 'mox', 'voodoo', 'valentinos'];
+  // ---------- le lexique complet (onglets par clan, recherche) ----------
+  function lexFind(word) {
+    const w = word.trim().toLocaleLowerCase('fr');
+    return LEXICON.filter(e => e.w.some(f => f.toLocaleLowerCase('fr').includes(w)) || e.m.toLocaleLowerCase('fr').includes(w));
+  }
+
+  function lexiconToggle(query = '') {
+    const open = document.getElementById(LEX_PANEL_ID);
+    if (open) { open.remove(); return; }
+
+    const el = document.createElement('div');
+    el.id = LEX_PANEL_ID;
+    let tab = query ? 'all' : (LEX_CLANS.includes(CLAN) ? CLAN : 'nightcity');
+
+    const tabs = [['all', 'TOUT'], ...LEX_CLANS.map(c => [c, c === 'nightcity' ? 'NIGHT CITY' : CLAN_INFO[c].name])];
+
+    const list = () => {
+      const q = el.querySelector('.lx-search')?.value.trim() || '';
+      let items = q ? lexFind(q) : LEXICON;
+      if (tab !== 'all') items = items.filter(e => e.c === tab);
+
+      if (!items.length) return '<p class="lx-empty">Aucun mot trouvé. Même les fixers ne connaissent pas tout.</p>';
+
+      return items.map(e => {
+        const clan = CLAN_INFO[e.c] || CLAN_INFO.nightcity;
+        return `
+          <article style="--c:${clan.color}">
+            <header><b>${escapeHtml(e.w[0])}</b><span>${escapeHtml(e.o)}</span></header>
+            <p>${escapeHtml(e.m)}</p>
+            ${e.l ? `<p class="lx-lore">${escapeHtml(e.l)}</p>` : ''}
+            ${e.w.length > 1 ? `<small>Aussi : ${e.w.slice(1).map(escapeHtml).join(', ')}</small>` : ''}
+          </article>`;
+      }).join('');
+    };
+
+    const render = () => {
+      el.querySelectorAll('.lx-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
+      el.querySelector('.lx-list').innerHTML = list();
+      const color = tab === 'all' ? (CLAN_INFO[CLAN] || CLAN_INFO.nightcity).color : (CLAN_INFO[tab] || CLAN_INFO.nightcity).color;
+      el.style.setProperty('--c', color);
+    };
+
+    el.innerHTML = `
+      <div class="lx-box" role="dialog" aria-label="Lexique de Night City">
+        <header class="lx-top">LEXIQUE // ARGOT DE NIGHT CITY<button type="button" class="lx-x" aria-label="Fermer">×</button></header>
+        <div class="lx-tabs">${tabs.map(([k, t]) => `<button type="button" data-tab="${k}">${escapeHtml(t)}</button>`).join('')}</div>
+        <input class="lx-search" type="search" placeholder="Chercher un mot (choom, loa, familia…)" value="${escapeHtml(query)}" spellcheck="false">
+        <div class="lx-list"></div>
+        <footer>${LEXICON.length} entrées · argot de rue, espagnol, créole haïtien, japonais.</footer>
+      </div>
+    `;
+
+    el.addEventListener('click', event => {
+      if (event.target === el || event.target.closest('.lx-x')) { el.remove(); return; }
+      const b = event.target.closest('.lx-tabs button');
+      if (b) { tab = b.dataset.tab; render(); }
+    });
+
+    el.querySelector('.lx-search').addEventListener('input', () => render());
+    el.addEventListener('keydown', event => { if (event.key === 'Escape') el.remove(); });
+
+    document.body.appendChild(el);
+    render();
+    el.querySelector('.lx-search').focus();
+  }
+
+  GM_addStyle(`
+    #${LEX_PANEL_ID} {
+      --c: #defe47;
+      position: fixed;
+      inset: 0;
+      z-index: 2147482950;
+      display: grid;
+      place-items: center;
+      background: #000a;
+      backdrop-filter: blur(3px);
+    }
+
+    #${LEX_PANEL_ID} .lx-box {
+      width: min(760px, calc(100vw - 32px));
+      height: min(80vh, 760px);
+      display: flex;
+      flex-direction: column;
+      color: #e8e8ea;
+      background: #060608f5;
+      border: 1px solid var(--c);
+      box-shadow: 0 0 40px color-mix(in oklab, var(--c) 22%, transparent), 0 30px 80px #000;
+      font: 500 13px 'Kode Mono', monospace;
+    }
+
+    #${LEX_PANEL_ID} .lx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      color: #000;
+      background: var(--c);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+
+    #${LEX_PANEL_ID} .lx-x { width: 22px; height: 22px; color: #000; background: none; border: 1px solid #0006; cursor: pointer; }
+
+    #${LEX_PANEL_ID} .lx-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 0; }
+
+    #${LEX_PANEL_ID} .lx-tabs button {
+      padding: 4px 9px;
+      color: #ffffffaa;
+      background: #ffffff08;
+      border: 1px solid #ffffff22;
+      font: 600 10px 'Kode Mono', monospace;
+      letter-spacing: .12em;
+      cursor: pointer;
+    }
+
+    #${LEX_PANEL_ID} .lx-tabs button[aria-pressed="true"] { color: #000; background: var(--c); border-color: var(--c); }
+
+    #${LEX_PANEL_ID} .lx-search {
+      margin: 10px 12px;
+      padding: 7px 10px;
+      color: #fff;
+      background: #ffffff0a;
+      border: 1px solid #ffffff26;
+      font: 500 13px 'Kode Mono', monospace;
+      outline: none;
+    }
+
+    #${LEX_PANEL_ID} .lx-search:focus { border-color: var(--c); }
+
+    #${LEX_PANEL_ID} .lx-list {
+      flex: 1;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      align-content: start;
+      gap: 8px;
+      padding: 0 12px 12px;
+      scrollbar-width: thin;
+    }
+
+    #${LEX_PANEL_ID} article {
+      padding: 8px 10px;
+      background: #ffffff06;
+      border: 1px solid #ffffff14;
+      border-left: 3px solid var(--c);
+    }
+
+    #${LEX_PANEL_ID} article header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+    #${LEX_PANEL_ID} article b { color: var(--c); text-transform: uppercase; letter-spacing: .05em; }
+    #${LEX_PANEL_ID} article span { color: #ffffff60; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; text-align: right; }
+    #${LEX_PANEL_ID} article p { margin: 0; font-size: 12px; line-height: 1.45; }
+    #${LEX_PANEL_ID} article .lx-lore { margin-top: 4px; color: #ffffff99; font-size: 11px; font-style: italic; }
+    #${LEX_PANEL_ID} article small { display: block; margin-top: 5px; color: #ffffff55; font-size: 10px; }
+    #${LEX_PANEL_ID} .lx-empty { grid-column: 1 / -1; color: #ffffff80; text-align: center; padding: 30px 0; }
+    #${LEX_PANEL_ID} footer { padding: 7px 12px; color: #ffffff70; font-size: 10px; border-top: 1px solid #ffffff14; }
+  `);
+
+  // ============================================================
+  // 14ab. TAGS DES CLANS RIVAUX (graffitis à recouvrir d'un clic)
+  // ============================================================
+
+  const TAG_ID = 'ryb-tag';
+  let tagTimer = 0;
+  let tagLife = 0;
+
+  // TAG_STYLES[clan qui tague][ton clan] = variantes [slogan, sous-titre] ; nightcity = tags génériques
+  const TAG_STYLES = {
+    maelstrom: {
+      logo: () => MS_LOGO,
+      nightcity: [['CHROME > CHAIR', 'T’ES ENCORE 100 % VIANDE ?'], ['UPGRADE OU CRÈVE', 'NORTHSIDE EST À NOUS']],
+      tyger: [['MOTOS DE KARAOKÉ', 'VOS SABRES COUPENT DU TOFU'], ['TIGRES EN PELUCHE', 'MIAOU, JAPANTOWN']],
+      mox: [['PAILLETTES ≠ ARMURE', 'MÊME LE LIZZIE’S A PEUR DE NOUS'], ['TROP DE CHAIR ICI', 'PASSEZ AU CHROME, ON FAIT DES PRIX']],
+      voodoo: [['PRIÈRES EN WIFI', 'VOS LOAS ONT PLANTÉ'], ['ERREUR 404 : LOA', 'ESSAYEZ DE REDÉMARRER']],
+      valentinos: [['BLING EN PLASTIQUE', 'VOTRE OR, C’EST DE LA PEINTURE'], ['LOWRIDERS LOW-COST', 'MÊME VOS CHAÎNES ROUILLENT']]
+    },
+    tyger: {
+      logo: () => TC_LOGO,
+      nightcity: [['虎 INCLINE-TOI 虎', 'JAPANTOWN TE REGARDE, GAIJIN'], ['虎 TON QUARTIER 虎', 'BIENTÔT À NOUS']],
+      maelstrom: [['虎 TAS DE BOULONS', 'MÊME VOS VISAGES SONT EN PANNE'], ['虎 RECYCLAGE GRATUIT', 'DÉPOSEZ VOTRE FERRAILLE ICI']],
+      mox: [['虎 TRÈS ROSE, PEU FORT', 'KABUKI SERA À NOUS'], ['虎 LIZZIE’S = GARDERIE', 'RENTREZ AVANT MINUIT']],
+      voodoo: [['虎 CHASSEURS DE FANTÔMES', 'PACIFICA : ZÉRO ÉTOILE'], ['虎 GHOSTÉS PAR LEURS LOAS', 'MÊME NETWATCH S’ENNUIE']],
+      valentinos: [['虎 TROP D’OR, ZÉRO GOÛT', 'HEYWOOD, LA FRIPERIE DORÉE'], ['虎 L’OR NE COUPE PAS', 'LE SABRE, SI']]
+    },
+    mox: {
+      logo: () => MX_LOGO,
+      nightcity: [['MOX ♥ ÉTAIENT LÀ', 'T’AS RIEN VU, CHOOM'], ['MOX ♥', 'ON PROTÈGE LES NÔTRES. ET TOI ?']],
+      maelstrom: [['GROS GRILLE-PAIN', 'MÊME TON CŒUR EST EN OPTION ♥'], ['CHROME FRAGILE', 'ON T’A VU PLEURER AU TOTENTANZ ♥']],
+      tyger: [['GRRR ? MIAOU.', 'LES TIGRES, ON LES DOMPTE ♥'], ['CLOUDS = CAGE', 'GROS MINOUS, PETITS CŒURS ♥']],
+      voodoo: [['DÉCONNECTEZ-VOUS ♥', 'TOUCHEZ DE L’HERBE, LES RUNNERS'], ['PARANOS DE PACIFICA', 'NON, CE TAG N’EST PAS UN VIRUS ♥']],
+      valentinos: [['TROP D’EAU DE COLOGNE', 'ON VOUS SENT DEPUIS KABUKI ♥'], ['BLING BLING ≠ CLASSE', 'BISOUS DE KABUKI ♥']]
+    },
+    voodoo: {
+      logo: () => VB_LOGO,
+      nightcity: [['PA FÈ KONFYANS', 'TON ICE EST EN PAPIER'], ['ON EST DANS TON NAVIGATEUR', 'LES LOAS TE VOIENT']],
+      maelstrom: [['TON CHROME = PORTE', 'MERCI POUR L’ACCÈS ROOT'], ['MAELSTROM.EXE A PLANTÉ', 'MOT DE PASSE : 1234']],
+      tyger: [['TES OPTIQUES = NOS CAMÉRAS', 'SOURIS POUR LA PHOTO'], ['DES SABRES EN 2077 ?', 'NOUS, ON COUPE LE COURANT']],
+      mox: [['MOX : ZÉRO PARE-FEU', 'ON A VU VOS PLAYLISTS'], ['LIZZIE’S // OUVERT', 'VOS BD SONT MAL CHIFFRÉES']],
+      valentinos: [['VOS VOITURES NOUS OBÉISSENT', 'PRENEZ LE BUS'], ['HEYWOOD HACKÉ', 'MÊME VOTRE JUKE-BOX EST À NOUS']]
+    },
+    valentinos: {
+      logo: () => VA_LOGO,
+      nightcity: [['HEYWOOD MANDA ✝', 'BIENVENIDO… O NO'], ['VALENTINOS ✝', 'POR LA FAMILIA. ¿Y TÚ?']],
+      maelstrom: [['¿Y TU CARA, ESE? ✝', 'MÊME TA MÈRE NE TE RECONNAÎT PLUS'], ['FAMILIA > CHROME ✝', 'EL CORAZÓN NO TIENE CHROME']],
+      tyger: [['GATITOS ✝', 'RETOURNEZ À VOTRE KARAOKÉ'], ['HEYWOOD NO SE VENDE ✝', 'RANGE TON CURE-DENT']],
+      mox: [['MUCHO ROSA, POCO MIEDO ✝', 'HEYWOOD NO ES KABUKI'], ['RESPETO… UN POCO ✝', 'PERO HEYWOOD ES NUESTRO']],
+      voodoo: [['FANTASMAS DEL WIFI ✝', 'SORTEZ DE VOTRE PISCINE'], ['SIN SEÑAL ✝', 'PACIFICA, LA ZONE BLANCHE']]
+    }
+  };
+
+  function tagRemove(erase = false) {
+    const el = document.getElementById(TAG_ID);
+    clearTimeout(tagLife);
+    if (!el) return;
+
+    if (!erase || rybSet.effects === 'reduced') { el.remove(); return; }
+
+    // un coup de rouleau en trois passes, comme un vrai « buff » de graffiti
+    if (!el.classList.contains('is-erasing')) {
+      el.insertAdjacentHTML('beforeend', '<span class="tag-buff" aria-hidden="true"><i></i><i></i><i></i><b class="tag-roller"></b></span>');
+      el.classList.add('is-erasing');
+    }
+    setTimeout(() => el.remove(), 2500);
+  }
+
+  function rybTag(clan = null) {
+    if (!document.body || document.getElementById(TAG_ID)) return;
+
+    const rivals = Object.keys(TAG_STYLES).filter(c => c !== CLAN);
+    const who = clan && TAG_STYLES[clan] ? clan : rivals[Math.floor(Math.random() * rivals.length)];
+    const st = TAG_STYLES[who];
+    const variants = st[CLAN] || st.nightcity;
+    const [text, sub] = variants[Math.floor(Math.random() * variants.length)];
+    const info = CLAN_INFO[who];
+
+    const w = 230;
+    const minX = innerWidth > 900 ? 300 : 16;
+    const x = minX + Math.random() * Math.max(0, innerWidth - minX - w - 90);
+    const y = 90 + Math.random() * Math.max(0, innerHeight - 380);
+
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.id = TAG_ID;
+    el.className = `tag-${who}`;
+    el.title = `Tag ${info.name} — clique pour le recouvrir`;
+    el.style.cssText = `--c:${info.color};left:${Math.round(x)}px;top:${Math.round(y)}px;rotate:${(Math.random() * 20 - 10).toFixed(1)}deg`;
+    el.innerHTML = `
+      <img src="${st.logo()}" alt="" draggable="false">
+      <b>${escapeHtml(text)}</b>
+      <span>${escapeHtml(sub)}</span>
+    `;
+
+    el.addEventListener('click', event => {
+      event.stopPropagation();
+      tagRemove(true);
+    });
+
+    document.body.appendChild(el);
+
+    // le tag s'efface tout seul au bout de 15 minutes
+    tagLife = setTimeout(() => tagRemove(false), 15 * 60000);
+  }
+
+  function tagSchedule(first = false) {
+    clearTimeout(tagTimer);
+    if (!rybSet.tags) { tagRemove(false); return; }
+
+    const minutes = first ? 4 + Math.random() * 6 : 12 + Math.random() * 18;
+    tagTimer = setTimeout(() => {
+      if (rybSet.tags && !document.hidden && !document.getElementById('ryb-cw')) rybTag();
+      tagSchedule();
+    }, minutes * 60000);
+  }
+
+  tagSchedule(true);
+
+  GM_addStyle(`
+    #${TAG_ID} {
+      --c: #ff2a3a;
+      position: fixed;
+      z-index: 2147482600;
+      width: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 8px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      animation: tag-spray 1.1s steps(10) both;
+    }
+
+    @keyframes tag-spray {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    #${TAG_ID} img {
+      max-width: 120px;
+      max-height: 96px;
+      opacity: .9;
+      pointer-events: none;
+    }
+
+    #${TAG_ID} b {
+      position: relative;
+      color: var(--c);
+      font: 900 24px/1.05 Impact, 'Arial Black', sans-serif;
+      letter-spacing: .02em;
+      text-align: center;
+      text-wrap: balance;
+      text-shadow: 0 0 2px var(--c), 0 0 10px color-mix(in oklab, var(--c) 70%, transparent), 2px 2px 0 #000a;
+      skew: -6deg 0;
+    }
+
+    /* coulures de peinture */
+    #${TAG_ID} b::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 85%;
+      height: 26px;
+      background:
+        linear-gradient(var(--c), var(--c)) 12% 0 / 2px 70% no-repeat,
+        linear-gradient(var(--c), var(--c)) 34% 0 / 3px 45% no-repeat,
+        linear-gradient(var(--c), var(--c)) 58% 0 / 2px 95% no-repeat,
+        linear-gradient(var(--c), var(--c)) 81% 0 / 2px 55% no-repeat;
+      mask: linear-gradient(#000 60%, #0000);
+      opacity: .85;
+      animation: tag-drip 2.4s ease-in 1s both;
+    }
+
+    @keyframes tag-drip { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+    #${TAG_ID} span {
+      margin-top: 10px;
+      color: #fff;
+      font: 700 11px 'Kode Mono', monospace;
+      letter-spacing: .2em;
+      text-shadow: 0 0 6px var(--c), 1px 1px 0 #000;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    #${TAG_ID}.tag-valentinos b { font-family: 'Old English Text MT', 'UnifrakturMaguntia', 'Times New Roman', serif; font-weight: 700; font-size: 30px; }
+    #${TAG_ID}.tag-tyger b { letter-spacing: .08em; }
+    #${TAG_ID}.tag-voodoo b { font-family: 'Kode Mono', monospace; font-size: 22px; letter-spacing: .12em; }
+
+    #${TAG_ID}:hover { outline: 1px dashed color-mix(in oklab, var(--c) 60%, transparent); outline-offset: 2px; }
+    #${TAG_ID}:hover::after {
+      content: "RECOUVRIR";
+      position: absolute;
+      top: -14px;
+      right: 0;
+      padding: 1px 6px;
+      color: #000;
+      background: var(--c);
+      font: 700 9px 'Kode Mono', monospace;
+      letter-spacing: .2em;
+    }
+
+    /* recouvrement : un rouleau passe trois fois et laisse un aplat de peinture */
+    #${TAG_ID}.is-erasing {
+      pointer-events: none;
+      animation: tag-gone .6s ease-in 1.75s forwards;
+    }
+
+    #${TAG_ID}.is-erasing:hover { outline: 0; }
+    #${TAG_ID}.is-erasing::after { display: none; }
+
+    #${TAG_ID} .tag-buff {
+      position: absolute;
+      inset: -6px -12px -4px -10px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* trois bandes de peinture, de teintes un peu différentes, avec la trace du rouleau */
+    #${TAG_ID} .tag-buff i {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 38%;
+      background:
+        repeating-linear-gradient(90deg, #ffffff06 0 2px, #0000 2px 7px, #00000014 7px 9px, #0000 9px 15px),
+        linear-gradient(180deg, #0000001a, #0000 25%, #ffffff08 50%, #0000 75%, #0000001f),
+        #1c1c20;
+      opacity: .93;
+      mask: linear-gradient(180deg, #0000, #000 10%, #000 88%, #0000);
+      clip-path: inset(0 100% 0 0);
+      animation: buff-ltr .4s cubic-bezier(.4, 0, .6, 1) forwards;
+    }
+
+    #${TAG_ID} .tag-buff i:nth-child(1) { top: 0; }
+    #${TAG_ID} .tag-buff i:nth-child(2) { top: 31%; background-color: #1f1f23; animation-name: buff-rtl; animation-delay: .44s; }
+    #${TAG_ID} .tag-buff i:nth-child(3) { top: 62%; background-color: #1a1a1e; animation-delay: .88s; }
+
+    @keyframes buff-ltr { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes buff-rtl { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+
+    /* le rouleau : manchon gris, monture et manche qui descend en biais */
+    #${TAG_ID} .tag-roller {
+      position: absolute;
+      top: 0;
+      left: -4%;
+      width: 15px;
+      height: 38%;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(180deg, #ffffff0d 0 2px, #0000 2px 4px),
+        linear-gradient(90deg, #2a2a2f, #4a4a52 45%, #2a2a2f 80%, #1d1d21);
+      box-shadow: 2px 3px 6px #000a;
+      animation:
+        buff-path 1.3s linear forwards,
+        tag-gone .25s linear 1.3s forwards;
+    }
+
+    #${TAG_ID} .tag-roller::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      width: 16px;
+      height: 3px;
+      background: #9a9aa2;
+      border-radius: 2px;
+    }
+
+    #${TAG_ID} .tag-roller::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: calc(50% + 1px);
+      width: 4px;
+      height: 74px;
+      transform-origin: top center;
+      rotate: -32deg;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #9a9aa2 0 30%, #b8452a 30%, #7a2c1a);
+      box-shadow: 1px 2px 4px #0008;
+    }
+
+    @keyframes buff-path {
+      0% { left: -4%; top: 0; }
+      31% { left: calc(100% - 8px); top: 0; }
+      34% { left: calc(100% - 8px); top: 31%; }
+      65% { left: -4%; top: 31%; }
+      68% { left: -4%; top: 62%; }
+      100% { left: calc(100% - 8px); top: 62%; }
+    }
+
+    @keyframes tag-gone { to { opacity: 0; } }
+
+    html.ryb-calm #${TAG_ID}, html.ryb-calm #${TAG_ID} * , html.ryb-calm #${TAG_ID} b::after { animation: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #${TAG_ID}, #${TAG_ID} b::after { animation: none !important; }
+    }
+  `);
+
   function onRoute() {
     ensureFx();
     ensureNightCity();
@@ -11023,6 +12495,8 @@
     ensureValentinos();
     ensureMessages();
     credRefresh();
+    ensureDayNight();
+    ensureSettingsClasses();
     ensureSamurai();
     ensureCalendarClan(cleanPath);
     applyClanTexts();
@@ -11048,6 +12522,7 @@
 
       if (tv) {
         anchor.insertAdjacentElement('afterend', tv);
+        cdTick(true);
       }
     }
   }

@@ -47,13 +47,13 @@ Les mascottes (soldat Maelstrom, Brigitte, Jackie, enseignes) deviennent **trans
 Le panneau CLAN :
 - se **replie** et se déplie d'un clic sur son en-tête ;
 - passe en **mode icônes** quand le menu de gauche est réduit ;
-- affiche aussi ta **Street Cred** et un accès à l'**historique des messages** (✉).
+- affiche aussi ta **Street Cred**, un accès à l'**historique des messages** (✉), au **lexique** (❖) et aux **réglages** (⚙).
 
 ---
 
 ## Les messages
 
-Des conversations façon téléphone du jeu apparaissent toutes les **6 à 14 minutes**.
+Des conversations façon téléphone du jeu apparaissent toutes les **6 à 14 minutes**. La fréquence se règle dans ⚙ Réglages : aucun, rares (15–30 min), normaux ou fréquents (3–6 min).
 
 ### Contacts par clan
 
@@ -73,13 +73,15 @@ Des conversations façon téléphone du jeu apparaissent toutes les **6 à 14 mi
   - réactions sur les pages Examens et Absences ;
   - messages de nuit (23h–5h) et du matin (6h–10h).
 - **Rappels d'agenda :** 30 minutes avant un événement de ton calendrier.
+- **Correcteurs :** les logins lus dans ton agenda (« Tu vas corriger X », « X va te corriger ») apparaissent dans les rappels, et parfois dans les messages de ton contact.
 - **Félicitations :** quand un projet passe à « Réussi ».
+- **FLATLINED :** quand un projet passe en échec, un écran d'électrocardiogramme qui s'arrête s'affiche, puis ton contact te remonte le moral.
 - **Contrats de fixer :** un de tes projets en cours, présenté avec une récompense en €$ et un niveau de risque.
   - Accepter un contrat rapporte de la Street Cred.
 - **Résumé de la semaine :** le lundi.
   - Il liste tes rendez-vous, tes projets en cours et ta Street Cred.
 - **Interruptions rares :**
-  - **Johnny Silverhand** pirate l'écran (environ 4 % des messages) ;
+  - **Johnny Silverhand** pirate l'écran (environ 4 % des messages, davantage en mode Relic) ;
   - alertes **NCPD** et **NetWatch** qui défilent en haut de l'écran.
 
 L'**historique** garde tes 40 dernières conversations.
@@ -103,6 +105,85 @@ Les rangs vont d'**Inconnu·e** à **Légende de Night City**.
 
 Le niveau s'affiche dans le panneau CLAN et au-dessus de ta carte de profil. Une annonce apparaît à chaque montée de niveau.
 
+### Mode Relic
+
+À partir du **niveau 20** de Street Cred, le relic de Johnny se manifeste : l'interface glitche par moments, de plus en plus souvent à mesure que tu montes. Dès le niveau 35, Johnny apparaît dans le glitch. Les messages de Johnny deviennent aussi plus fréquents (jusqu'à 16 %).
+
+---
+
+## Ambiance jour / nuit
+
+La lumière suit l'heure réelle : aube (6h–9h), jour (9h–17h), crépuscule (17h–20h) et nuit (20h–6h). La nuit, les néons s'intensifient ; le jour, ils se calment.
+
+---
+
+## Compte à rebours (Home)
+
+Un bandeau façon JT de Night City s'affiche en bas de la TV du Home :
+- la **prochaine mission** en gros, avec un compte à rebours à la seconde (`T-2J 04:12:33`) ;
+- son type : **TU CORRIGES**, **ON TE CORRIGE**, **EXAMEN** ou **ÉVÉNEMENT** ;
+- les deux suivantes sur un téléscripteur en dessous.
+
+Le compteur passe à l'orange à moins de 24 h, puis au rouge clignotant à moins d'une heure. Le titre change selon le clan (« Prochain raid » chez Maelstrom, « Próximo trabajo » chez les Valentinos…). Un clic ouvre le calendrier.
+
+> Les événements viennent de ce que le script a vu dans ton calendrier : ouvre-le de temps en temps pour qu'il reste à jour.
+
+---
+
+## Lexique de Night City
+
+Un lexique de plus de 100 mots d'argot et de lore, avec pour chacun son origine, son sens et une note de lore. Il a un onglet par clan et une recherche.
+
+| Onglet | Exemples |
+|---|---|
+| **Night City** (toute la ville) | choom, preem, nova, gonk, eddies, delta, flatline, chrome, netrunner, ripperdoc, fixer, ICE, Blackwall, NetWatch, MaxTac, Trauma Team, DataKrash… |
+| **Maelstrom** | Totentanz, All Foods, Northside, Royce, Brick, optiques |
+| **Tyger Claws** | Japantown, Jig-Jig Street, irezumi, oyabun, kobun, gaijin, kanpai, Wakako |
+| **Mox** | Lizzie's, Kabuki, doll, joytoy, Judy, Rita |
+| **Voodoo Boys** | loa, vèvè, Maman Brigitte, Byenveni, Pa fè konfyans, mèsi, zanmi, Bondye, houngan, Rache Bartmoss |
+| **Valentinos** | la familia, Heywood, El Coyote Cojo, ofrenda, hermano, vato, órale, ánimo, jefe, bendecido |
+
+Il s'ouvre depuis **❖ LEXIQUE** dans le panneau CLAN, avec `lexique` dans le terminal ou avec `Ctrl + Alt + Maj + L`. `lexique choom` affiche directement une définition dans le terminal.
+
+---
+
+## Tags des clans rivaux
+
+De temps en temps (toutes les 12 à 30 minutes), un clan rival **tague ta page** : logo, slogan à la bombe et coulures de peinture.
+
+Les tags **provoquent et se moquent** du clan visé, avec deux variantes par paire de clans. Ils visent les gangs (leur chrome, leur bling, leurs sabres, leur paranoïa), jamais les identités, la religion ou les origines. Avec le clan Night City, chaque clan pose un tag générique.
+
+Quelques exemples :
+
+| Tagueur → ta page | Tag |
+|---|---|
+| Maelstrom → Tyger Claws | MOTOS DE KARAOKÉ · Vos sabres coupent du tofu |
+| Maelstrom → Voodoo Boys | ERREUR 404 : LOA · Essayez de redémarrer |
+| Tyger Claws → Valentinos | 虎 TROP D'OR, ZÉRO GOÛT · Heywood, la friperie dorée |
+| Tyger Claws → Maelstrom | 虎 RECYCLAGE GRATUIT · Déposez votre ferraille ici |
+| Mox → Maelstrom | GROS GRILLE-PAIN · Même ton cœur est en option ♥ |
+| Mox → Tyger Claws | GRRR ? MIAOU. · Les tigres, on les dompte ♥ |
+| Voodoo Boys → Maelstrom | TON CHROME = PORTE · Merci pour l'accès root |
+| Voodoo Boys → Valentinos | VOS VOITURES NOUS OBÉISSENT · Prenez le bus |
+| Valentinos → Maelstrom | ¿Y TU CARA, ESE? ✝ · Même ta mère ne te reconnaît plus |
+| Valentinos → Voodoo Boys | FANTASMAS DEL WIFI ✝ · Sortez de votre piscine |
+
+Un **clic** le recouvre d'un coup de rouleau gris. Sinon, il disparaît tout seul au bout de 15 minutes. Ton propre clan ne te tague jamais, et les tags ne rapportent pas de Street Cred.
+
+Désactivable dans ⚙ Réglages. Pour en voir un tout de suite : `tag` (ou `tag maelstrom`, `tag voodoo`…) dans le terminal.
+
+---
+
+## Réglages
+
+Le panneau s'ouvre depuis **⚙ RÉGLAGES** dans le panneau CLAN, avec la commande `reglages` du terminal ou avec `Ctrl + Alt + Maj + S`.
+
+- **Messages :** fréquence (aucun, rares, normaux, fréquents), rappels d'agenda, noms des correcteurs, résumé de la semaine, contrats, alertes NCPD / NetWatch, Johnny.
+- **Effets :** animations complètes ou réduites, jour / nuit, mode Relic, écran FLATLINED, brèches du Blackwall.
+- **Home :** compte à rebours sur la TV.
+- Les **tags des clans rivaux** sont dans la section Effets.
+- Boutons pour revenir aux réglages par défaut et pour effacer l'historique des messages.
+
 ---
 
 ## Terminal de netrunner : `Ctrl + K`
@@ -114,6 +195,9 @@ Le niveau s'affiche dans le panneau CLAN et au-dessus de ta carte de profil. Une
 | `msg` | Historique des messages |
 | `cred` | Détail de la Street Cred |
 | `semaine` | Résumé de la semaine |
+| `reglages` | Panneau de réglages |
+| `lexique [mot]` | Lexique complet, ou la définition d'un mot |
+| `tag [clan]` | Un clan rival tague ta page |
 | `aide` / `clear` | Liste des commandes / effacer |
 
 Raccourcis dans le terminal :
@@ -144,6 +228,11 @@ Raccourcis dans le terminal :
 | `Ctrl + Alt + Maj + J` | Johnny Silverhand |
 | `Ctrl + Alt + Maj + N` | Alerte NCPD / NetWatch |
 | `Ctrl + Alt + Maj + H` | Historique des messages |
+| `Ctrl + Alt + Maj + S` | Réglages |
+| `Ctrl + Alt + Maj + F` | Tester l'écran FLATLINED |
+| `Ctrl + Alt + Maj + R` | Tester le glitch du mode Relic |
+| `Ctrl + Alt + Maj + L` | Lexique |
+| `Ctrl + Alt + Maj + G` | Tag d'un clan rival |
 
 ---
 
@@ -161,6 +250,8 @@ Tout est stocké localement par Tampermonkey (`GM_setValue`). Rien n'est envoyé
 | `ryb-progress` | État des projets vus dans les modules |
 | `ryb-cred` | Jours de présence, événements, contrats, niveau |
 | `ryb-week-summary` | Semaine du dernier résumé |
+| `ryb-logins` | Logins des correcteurs vus dans l'agenda |
+| `ryb-settings` | Réglages |
 | `ryb-tk-last`, `ryb-tk-queue` | Rythme et ordre des messages |
 
 ---
@@ -185,6 +276,10 @@ Le script est un seul fichier, découpé en sections numérotées.
 | 14t, 14u | Clans Voodoo Boys, Valentinos |
 | 14w | Contacts, contexte, agenda, progression, Johnny, alertes, contrats, historique |
 | 14x | Street Cred, résumé de la semaine, terminal |
+| 14y | Correcteurs, FLATLINED, jour / nuit, mode Relic, réglages |
+| 14z | Compte à rebours sur la TV du Home |
+| 14aa | Lexique de l'argot (`LEXICON`) |
+| 14ab | Tags des clans rivaux |
 | fin | `onRoute()` : appelée à chaque changement de page, elle applique tout |
 
 ### Principes à respecter
@@ -195,6 +290,8 @@ Le script est un seul fichier, découpé en sections numérotées.
   - au texte (`nodeValue`) ;
   - à des éléments ajoutés directement dans `<body>`.
 - **N'écrire dans la page que si la valeur change.** Le script observe les modifications de la page : une écriture inutile relance `onRoute()` et peut créer une boucle infinie.
+- **`onRoute()` est regroupée** : quelle que soit la rafale de modifications, elle ne s'exécute qu'une fois par image affichée (`requestAnimationFrame`). Elle doit rester rapide.
+- **Respecter les réglages** : tout nouvel effet ou message vérifie l'objet `rybSet` (ex. `rybSet.effects === 'reduced'`) et, si besoin, ajoute son option dans `SET_DEFAULT` et `SET_FIELDS`.
 - **Utiliser `translate:` et `rotate:`** plutôt que `transform:` sur les éléments de l'intra, pour ne pas casser leur positionnement.
 - **Garder les textes d'origine réversibles** : `RYB_TEXTS` mémorise le texte d'origine, ce qui permet de changer de clan sans recharger.
 
@@ -205,7 +302,8 @@ Le script est un seul fichier, découpé en sections numérotées.
 3. Créer sa section (palette, décor, intro, `ensure<Clan>()`), puis l'appeler dans `onRoute()`.
 4. Ajouter ses textes dans `RYB_TEXTS`, `CLAN_GREETINGS` et `CLAN_MOTTOS`, et les titres du Home dans 14r.
 5. Pour le calendrier : ajouter ses jours dans `CAL_DAY_TAGS` et ses couleurs dans `CAL_VIEWS`.
-6. Pour les messages : ajouter ses contacts dans `CLAN_CONTACTS`, son fixer dans `CLAN_FIXER` et son ton dans `CLAN_CONTEXT`.
+6. Pour le lexique : ajouter ses mots dans `LEXICON` avec `c: '<clan>'`, et ses tags dans `TAG_STYLES` (des variantes par clan visé, et des génériques `nightcity`), et ajouter une ligne pour lui chez chaque autre clan.
+7. Pour les messages : ajouter ses contacts dans `CLAN_CONTACTS`, son fixer dans `CLAN_FIXER`, son ton dans `CLAN_CONTEXT`, ses répliques sur les correcteurs dans `CLAN_EVAL` et son réconfort après un échec dans `CLAN_FAIL`.
 
 ---
 
@@ -213,8 +311,10 @@ Le script est un seul fichier, découpé en sections numérotées.
 
 | Problème | Solution |
 |---|---|
+| Les messages ne viennent plus | Vérifie la fréquence dans ⚙ Réglages (« Aucun » les coupe). |
 | La page ne charge plus | Ouvre la console (F12), relève l'erreur en rouge et désactive le script dans Tampermonkey. C'est le plus souvent une boucle d'écriture (voir les principes ci-dessus). |
 | Le panneau CLAN n'est pas sous Campus | Le script cherche l'entrée « Campus » par son texte. S'il ne la trouve pas, le panneau se met en bas à gauche. |
+| Compte à rebours vide (« Aucune mission en vue ») | Ouvre ton calendrier pour que les événements soient mémorisés. |
 | Pas de rappels d'agenda | Ouvre ton calendrier (vue Week ou Month) pour que les événements soient mémorisés. |
 | `Ctrl + K` ouvre la recherche du navigateur | Clique d'abord dans la page de l'intra, pour qu'elle ait le focus. |
-| Trop d'animations | Active « réduire les animations » dans ton système : le script le respecte (`prefers-reduced-motion`). |
+| Trop d'animations | Dans ⚙ Réglages, passe les animations en « Réduites ». Le script respecte aussi l'option « réduire les animations » de ton système. |
