@@ -571,7 +571,7 @@
   const SET_KEY = 'ryb-settings';
   const SET_DEFAULT = {
     freq: 'normal', reminders: true, names: true, week: true, contracts: true, alerts: true, johnny: true,
-    effects: 'full', daynight: true, relic: true, flatline: true, breaches: true, countdown: true, tags: true
+    effects: 'full', daynight: true, relic: true, flatline: true, win: true, breaches: true, countdown: true, tags: true
   };
 
   const rybSet = (() => {
@@ -4248,7 +4248,19 @@
     tkBusy = false;
   }
 
-  async function showTakemura(thread = nextThread(), contact = null, whoId = 'takemura') {
+  // Une erreur pendant l'affichage laissait tkBusy à true : plus aucun message ne passait
+  // (félicitations, rappels…). On libère la fenêtre et on note l'erreur dans la console.
+  async function showTakemura(...args) {
+    try {
+      return await showTakemuraRun(...args);
+    } catch (error) {
+      console.error('[Intra Cyberpunk] message', error);
+      document.getElementById(TK_ID)?.remove();
+      tkBusy = false;
+    }
+  }
+
+  async function showTakemuraRun(thread = nextThread(), contact = null, whoId = 'takemura') {
     if (tkBusy || !document.body) return;
     tkBusy = true;
 
@@ -10574,14 +10586,7 @@
       setTimeout(tryShow, rybSet.flatline ? 5200 : 1500);
     }
 
-    if (success) {
-      const ids = CLAN_CONTACTS[CLAN] || CLAN_CONTACTS.nightcity;
-      const ctx = CLAN_CONTEXT[CLAN] || CLAN_CONTEXT.nightcity;
-      const thread = msgPick(ctx.success(success));
-      const contact = ids[0] === 'takemura' ? null : RYB_CONTACTS[ids[0]];
-      const tryShow = () => (tkBusy ? setTimeout(tryShow, 4000) : showTakemura(thread, contact, ids[0]));
-      setTimeout(tryShow, 2500);
-    }
+    if (success) winCelebrate(success, 'PROJET');
   }
 
   let msgScanTimer = 0;
@@ -10594,6 +10599,7 @@
       msgScanTimer = 0;
       msgCollectAgenda();
       msgCollectProgress();
+      msgCollectWins();
     }, 1200);
   }
 
@@ -11170,6 +11176,8 @@
 
   const MSG_LOGINS_KEY = 'ryb-logins';
   const FLAT_ID = 'ryb-flatline';
+  const WIN_ID = 'ryb-win';
+  const WIN_KEY = 'ryb-wins';
   const SKY_ID = 'ryb-sky';
   const RELIC_ID = 'ryb-relic';
   const SET_ID = 'ryb-settings';
@@ -11250,6 +11258,114 @@
     el.addEventListener('click', close);
     document.body.appendChild(el);
     setTimeout(close, 4600);
+  }
+
+  // ---------- CONTRAT RÉUSSI : un projet ou un module est validé ----------
+  const WIN_TITLES = {
+    nightcity: 'CONTRAT RÉUSSI',
+    maelstrom: 'RAID TERMINÉ',
+    tyger: 'CONTRAT HONORÉ',
+    mox: 'MISSION ACCOMPLIE',
+    voodoo: 'ACCÈS AUTORISÉ',
+    valentinos: '¡TRABAJO HECHO!'
+  };
+
+  const WIN_GLYPHS = '01<>/\\#$%&*+=?ABCDEFX█▓▒░';
+
+  function rybProjectWin(project = 'PROJET', kind = 'PROJET') {
+    if (!rybSet.win || !document.body) return;
+    document.getElementById(WIN_ID)?.remove();
+
+    const title = WIN_TITLES[CLAN] || WIN_TITLES.nightcity;
+    const el = document.createElement('div');
+    el.id = WIN_ID;
+    el.setAttribute('role', 'status');
+    el.style.setProperty('--c', clanColor());
+    el.innerHTML = `
+      <i class="w-scan" aria-hidden="true"></i>
+      <div class="w-burst" aria-hidden="true">${Array.from({ length: 28 }, (_, i) =>
+        `<i style="--a:${Math.round(i * 360 / 28 + Math.random() * 8)}deg;--d:${(110 + Math.random() * 160).toFixed(0)}px;--s:${(.6 + Math.random() * .8).toFixed(2)}"></i>`).join('')}</div>
+      <svg class="w-seal" viewBox="0 0 120 120" aria-hidden="true">
+        <polygon points="60,6 107,33 107,87 60,114 13,87 13,33" />
+        <polygon class="w-in" points="60,18 96,39 96,81 60,102 24,81 24,39" />
+        <path d="M38 61 L53 76 L84 44" />
+      </svg>
+      <small>${kind} // VALIDÉ</small>
+      <b data-t="${title}">${title}</b>
+      <span>${escapeHtml(project)}</span>
+    `;
+
+    const close = () => el.remove();
+    el.addEventListener('click', close);
+    document.body.appendChild(el);
+    setTimeout(close, 5200);
+
+    // titre qui se « décode » : lettres au hasard, puis fixées de gauche à droite
+    const calm = document.documentElement.classList.contains('ryb-calm') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) return;
+
+    const b = el.querySelector('b');
+    const start = performance.now() + 900;
+    const tick = now => {
+      if (!b.isConnected) return;
+      const k = Math.max(0, (now - start) / 700);
+      const fixed = Math.floor(k * title.length);
+      b.textContent = [...title].map((ch, i) =>
+        i < fixed || ch === ' ' ? ch : WIN_GLYPHS[Math.floor(Math.random() * WIN_GLYPHS.length)]).join('');
+      if (fixed < title.length) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Une seule célébration par projet, d'où qu'il soit vu (page du module ou accueil).
+  function winSeen() {
+    try { return JSON.parse(GM_getValue(WIN_KEY, 'null')); } catch { return null; }
+  }
+
+  function winCelebrate(name, kind = 'PROJET') {
+    const seen = winSeen() || [];
+    const key = name.trim().toLowerCase();
+    if (seen.includes(key)) return;
+    GM_setValue(WIN_KEY, JSON.stringify([...seen, key].slice(-300)));
+
+    rybProjectWin(name, kind);
+    winCongrats(name);
+  }
+
+  // Félicitations du contact du clan, une fois l'animation terminée.
+  function winCongrats(name, force = false) {
+    const ids = CLAN_CONTACTS[CLAN] || CLAN_CONTACTS.nightcity;
+    const ctx = CLAN_CONTEXT[CLAN] || CLAN_CONTEXT.nightcity;
+    const thread = msgPick(ctx.success(name));
+    const contact = ids[0] === 'takemura' ? null : RYB_CONTACTS[ids[0]];
+    const tryShow = () => {
+      if (force) tkBusy = false;   // test : comme Ctrl + Alt + Maj + T
+      if (tkBusy) setTimeout(tryShow, 4000);
+      else showTakemura(thread, contact, ids[0]);
+    };
+    setTimeout(tryShow, rybSet.win ? 5600 : 2500);
+  }
+
+  // Accueil : section « Honneurs » (Projet validé / Module validé).
+  // Au premier passage, on mémorise sans rien jouer : pas de feu d'artifice pour les anciens projets.
+  function msgCollectWins() {
+    if (document.documentElement.getAttribute('data-ryb-page') !== 'home') return;
+
+    const items = [...document.querySelectorAll('main [data-tour="home-wins"] a')].map(a => ({
+      name: a.querySelector('.font-semibold')?.textContent.trim(),
+      kind: /module/i.test(a.querySelector('.text-green-500')?.textContent || '') ? 'MODULE' : 'PROJET'
+    })).filter(i => i.name);
+    if (!items.length) return;
+
+    const seen = winSeen();
+    if (!seen) {
+      GM_setValue(WIN_KEY, JSON.stringify(items.map(i => i.name.toLowerCase())));
+      return;
+    }
+
+    const fresh = items.find(i => !seen.includes(i.name.toLowerCase()));
+    if (fresh) winCelebrate(fresh.name, fresh.kind);
   }
 
   // ---------- jour / nuit ----------
@@ -11350,6 +11466,7 @@
     { k: 'daynight', label: 'Ambiance jour / nuit' },
     { k: 'relic', label: 'Mode Relic (dès Street Cred 20)' },
     { k: 'flatline', label: 'Écran FLATLINED en cas d’échec' },
+    { k: 'win', label: 'Animation quand un projet est validé' },
     { k: 'breaches', label: 'Brèches du Blackwall (Voodoo Boys)' },
     { k: 'tags', label: 'Tags des clans rivaux' },
     { h: 'HOME' },
@@ -11509,6 +11626,120 @@
       41% { translate: 4px 0; }
       42% { translate: 0 0; }
     }
+
+    /* ---------- CONTRAT RÉUSSI ---------- */
+    #${WIN_ID} {
+      position: fixed;
+      inset: 0;
+      z-index: 2147482900;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--c) 22%, #000c), #000e 70%);
+      animation: w-fade .35s ease-out both, fl-out .6s ease-in 4.6s forwards;
+    }
+
+    @keyframes w-fade { from { opacity: 0; } }
+
+    /* balayage lumineux de haut en bas */
+    #${WIN_ID} .w-scan {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: var(--c);
+      box-shadow: 0 0 24px 6px var(--c);
+      animation: w-scan .9s cubic-bezier(.6, 0, .4, 1) .1s both;
+    }
+
+    @keyframes w-scan { from { translate: 0 0; } to { translate: 0 100vh; opacity: 0; } }
+
+    /* sceau hexagonal qui se dessine, puis la coche */
+    #${WIN_ID} .w-seal { width: 120px; height: 120px; overflow: visible; filter: drop-shadow(0 0 10px var(--c)); }
+
+    #${WIN_ID} .w-seal polygon,
+    #${WIN_ID} .w-seal path {
+      fill: none;
+      stroke: var(--c);
+      stroke-width: 4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      stroke-dasharray: 340;
+      stroke-dashoffset: 340;
+      animation: fl-ecg .7s ease-out .3s forwards;
+    }
+
+    #${WIN_ID} .w-seal .w-in { stroke-width: 1.5; opacity: .5; animation-delay: .45s; }
+    #${WIN_ID} .w-seal path { stroke-width: 7; stroke-dasharray: 80; stroke-dashoffset: 80; animation: w-check .35s ease-out .85s forwards; }
+
+    @keyframes w-check { to { stroke-dashoffset: 0; } }
+
+    /* gerbe d'étincelles depuis le sceau */
+    #${WIN_ID} .w-burst { position: absolute; left: 50%; top: calc(50% - 50px); width: 0; height: 0; }
+
+    #${WIN_ID} .w-burst i {
+      position: absolute;
+      width: 3px;
+      height: calc(18px * var(--s));
+      background: var(--c);
+      box-shadow: 0 0 8px var(--c);
+      rotate: var(--a);
+      opacity: 0;
+      animation: w-spark .9s cubic-bezier(.1, .7, .3, 1) .95s forwards;
+    }
+
+    @keyframes w-spark {
+      0%   { opacity: 1; translate: 0 0; }
+      100% { opacity: 0; translate: calc(sin(var(--a)) * var(--d)) calc(cos(var(--a)) * var(--d) * -1); }
+    }
+
+    #${WIN_ID} small {
+      color: var(--c);
+      font: 700 12px 'Kode Mono', monospace;
+      letter-spacing: .4em;
+      opacity: 0;
+      animation: fl-in .3s steps(3) .8s forwards;
+    }
+
+    #${WIN_ID} b {
+      position: relative;
+      color: #fff;
+      font: 900 clamp(34px, 7vw, 96px)/1 'Kode Mono', monospace;
+      letter-spacing: .08em;
+      text-align: center;
+      text-shadow: 0 0 6px var(--c), 0 0 28px var(--c);
+      opacity: 0;
+      animation: fl-in .2s steps(2) .9s forwards, fl-glitch 2.2s steps(1) 2.2s infinite;
+    }
+
+    #${WIN_ID} b::after {
+      content: attr(data-t);
+      position: absolute;
+      inset: 0;
+      color: var(--c);
+      mix-blend-mode: screen;
+      clip-path: inset(55% 0 20% 0);
+      translate: -5px 0;
+      opacity: .6;
+    }
+
+    #${WIN_ID} span {
+      max-width: 80vw;
+      color: #ffffffd9;
+      font: 700 15px 'Kode Mono', monospace;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      text-align: center;
+      overflow-wrap: anywhere;
+      opacity: 0;
+      animation: fl-in .3s steps(3) 1.7s forwards;
+    }
+
+    html.ryb-calm #${WIN_ID} .w-burst,
+    html.ryb-calm #${WIN_ID} .w-scan { display: none; }
+    html.ryb-calm #${WIN_ID} b { animation: fl-in .2s steps(2) .9s forwards; }
 
     /* ---------- jour / nuit ---------- */
     #${SKY_ID} {
@@ -11710,14 +11941,19 @@
       #${FLAT_ID}, #${FLAT_ID} *, #${RELIC_ID}, html.ryb-relic-glitch main { animation: none !important; }
       #${FLAT_ID} b, #${FLAT_ID} span { opacity: 1; }
       #${FLAT_ID} path { stroke-dashoffset: 0; }
+      #${WIN_ID}, #${WIN_ID} * { animation: none !important; }
+      #${WIN_ID} .w-burst, #${WIN_ID} .w-scan { display: none; }
+      #${WIN_ID} b, #${WIN_ID} small, #${WIN_ID} span { opacity: 1; }
+      #${WIN_ID} .w-seal polygon, #${WIN_ID} .w-seal path { stroke-dashoffset: 0; }
     }
   `);
 
-  // Raccourcis : Ctrl + Alt + Maj + S (réglages), F (flatlined), R (relic)
+  // Raccourcis : Ctrl + Alt + Maj + S (réglages), F (flatlined), V (projet validé), R (relic)
   window.addEventListener('keydown', event => {
     if (!(event.ctrlKey && event.altKey && event.shiftKey)) return;
     if (event.code === 'KeyS') settingsToggle();
     else if (event.code === 'KeyF') rybFlatline('TEST');
+    else if (event.code === 'KeyV') { rybProjectWin('TEST'); winCongrats('TEST', true); }
     else if (event.code === 'KeyR') rybRelicGlitch();
     else if (event.code === 'KeyL') lexiconToggle();
     else if (event.code === 'KeyG') { tagRemove(false); rybTag(); }

@@ -74,7 +74,8 @@ Des conversations façon téléphone du jeu apparaissent toutes les **6 à 14 mi
   - messages de nuit (23h–5h) et du matin (6h–10h).
 - **Rappels d'agenda :** 30 minutes avant un événement de ton calendrier.
 - **Correcteurs :** les logins lus dans ton agenda (« Tu vas corriger X », « X va te corriger ») apparaissent dans les rappels, et parfois dans les messages de ton contact.
-- **Félicitations :** quand un projet passe à « Réussi ».
+- **Projet validé :** quand un projet ou un module est validé, un écran aux couleurs du clan s'affiche : un sceau qui se dessine, une gerbe d'étincelles et un titre qui se décode (« CONTRAT RÉUSSI », « RAID TERMINÉ », « CONTRAT HONORÉ », « MISSION ACCOMPLIE », « ACCÈS AUTORISÉ », « ¡TRABAJO HECHO! »). Ton contact te félicite ensuite.
+  - Il se déclenche sur la page du module quand le projet passe à « Réussi », ou sur le Home quand un nouveau projet apparaît dans « Honneurs ». Il ne joue qu'une fois par projet, et pas pour les projets déjà validés à l'installation.
 - **FLATLINED :** quand un projet passe en échec, un écran d'électrocardiogramme qui s'arrête s'affiche, puis ton contact te remonte le moral.
 - **Contrats de fixer :** un de tes projets en cours, présenté avec une récompense en €$ et un niveau de risque.
   - Accepter un contrat rapporte de la Street Cred.
@@ -179,7 +180,7 @@ Désactivable dans ⚙ Réglages. Pour en voir un tout de suite : `tag` (ou `tag
 Le panneau s'ouvre depuis **⚙ RÉGLAGES** dans le panneau CLAN, avec la commande `reglages` du terminal ou avec `Ctrl + Alt + Maj + S`.
 
 - **Messages :** fréquence (aucun, rares, normaux, fréquents), rappels d'agenda, noms des correcteurs, résumé de la semaine, contrats, alertes NCPD / NetWatch, Johnny.
-- **Effets :** animations complètes ou réduites, jour / nuit, mode Relic, écran FLATLINED, brèches du Blackwall.
+- **Effets :** animations complètes ou réduites, jour / nuit, mode Relic, écran FLATLINED, animation de projet validé, brèches du Blackwall.
 - **Home :** compte à rebours sur la TV.
 - Les **tags des clans rivaux** sont dans la section Effets.
 - Boutons pour revenir aux réglages par défaut et pour effacer l'historique des messages.
@@ -230,6 +231,7 @@ Raccourcis dans le terminal :
 | `Ctrl + Alt + Maj + H` | Historique des messages |
 | `Ctrl + Alt + Maj + S` | Réglages |
 | `Ctrl + Alt + Maj + F` | Tester l'écran FLATLINED |
+| `Ctrl + Alt + Maj + V` | Tester l'animation de projet validé et le message de félicitations |
 | `Ctrl + Alt + Maj + R` | Tester le glitch du mode Relic |
 | `Ctrl + Alt + Maj + L` | Lexique |
 | `Ctrl + Alt + Maj + G` | Tag d'un clan rival |
