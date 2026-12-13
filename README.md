@@ -37,8 +37,8 @@ Chaque clan change la DA de **toutes les pages** : Home, profil, examens, calend
 |---|---|---|---|
 | **Night City** (par défaut) | Indépendant | Jaune-vert et cyan, néons, TV, station orbitale, lettrage LED « NIGHT CITY » | Samurai, le groupe de Johnny Silverhand : masque oni, « WAKE THE F*** UP, SAMURAI » |
 | **Maelstrom** | Northside, Watson | Rouge, chrome, glitch, soldat animé à droite | Logo et strobe |
-| **Tyger Claws** | Japantown | Néon rose, rouge laqué, kanji, enseigne verticale | Enseigne néon |
-| **Mox** | Lizzie's Bar, Kabuki | Rose et turquoise du logo, béton, gaffer gris, pochoirs, ♥, enseigne LIZZIE'S | « Bienvenue au Lizzie's » |
+| **Tyger Claws** | Japantown | Néon rose, rouge laqué, kanji, enseigne verticale, pétales de sakura qui tombent, et de temps en temps une brise qui emporte une nuée de pétales d'un côté à l'autre, y compris ceux qui tombent, avant qu'ils ne retombent depuis le haut | Enseigne néon |
+| **Mox** | Lizzie's Bar, Kabuki | Rose et turquoise du logo, béton, gaffer gris, pochoirs, ♥, enseigne LIZZIE'S, et de temps en temps un visuel au hasard : gribouillis néon dans les marges, tag à la bombe qui coule, lettrage néon qui s'allume tube par tube, panne de néon, lumières de boîte | « Bienvenue au Lizzie's » |
 | **Voodoo Boys** | Pacifica | Bleu et cyan, pluie de code, vèvè, Maman Brigitte en hologramme, lettrage « PACIFICA », **brèches du Blackwall** aléatoires | « Byenveni nan Pacifica » qui se décode |
 | **Valentinos** | Heywood | Or et bordeaux, lettrage chicano, pétales de rose, bougies, Jackie, enseigne d'El Coyote Cojo, lettrage « HEYWOOD » | « Bienvenido a Heywood » |
 
@@ -232,6 +232,8 @@ Raccourcis dans le terminal :
 | `Ctrl + Alt + Maj + S` | Réglages |
 | `Ctrl + Alt + Maj + F` | Tester l'écran FLATLINED |
 | `Ctrl + Alt + Maj + V` | Tester l'animation de projet validé et le message de félicitations |
+| `Ctrl + Alt + Maj + B` | Lancer une brise de pétales (Tyger Claws) |
+| `Ctrl + Alt + Maj + M` | Visuels Mox : un appui par visuel, dans l'ordre (gribouillis, tag, néon, panne, lumières) |
 | `Ctrl + Alt + Maj + R` | Tester le glitch du mode Relic |
 | `Ctrl + Alt + Maj + L` | Lexique |
 | `Ctrl + Alt + Maj + G` | Tag d'un clan rival |

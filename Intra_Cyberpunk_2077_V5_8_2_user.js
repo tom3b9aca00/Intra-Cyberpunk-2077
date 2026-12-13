@@ -5313,6 +5313,41 @@
       to   { margin-left: 18px; }
     }
 
+    /* ---------- coup de vent : une bourrasque de pétales traverse l'écran ---------- */
+    #${TC_LAYER_ID} .tc-gust b {
+      position: absolute;
+      top: var(--y0);
+      left: var(--x0);
+      opacity: 0;
+      animation: tc-gust var(--t) cubic-bezier(.35, .1, .55, .95) var(--d) forwards;
+    }
+
+    #${TC_LAYER_ID} .tc-gust i {
+      display: block;
+      width: var(--s);
+      height: calc(var(--s) * .75);
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #ffd1e2, ${TC.pink} 90%);
+      box-shadow: 0 0 6px ${TC.pink}66;
+      animation: tc-flutter var(--f) ease-in-out var(--d) infinite alternate;
+    }
+
+    @keyframes tc-gust {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      8%   { opacity: .85; }
+      45%  { transform: translate3d(calc(var(--wdir) * 50vw), var(--y1), 0) rotate(calc(var(--r) * .45)); }
+      90%  { opacity: .8; }
+      100% { transform: translate3d(calc(var(--wdir) * 118vw), var(--y2), 0) rotate(var(--r)); opacity: 0; }
+    }
+
+    /* le pétale se retourne en volant */
+    @keyframes tc-flutter {
+      from { transform: rotateY(0deg) scaleX(1); }
+      to   { transform: rotateY(160deg) scaleX(.55); }
+    }
+
+    html.ryb-calm #${TC_LAYER_ID} .tc-gust { display: none; }
+
     @media (max-width: 1100px) {
       #${TC_SIGN_ID} { display: none; }
     }
@@ -5419,7 +5454,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html.ryb-tyger *, #${TC_LAYER_ID} *, #${TC_SIGN_ID}, #${TC_SIGN_ID} *, #${TC_INTRO_ID} * { animation: none !important; }
-      #${TC_LAYER_ID} .tc-petal { display: none; }
+      #${TC_LAYER_ID} .tc-petal, #${TC_LAYER_ID} .tc-gust { display: none; }
     }
   `);
 
@@ -5498,6 +5533,92 @@
     `;
 
     document.body.appendChild(layer);
+    tcGustSchedule(true);
+  }
+
+  // ---------- brise : de temps en temps, le vent emporte une nuée de pétales ----------
+  let tcGustTimer = 0;
+  let tcGustCount = 0;
+
+  function tcGust() {
+    const layer = document.getElementById(TC_LAYER_ID);
+    if (!layer || document.hidden || document.documentElement.classList.contains('ryb-calm') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    layer.querySelector('.tc-gust')?.remove();
+
+    const dir = Math.random() < .5 ? 1 : -1;            // gauche → droite, ou l'inverse
+    const band = Math.random() * 45;                      // hauteur du courant d'air
+    let end = 0;
+
+    const petals = Array.from({ length: 38 + Math.floor(Math.random() * 22) }, () => {
+      const t = 3.2 + Math.random() * 2.2;
+      const d = Math.random() * 2.2;
+      const y1 = Math.random() * 24 - 14;
+      end = Math.max(end, t + d);
+
+      return `<b style="--x0:${dir > 0 ? -4 : 103}vw;--y0:${(band + Math.random() * 45).toFixed(1)}vh;` +
+        `--y1:${y1.toFixed(1)}vh;--y2:${(y1 + Math.random() * 26 - 6).toFixed(1)}vh;` +
+        `--t:${t.toFixed(2)}s;--d:${d.toFixed(2)}s;--r:${Math.round((Math.random() < .5 ? -1 : 1) * (300 + Math.random() * 600))}deg">` +
+        `<i style="--s:${(6 + Math.random() * 9).toFixed(1)}px;--f:${(.35 + Math.random() * .5).toFixed(2)}s"></i></b>`;
+    }).join('');
+
+    const gust = document.createElement('div');
+    gust.className = 'tc-gust';
+    gust.innerHTML = petals;
+    layer.style.setProperty('--wdir', dir);
+    layer.appendChild(gust);
+
+    setTimeout(() => gust.remove(), (end + .4) * 1000);
+
+    // Les pétales déjà en train de tomber sont emportés aussi : le front du vent balaie l'écran,
+    // chacun part quand il est atteint, accélère et sort de l'écran en tournoyant.
+    // Ensuite, ils retombent un à un depuis le haut, comme une nouvelle chute.
+    // Chaque brise ne remet en place que les pétales qu'elle a emportés : une deuxième brise
+    // lancée pendant la première ne les fait plus revenir d'un coup en plein vol.
+    const id = String(++tcGustCount);
+    let back = 0;
+
+    layer.querySelectorAll('.tc-petal').forEach(el => {
+      if (el.dataset.gust) return;   // déjà emporté par une brise en cours
+      el.dataset.gust = id;
+      const r = el.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (r.left + r.width / 2) / innerWidth));
+      const hit = .3 + (dir > 0 ? x : 1 - x) * 2 + Math.random() * .4;   // arrivée du front de vent
+      const dur = 1.8 + Math.random() * 1.2;
+      back = Math.max(back, hit + dur);
+
+      el.style.transition = `translate ${dur.toFixed(2)}s cubic-bezier(.5, 0, .85, .6) ${hit.toFixed(2)}s, ` +
+        `rotate ${dur.toFixed(2)}s ease-in ${hit.toFixed(2)}s`;
+      el.style.translate = `${dir * (115 + Math.random() * 15)}vw ${(Math.random() * 24 - 16).toFixed(1)}vh`;
+      el.style.rotate = `${dir * Math.round(240 + Math.random() * 480)}deg`;
+    });
+
+    setTimeout(() => {
+      layer.querySelectorAll(`.tc-petal[data-gust="${id}"]`).forEach(el => {
+        delete el.dataset.gust;
+        el.style.transition = 'none';
+        el.style.translate = '';
+        el.style.rotate = '';
+        // la chute reprend depuis le haut (hors écran), avec un départ échelonné
+        el.style.setProperty('--d', `${(.5 + Math.random() * 6).toFixed(1)}s`);
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }, (back + .2) * 1000);
+  }
+
+  function tcGustSchedule(first = false) {
+    clearTimeout(tcGustTimer);
+    // première brise assez vite, puis toutes les 30 s à 1 min 30
+    const wait = first ? 8 + Math.random() * 12 : 30 + Math.random() * 60;
+
+    tcGustTimer = setTimeout(() => {
+      if (!document.getElementById(TC_LAYER_ID)) return;   // clan changé : on s'arrête
+      tcGust();
+      tcGustSchedule();
+    }, wait * 1000);
   }
 
   // Survol de l'enseigne (elle laisse passer les clics, donc test par position).
@@ -6053,7 +6174,382 @@
       sign.innerHTML = `<img src="${MX_HEAD}" alt=""><span>LIZZIE’S \u2665</span>`;
       document.body.appendChild(sign);
     }
+
+    if (!mxFxTimer) mxFxSchedule(true);
   }
+
+  // ---------- visuels ponctuels du Lizzie's (inspirés de l'affiche des Mox) ----------
+  // gribouillis néon, tag à la bombe, lettrage néon, panne de néon, lumières de boîte
+  let mxFxTimer = 0;
+  let mxFxLast = '';
+  let mxFxTest = 0;
+
+  const mxRand = (a, b) => a + Math.random() * (b - a);
+  const mxPick = list => list[Math.floor(Math.random() * list.length)];
+  const mxColor = () => mxPick([MX.pink, MX.pink, MX.teal, '#ff8fc0', '#7ff3f0']);
+
+  function mxFxOk() {
+    return document.getElementById(MX_LAYER_ID) && !document.hidden &&
+      !document.documentElement.classList.contains('ryb-calm') &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function mxFxBox(cls, ms) {
+    const box = document.createElement('div');
+    box.className = 'mx-fx ' + cls;
+    document.getElementById(MX_LAYER_ID).appendChild(box);
+    setTimeout(() => box.remove(), ms);
+    return box;
+  }
+
+  // garde un mot entier dans l'écran (les mots longs débordaient à droite)
+  function mxKeepIn(box) {
+    const r = box.getBoundingClientRect();
+    const m = 24;
+    if (r.right > innerWidth - m) box.style.left = Math.max(m, innerWidth - m - r.width) + 'px';
+    if (r.bottom > innerHeight - m) box.style.top = Math.max(m, innerHeight - m - r.height) + 'px';
+  }
+
+  // 1. gribouillis au stylo néon dans les marges
+  const MX_DOODLES = [
+    'M30 52 C10 38 4 28 8 18 C12 8 26 8 30 20 C34 8 48 8 52 18 C56 28 50 38 30 52 Z',            // cœur
+    'M30 6 L36 24 L55 24 L40 35 L46 54 L30 42 L14 54 L20 35 L5 24 L24 24 Z',                       // étoile
+    'M12 12 L48 48 M48 12 L12 48',                                                                  // croix
+    'M30 6 A24 24 0 1 1 29.9 6 Z M22 22 L22 28 M38 22 L38 28 M18 37 Q30 50 42 37',                   // smiley
+    'M34 4 L14 34 L28 34 L22 56 L46 24 L32 24 Z',                                                   // éclair
+    'M12 14 L18 10 L18 50 M12 50 L24 50 M32 12 Q46 6 46 20 Q46 28 36 30 Q48 32 48 42 Q46 54 32 48', // « 13 »
+    'M6 20 L18 40 M18 20 L6 40 M24 20 L36 40 M36 20 L24 40 M42 20 L54 40 M54 20 L42 40',            // xxx
+    'M8 40 Q20 10 30 40 Q40 10 52 40 M14 50 L46 50'                                                 // couronne griffonnée
+  ];
+
+  function mxDoodles() {
+    const n = 5 + Math.floor(Math.random() * 4);
+    const box = mxFxBox('mx-doodles', 7500);
+
+    box.innerHTML = Array.from({ length: n }, (_, i) => {
+      const left = Math.random() < .5 ? mxRand(2, 17) : mxRand(80, 95);
+      return `<svg viewBox="0 0 60 60" style="left:${left.toFixed(1)}vw;top:${mxRand(12, 82).toFixed(1)}vh;` +
+        `--c:${mxColor()};--z:${Math.round(mxRand(46, 92))}px;--rot:${Math.round(mxRand(-25, 25))}deg;--dl:${(i * .4).toFixed(2)}s">` +
+        `<path pathLength="1" d="${mxPick(MX_DOODLES)}"/></svg>`;
+    }).join('');
+  }
+
+  // 2. pochoir peint à la bombe, avec brume et coulures
+  function mxTag() {
+    const word = mxPick(['MOX', 'MOX \u2665', 'LIZZIE’S', '\u2665 \u2665 \u2665', 'MOX 4 LIFE']);
+    const box = mxFxBox('mx-tag', 9000);
+    const c = mxPick([MX.pink, MX.teal, '#ff8fc0']);
+
+    box.style.cssText = `left:${mxRand(18, 58).toFixed(1)}vw;top:${mxRand(22, 62).toFixed(1)}vh;` +
+      `--c:${c};--rot:${Math.round(mxRand(-9, 9))}deg;--fs:${Math.round(mxRand(70, 120))}px`;
+
+    const drips = Array.from({ length: 6 + Math.floor(Math.random() * 5) }, (_, i) =>
+      `<i style="left:${mxRand(4, 96).toFixed(1)}%;--h:${Math.round(mxRand(18, 70))}px;--dl:${(.6 + i * .18 + Math.random() * .3).toFixed(2)}s"></i>`).join('');
+    const dots = Array.from({ length: 40 }, () =>
+      `<u style="left:${mxRand(-6, 106).toFixed(1)}%;top:${mxRand(-25, 125).toFixed(1)}%;--d:${mxRand(.1, 1.6).toFixed(2)}s"></u>`).join('');
+
+    box.innerHTML = `<b>${word}</b>${drips}${dots}<em></em>`;
+    mxKeepIn(box);
+  }
+
+  // 3. lettrage en tubes néon qui s'allume lettre par lettre
+  function mxNeonWord() {
+    const word = mxPick(['MOX', 'LIZZIE’S', 'OPEN 24/7', '\u2665 MOX \u2665', 'BE SAFE']);
+    const box = mxFxBox('mx-neonword', 8200);
+    const c = mxPick([MX.pink, MX.teal]);
+
+    box.style.cssText = `left:${mxRand(8, 55).toFixed(1)}vw;top:${mxRand(8, 30).toFixed(1)}vh;` +
+      `--c:${c};--fs:${Math.round(mxRand(64, 110))}px;--rot:${Math.round(mxRand(-6, 6))}deg`;
+
+    box.innerHTML = [...word].map((ch, i) =>
+      `<span style="--dl:${(.25 + i * .22 + Math.random() * .15).toFixed(2)}s">${ch === ' ' ? '&nbsp;' : escapeHtml(ch)}</span>`).join('');
+    mxKeepIn(box);
+  }
+
+  // 4. panne de néon : le Lizzie's grésille, s'éteint, puis se rallume
+  function mxBlackout() {
+    mxFxBox('mx-blackout', 6200);
+    const sign = document.getElementById(MX_SIGN_ID);
+    if (sign) {
+      sign.classList.remove('mx-off');
+      void sign.offsetWidth;
+      sign.classList.add('mx-off');
+      setTimeout(() => sign.classList.remove('mx-off'), 6800);
+    }
+  }
+
+  // 5. lumières de boîte : faisceaux qui balaient le fond
+  function mxClubLights() {
+    const box = mxFxBox('mx-club', 7600);
+    const n = 4 + Math.floor(Math.random() * 2);
+
+    box.innerHTML = Array.from({ length: n }, (_, i) =>
+      `<i style="left:${(8 + i * (84 / (n - 1)) + mxRand(-4, 4)).toFixed(1)}%;--c:${i % 2 ? MX.teal : MX.pink};` +
+      `--a:${Math.round(mxRand(18, 32)) * (i % 2 ? -1 : 1)}deg;--sp:${mxRand(1.1, 1.8).toFixed(2)}s;--dl:${(-Math.random()).toFixed(2)}s"></i>`).join('') +
+      '<b></b>';
+  }
+
+  const MX_FX = { doodles: mxDoodles, tag: mxTag, neon: mxNeonWord, blackout: mxBlackout, club: mxClubLights };
+
+  function mxFx(name) {
+    if (!mxFxOk()) return;
+    if (!name) {
+      // au hasard, jamais deux fois le même de suite
+      name = mxPick(Object.keys(MX_FX).filter(k => k !== mxFxLast));
+    }
+    mxFxLast = name;
+    MX_FX[name]();
+  }
+
+  function mxFxSchedule(first = false) {
+    clearTimeout(mxFxTimer);
+    // premier visuel assez vite, puis toutes les 25 à 60 s
+    mxFxTimer = setTimeout(() => {
+      if (!document.getElementById(MX_LAYER_ID)) { mxFxTimer = 0; return; }   // clan changé
+      mxFx();
+      mxFxSchedule();
+    }, (first ? mxRand(6, 14) : mxRand(25, 60)) * 1000);
+  }
+
+  // test : Ctrl + Alt + Maj + M passe les cinq visuels en revue, un par appui
+  function mxFxNext() {
+    const keys = Object.keys(MX_FX);
+    mxFx(keys[mxFxTest++ % keys.length]);
+  }
+
+  GM_addStyle(`
+    #${MX_LAYER_ID} .mx-fx { position: absolute; pointer-events: none; }
+
+    /* ---------- gribouillis néon ---------- */
+    #${MX_LAYER_ID} .mx-doodles { inset: 0; animation: mx-fade-out 1.2s ease-in 6.2s forwards; }
+
+    #${MX_LAYER_ID} .mx-doodles svg {
+      position: absolute;
+      width: var(--z);
+      height: var(--z);
+      overflow: visible;
+      rotate: var(--rot);
+      filter: drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 9px var(--c));
+    }
+
+    #${MX_LAYER_ID} .mx-doodles path {
+      fill: none;
+      stroke: var(--c);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: mx-draw .9s ease-out var(--dl) forwards, mx-buzz 2.6s steps(1) calc(var(--dl) + 1s) infinite;
+    }
+
+    @keyframes mx-draw { to { stroke-dashoffset: 0; } }
+
+    @keyframes mx-buzz {
+      0%, 100% { opacity: 1; }
+      47% { opacity: .4; }
+      49% { opacity: 1; }
+    }
+
+    @keyframes mx-fade-out { to { opacity: 0; } }
+
+    /* ---------- tag à la bombe ---------- */
+    #${MX_LAYER_ID} .mx-tag {
+      rotate: var(--rot);
+      opacity: .7;
+      animation: mx-fade-out 1.6s ease-in 7.2s forwards;
+    }
+
+    #${MX_LAYER_ID} .mx-tag b {
+      display: block;
+      position: relative;
+      color: var(--c);
+      font: 900 var(--fs)/1 'Kode Mono', monospace;
+      letter-spacing: .06em;
+      white-space: nowrap;
+      text-shadow: 0 0 2px var(--c), 0 0 10px var(--c), 0 0 26px color-mix(in srgb, var(--c) 60%, transparent);
+      filter: blur(.4px);
+      /* passes de bombe : la peinture arrive en zigzag de gauche à droite */
+      clip-path: inset(0 100% 0 0);
+      animation: mx-spray 1.4s steps(9) .15s forwards;
+    }
+
+    @keyframes mx-spray {
+      0%   { clip-path: inset(0 100% 55% 0); }
+      30%  { clip-path: inset(0 62% 0 0); }
+      60%  { clip-path: inset(0 30% 30% 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+
+    /* brume de la bombe qui suit la main */
+    #${MX_LAYER_ID} .mx-tag em {
+      position: absolute;
+      top: 10%;
+      left: 0;
+      width: 70px;
+      height: 80%;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 55%, transparent), transparent);
+      filter: blur(8px);
+      opacity: 0;
+      animation: mx-mist 1.4s linear .15s forwards;
+    }
+
+    @keyframes mx-mist {
+      0%   { left: 0; opacity: .9; }
+      90%  { opacity: .7; }
+      100% { left: calc(100% - 40px); opacity: 0; }
+    }
+
+    /* coulures */
+    #${MX_LAYER_ID} .mx-tag i {
+      position: absolute;
+      top: 78%;
+      width: 3px;
+      height: 0;
+      border-radius: 0 0 3px 3px;
+      background: var(--c);
+      box-shadow: 0 0 6px var(--c);
+      animation: mx-drip 2.6s cubic-bezier(.2, .6, .3, 1) var(--dl) forwards;
+    }
+
+    @keyframes mx-drip { to { height: var(--h); } }
+
+    /* postillons de peinture */
+    #${MX_LAYER_ID} .mx-tag u {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--c);
+      opacity: 0;
+      animation: mx-dot .2s steps(1) var(--d) forwards;
+    }
+
+    @keyframes mx-dot { to { opacity: .55; } }
+
+    /* ---------- lettrage néon ---------- */
+    #${MX_LAYER_ID} .mx-neonword {
+      rotate: var(--rot);
+      white-space: nowrap;
+      font: 900 var(--fs)/1 'Kode Mono', monospace;
+      letter-spacing: .08em;
+      animation: mx-neon-off .9s steps(1) 7.2s forwards;
+    }
+
+    #${MX_LAYER_ID} .mx-neonword span {
+      display: inline-block;
+      color: transparent;
+      -webkit-text-stroke: 2px color-mix(in srgb, var(--c) 25%, #000);
+      animation: mx-tube 1s steps(1) var(--dl) forwards, mx-buzz 3.1s steps(1) calc(var(--dl) + 1.2s) infinite;
+    }
+
+    /* tube éteint (gris), qui clignote puis s'allume */
+    @keyframes mx-tube {
+      0%   { -webkit-text-stroke-color: color-mix(in srgb, var(--c) 25%, #000); text-shadow: none; }
+      15%  { -webkit-text-stroke-color: #fff; text-shadow: 0 0 6px var(--c), 0 0 20px var(--c); }
+      30%  { -webkit-text-stroke-color: color-mix(in srgb, var(--c) 25%, #000); text-shadow: none; }
+      45%, 100% {
+        -webkit-text-stroke-color: #fff;
+        text-shadow: 0 0 4px var(--c), 0 0 12px var(--c), 0 0 30px var(--c), 0 0 60px color-mix(in srgb, var(--c) 50%, transparent);
+      }
+    }
+
+    @keyframes mx-neon-off {
+      0%   { opacity: 1; }
+      20%  { opacity: .1; }
+      35%  { opacity: 1; }
+      55%  { opacity: 0; }
+      70%  { opacity: .6; }
+      100% { opacity: 0; }
+    }
+
+    /* ---------- panne de néon ---------- */
+    #${MX_LAYER_ID} .mx-blackout {
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      animation: mx-blackout 6s steps(1) forwards;
+    }
+
+    @keyframes mx-blackout {
+      0%   { opacity: 0; }
+      4%   { opacity: .85; }
+      7%   { opacity: .2; }
+      10%  { opacity: .9; }
+      13%  { opacity: .5; }
+      16%, 66% { opacity: .94; }
+      69%  { opacity: .4; }
+      72%  { opacity: .94; }
+      76%  { opacity: .15; }
+      80%  { opacity: .7; }
+      85%, 100% { opacity: 0; }
+    }
+
+    /* l'enseigne s'éteint aussi, et se rallume un peu après le bar */
+    #${MX_SIGN_ID}.mx-off { animation: mx-sign-off 6.6s steps(1) forwards; }
+
+    @keyframes mx-sign-off {
+      0%   { filter: none; }
+      5%   { filter: brightness(.15) grayscale(.8); }
+      8%   { filter: none; }
+      12%, 76% { filter: brightness(.12) grayscale(.8); }
+      79%  { filter: none; }
+      82%  { filter: brightness(.12) grayscale(.8); }
+      88%, 100% { filter: none; }
+    }
+
+    /* ---------- lumières de boîte ---------- */
+    #${MX_LAYER_ID} .mx-club {
+      inset: 0;
+      mix-blend-mode: screen;
+      animation: mx-club-in .8s ease-out both, mx-fade-out 1s ease-in 6.4s forwards;
+    }
+
+    @keyframes mx-club-in { from { opacity: 0; } }
+
+    #${MX_LAYER_ID} .mx-club i {
+      position: absolute;
+      bottom: -8vh;
+      width: 22vw;
+      height: 135vh;
+      margin-left: -11vw;
+      transform-origin: 50% 100%;
+      background: linear-gradient(to top, var(--c), color-mix(in srgb, var(--c) 30%, transparent) 45%, transparent 85%);
+      clip-path: polygon(47% 100%, 53% 100%, 100% 0, 0 0);
+      filter: blur(5px);
+      opacity: .4;
+      animation: mx-sweep var(--sp) ease-in-out var(--dl) infinite alternate;
+    }
+
+    @keyframes mx-sweep {
+      from { rotate: calc(var(--a) * -1); }
+      to   { rotate: var(--a); }
+    }
+
+    /* flash du stroboscope sur les temps forts */
+    #${MX_LAYER_ID} .mx-club b {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, #ffffff30, transparent 60%);
+      opacity: 0;
+      animation: mx-strobe 1s steps(1) .5s infinite;
+    }
+
+    @keyframes mx-strobe {
+      0%  { opacity: 1; }
+      8%  { opacity: 0; }
+      50% { opacity: .6; }
+      56% { opacity: 0; }
+    }
+
+    html.ryb-calm #${MX_LAYER_ID} .mx-fx { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #${MX_LAYER_ID} .mx-fx { display: none; }
+      #${MX_SIGN_ID}.mx-off { animation: none; }
+    }
+  `);
 
   function ensureMox() {
     const on = CLAN === 'mox';
@@ -11948,11 +12444,13 @@
     }
   `);
 
-  // Raccourcis : Ctrl + Alt + Maj + S (réglages), F (flatlined), V (projet validé), R (relic)
+  // Raccourcis : Ctrl + Alt + Maj + S (réglages), F (flatlined), V (projet validé), B (brise Tyger), M (visuels Mox), R (relic)
   window.addEventListener('keydown', event => {
     if (!(event.ctrlKey && event.altKey && event.shiftKey)) return;
     if (event.code === 'KeyS') settingsToggle();
     else if (event.code === 'KeyF') rybFlatline('TEST');
+    else if (event.code === 'KeyB') tcGust();
+    else if (event.code === 'KeyM') mxFxNext();
     else if (event.code === 'KeyV') { rybProjectWin('TEST'); winCongrats('TEST', true); }
     else if (event.code === 'KeyR') rybRelicGlitch();
     else if (event.code === 'KeyL') lexiconToggle();
