@@ -14,7 +14,7 @@ https://intra.42.tech/student/me
                   <span.flex.items-center.justify-center.font-medium.leading-none data-state="hidden"> "T"
                 <div.flex.min-w-0.flex-1.flex-col.gap-1>
                   <h1.tracking-tight.text-trim.text-4xl.text-brand-950.dark:text-white.break-words.font-sans.font-bold>
-                    <span.bg-linear-to-r.from-pink-300.to-purple-300.bg-clip-text.text-transparent> "tommilli"
+                    <span.bg-linear-to-r.from-pink-300.to-purple-300.bg-clip-text.text-transparent> "<login>"
                   <p.text-lg.text-brand-900/70.dark:text-white/80> "Tom Milliard"
                 <div.self-start>
               <span.text-base.text-brand-900/70.dark:text-white/80.flex.flex-wrap.items-center.gap-x-5.gap-y-2>

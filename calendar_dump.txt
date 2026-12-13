@@ -147,7 +147,7 @@ https://intra.42.tech/student/agenda/calendar
                       <div.relative.row-2.h-full.overflow-y-clip>
                         <div.pointer-events-none.absolute.inset-x-0.bottom-0.[--sch-gridline-color:color-mix(in_oklab,var(--color-brand-900)_10%,transparent)].dark:[--sch-gridline-color:rgb(255_255_255/0.08)]>
                         <div.pointer-events-auto.absolute.inset-0.cursor-not-allowed.bg-black/4.dark:bg-white/6>
-                        <button.@container-size/sch-chip.absolute.select-none.rounded-sm.px-2.text-start.text-xs.flex aria-label="Tu vas corriger jpanicuc sur Libft, 13:00 – 13:30" data-state="closed" type="button">
+                        <button.@container-size/sch-chip.absolute.select-none.rounded-sm.px-2.text-start.text-xs.flex aria-label="Tu vas corriger <login-autre> sur Libft, 13:00 – 13:30" data-state="closed" type="button">
                           <div.sticky.top-(--sch-header-height,0px).flex.items-start.gap-1.py-0.[@container_sch-chip_(height>=calc(1rem+4px))]:py-0.5.[@container_sch-chip_(height>=calc(1rem+8px))]:py-1>
                             <div.min-w-0.flex-1>
                         <div.pointer-events-none.absolute.inset-x-0.[--sch-now-line-color:var(--color-red-500)].z-20>
@@ -243,7 +243,7 @@ mar. 15
 23 h
 17:44
 
-Tu vas corriger jpanicuc sur Libft
+Tu vas corriger <login-autre> sur Libft
 
 [Inside Tech] Dans les coulisses des data centers : entrepreneuriat, IA et enjeux environnementaux 🌍
 

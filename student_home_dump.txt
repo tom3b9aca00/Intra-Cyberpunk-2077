@@ -1,131 +1,144 @@
 https://intra.42.tech/student/home
 
-<main.[grid-area:main].min-h-0.overflow-y-auto.[--app-shell-gutter:1.5rem].py-(--app-shell-gutter).[--app-shell-measure:var(--width-4xl)].grid.content-start>
+<main.[grid-area:main].min-h-0.overflow-y-auto.[--app-shell-gutter:1.5rem].py-(--app-shell-gutter).[--app-shell-measure:var(--width-4xl)].grid.content-start.grid-cols-[1fr_min(100%-2*var(--app-shell-gutter),var(--app-shell-measure))_1fr].[&>*]:col-start-2.[&>*]:min-w-0.[&>[data-full]]:col-span-full.relative.flex-1.has-[[data-skills-page]]:[scrollbar-gutter:stable]>
   <div.relative>
     <div.flex.flex-col.gap-8.md:gap-10>
       <div.animate-enter>
-        <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
-          <div.absolute.end-4.top-4.z-10.flex.items-center.md:hidden.gap-1>
+        <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-0.@container.relative.overflow-hidden.rounded-xs.rounded-ss-3xl>
+          <div.absolute.end-4.top-4.z-10.flex.items-center.md:hidden.gap-1.rounded-[calc(var(--radius-action-icon)+2px)].bg-white/40.p-0.5.backdrop-blur-md.dark:bg-brand-950/25>
           <div.flex.flex-col.gap-4.p-6.@4xl:flex-row.@4xl:gap-10>
             <div.relative.z-[1].flex.min-w-0.flex-1.flex-col.gap-3>
-              <div.relative.inline-flex.shrink-0.items-center.justify-center.overflow-hidden.select-none.bg-brand-900/6>
+              <div.relative.inline-flex.shrink-0.items-center.justify-center.overflow-hidden.select-none.bg-brand-900/6.text-brand-900/70.dark:bg-white/8.dark:text-white/80.data-color:bg-(--c-soft).data-color:text-(--c-text).[&_svg]:pointer-events-none.[&_svg]:shrink-0.size-12.text-base.[&_svg]:size-6.[--avatar-r:24].rounded-sm.[--avatar-corner-r:6].rounded-ss-xl data-scope="avatar" data-part="root">
                 <svg.absolute.size-0>
-                <img.size-full.object-cover data-state="visible">
-                <span.flex.items-center.justify-center.font-medium.leading-none data-state="hidden"> "T"
-              <h1.tracking-tight.font-mono.text-trim.text-4xl.text-brand-950.dark:text-white.font-bold.break-words> "Wake up samurai"
-                <span.bg-linear-to-r.from-pink-300.to-purple-300.bg-clip-text.text-transparent> "tommilli"
+                <img.size-full.object-cover data-scope="avatar" data-part="image" data-state="visible" src="https://groxy.prod.42.tech/whois/v1/user/<uuid>/picture">
+                <span.flex.items-center.justify-center.font-medium.leading-none data-scope="avatar" data-part="fallback" data-state="hidden"> "T"
+              <h1.tracking-tight.font-mono.text-trim.text-4xl.text-brand-950.dark:text-white.font-bold.break-words> "Konbanwa,"
+                <span.bg-linear-to-r.from-pink-300.to-purple-300.bg-clip-text.text-transparent> "<login>"
               <div.flex.flex-wrap.items-center.gap-x-6.gap-y-2>
                 <p.text-sm.text-brand-900/70.dark:text-white/80.font-mono.font-semibold> "Common core"
-                <div.text-brand-900/70.dark:text-white/80.gap-2.items-center.font-mono.md:flex.flex.text-sm>
+                <div.text-brand-900/70.dark:text-white/80.gap-2.items-center.font-mono.md:flex.flex.text-sm.animate-fade-in>
                   <span.sr-only> "Ton campus : Marseille"
                   <svg.lucide.lucide-map-pin.size-4>
                   <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
-                <div.text-brand-900/70.dark:text-white/80.gap-2.items-center.font-mono.tabular-nums.md:flex.flex>
+                <div.text-brand-900/70.dark:text-white/80.gap-2.items-center.font-mono.tabular-nums.md:flex.flex.text-sm.animate-fade-in>
                   <span.sr-only> "Heure locale sur ton campus de Marseille"
                   <svg.lucide.lucide-clock.size-4>
-                  <span> "mer. 09 déc. · "
-                    <span.text-brand-950.dark:text-white.font-semibold> "18:48:18"
-              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+                  <span> "dim. 13 déc. ·"
+                    <span.text-brand-950.dark:text-white.font-semibold> "16:47:46"
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-3.w-fit.max-w-full.rounded-xs>
                 <div.flex.items-center.gap-2>
                   <svg.lucide.lucide-quote.text-brand-900/70.dark:text-white/80.size-4.shrink-0>
-                  <p.text-sm.text-brand-900/70.dark:text-white/80> "« Savoir lire du code est un super-pouvoir. Entraîne-le chaque jour. »"
-            <div.relative.-mx-6.-mb-6.h-60.shrink-0.[--planet-drop:0.75rem].[--planet-end:-60px].[--planet:13rem]>
+                  <p.text-sm.text-brand-900/70.dark:text-white/80 data-ryb-neon=""> "Le tigre ne montre ses griffes qu’une seule fois."
+            <div.relative.-mx-6.-mb-6.h-60.shrink-0.[--planet-drop:0.75rem].[--planet-end:-60px].[--planet:13rem].@xl:pointer-events-none.@xl:absolute.@xl:inset-y-0.@xl:end-0.@xl:m-0.@xl:h-auto.@xl:w-1/2.@xl:opacity-35.@xl:[--planet-end:-4rem].@4xl:pointer-events-auto.@4xl:relative.@4xl:inset-auto.@4xl:-my-6.@4xl:w-[clamp(200px,calc(100%-650px),400px)].@4xl:opacity-100.@4xl:[--planet-end:min(-60px,calc(100%-350px))] data-tour="home-planet">
               <span.geodesic-badge.absolute.end-(--planet-end).top-[calc(50%+var(--planet-drop))].-translate-y-1/2>
                 <svg>
-              <a.group.absolute.start-6.top-[calc(50%+var(--planet-drop))].flex.-translate-y-1/2.items-center.gap-3 href="/student/me/time-to-learn">
+              <a.group.absolute.start-6.top-[calc(50%+var(--planet-drop))].flex.-translate-y-1/2.items-center.gap-3.@xl:hidden.@4xl:start-0.@4xl:flex href="/student/me/time-to-learn">
                 <div.flex.flex-col.items-end.gap-0.5.text-end>
-                  <p.text-xl.font-mono.font-semibold.whitespace-nowrap> "M 2 26 jours"
+                  <p.text-xl.font-mono.font-semibold.whitespace-nowrap> "M222 jours"
                     <span.text-brand-300> "·"
                   <p.text-xs.font-mono.font-medium.whitespace-nowrap.uppercase.group-hover:underline> "Avant ton objectif · 4 janv."
-                  <span.mt-1.flex.items-center.gap-1.5.font-mono.text-xs.font-medium.whitespace-nowrap> "Pegasus"
+                  <span.mt-1.flex.items-center.gap-1.5.font-mono.text-xs.font-medium.whitespace-nowrap.text-brand-300.uppercase> "Pegasus"
                     <span.relative.inline-block.shrink-0>
                       <span.absolute>
-                        <img.block.size-full.max-w-none>
+                        <img.block.size-full.max-w-none src="data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='58'%20h">
                 <span.min-w-6.flex-1.border-t.border-dotted.border-brand-950/50.dark:border-white/70>
                 <span.-ms-3.flex.shrink-0.rounded-full.bg-brand-950.shadow-[0_0_10px_var(--color-brand-300)]>
                   <span.relative.inline-block.shrink-0>
                     <span.absolute>
-                      <img.block.size-full.max-w-none>
+                      <img.block.size-full.max-w-none src="data:image/svg+xml,%3csvg%20preserveAspectRatio='none'%20overflow='visible'%20style='display:%20block;'%20width='58'%20h">
+      <section>
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?playlist=KvMY1uzSC1E,BnnbP7pCIvQ,kfX9n_G0N2Y,fHrEootHhlc,RgvsbigEylQ,">
+        <div>
+          <div.cd-bar.none>
+            <div.cd-tag> "PROCHAIN CONTRAT"
+            <div.cd-main>
+              <span.cd-title> "AUCUNE MISSION EN VUE"
+              <span.cd-when> "OUVRE TON CALENDRIER POUR SYNCHRONISER"
       <div.grid.grid-cols-1.gap-8.md:gap-10.lg:grid-cols-[minmax(0,1fr)_340px]>
         <div.flex.min-w-0.flex-col.gap-8.md:gap-10.enter-children>
-          <section.flex.w-full.flex-col.gap-4>
+          <section.flex.w-full.flex-col.gap-4.ip-node data-html="<section id="ip-home-ttl" class="flex w-full flex-col gap-4 ip-node">
+      <div class="flex flex-wrap items-center gap-">
             <div.flex.flex-wrap.items-center.gap-2>
-              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5.font-sans.font-bold>
+                <svg>
+                <span> "Time to Learn"
+              <div.ms-auto.flex.items-center.gap-2>
+                <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.not-data-loading:hover:cursor-pointer.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-(--btn-light-bg).border-(--btn-light-border).text-(--btn-light-text).not-data-loading:hover:bg-(--btn-light-hover-bg).not-data-loading:hover:border-(--btn-light-hover-border).not-data-loading:hover:text-(--btn-light-hover-text).h-7.px-2.text-xs.[:where(&)_svg]:size-3.gap-1 type="button" data-color="neutral" data-variant="light" data-size="xs" data-ip="open"> "Détails"
+            <div.min-w-0.ip-body>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.w-full.rounded-xs.rounded-ss-3xl.overflow-hidden.p-4.gap-3>
+                <div.flex.items-center.gap-3>
+                  <div.flex.min-w-0.flex-col.gap-1>
+                    <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Milestone en cours · 1/8"
+                    <p.text-lg.font-semibold.font-mono> "Milestone 2"
+                  <div.ms-auto.flex.items-center.gap-3>
+                    <span.ip-ko.inline-flex.items-center.gap-1> "3/3"
+                      <svg>
+                    <span.ip-pill.ip-ok> "J-46"
+                <div.ip-bar>
+                  <i>
+                  <b>
+                <div.flex.flex-wrap.items-center.gap-x-4.gap-y-1.text-sm.text-brand-900/70.dark:text-white/80>
+                  <span> "Début sam. 21 nov."
+                  <span> "Deadline"
+                    <b.font-semibold> "jeu. 28 janv. 2027"
+                  <span.inline-flex.items-center.gap-1> "Objectif lun. 4 janv. (dans 22 j)"
+                    <svg.ip-ok>
+          <section.flex.w-full.flex-col.gap-4 data-tour="home-coming-up">
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5.font-sans.font-bold>
                 <svg.lucide.lucide-calendar-days>
-                <span> "À venir"
-              <div.ms-auto>
-                <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/agenda/calendar"> "Ouvrir le calendrier"
-                  <span.justify-center.inline-flex.shrink-0.items-center.-me-0.5>
-                    <svg.lucide.lucide-arrow-right>
+                <span> "Rendez-vous du clan"
+              <div.ms-auto.ip-node>
+                <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.not-data-loading:hover:cursor-pointer.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-(--btn-light-bg).border-(--btn-light-border).text-(--btn-light-text).not-data-loading:hover:bg-(--btn-light-hover-bg).not-data-loading:hover:border-(--btn-light-hover-border).not-data-loading:hover:text-(--btn-light-hover-text).h-7.px-2.text-xs.[:where(&)_svg]:size-3.gap-1 type="button" data-color="neutral" data-variant="light" data-size="xs"> ".ics"
+                  <svg>
             <div.min-w-0>
-              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-0.w-full.rounded-xs.rounded-ss-3xl.overflow-hidden>
                 <div.gap-4.border-brand-900/10.dark:border-white/8.relative.flex.items-center.border-b.p-4>
-                  <span.bg-brand-900/10.dark:bg-white/16.text-brand-900/70.dark:text-white/80.flex.size-11.shrink-0.items-center>
+                  <span.bg-brand-900/10.dark:bg-white/16.text-brand-900/70.dark:text-white/80.flex.size-11.shrink-0.items-center.justify-center.rounded-full>
                     <svg.lucide.lucide-calendar-days.size-5>
                   <div.min-w-0.flex-1>
                     <span.text-brand-950.dark:text-white.text-sm.font-bold> "Disponible pour des corrections ?"
                     <div.text-brand-900/70.dark:text-white/80.mt-0.5.text-xs> "Ajoute tes créneaux dans le calendrier pour être assigné comme correcteur"
-                  <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/agenda/calendar"> "Ouvrir le calendrier"
+                  <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.border-transparent.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.disabled:not-data-loading:pointer-events-none.data-disabled:pointer-events-none.not-data-loading:hover:cursor-pointer.data-loading:cursor-progress.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-transparent.text-(--btn-subtle-text).not-data-loading:hover:bg-(--btn-subtle-hover-bg).not-data-loading:hover:text-(--btn-subtle-hover-text).disabled:not-data-loading:text-(--btn-disabled-text).data-disabled:text-(--btn-disabled-text).h-7.px-2.text-xs.[:where(&)_svg]:size-3.gap-1 data-variant="subtle" data-size="xs" href="/student/agenda/calendar"> "Ouvrir le calendrier"
                     <span.justify-center.inline-flex.shrink-0.items-center.-me-0.5>
                       <svg.lucide.lucide-arrow-right>
-                <div.flex.animate-fade-in.flex-col.gap-4.p-4>
-                  <section.flex.flex-col.gap-4>
-                    <ol.flex.flex-col.gap-4>
-                      <li.flex.flex-col.gap-4.[&>ol]:grid-cols-[3.5rem_1fr].[&>ol]:gap-x-3.sm:[&>ol]:grid-cols-[4rem_1fr].sm:[&>ol]:gap-x-4.[&_li:has(>div_[data-run-milestone])>div:first-child>span]:hidden>
-                        <div.flex.items-center.gap-2.w-full.tracking-wide.font-mono.text-xs.font-semibold>
-                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1.hidden role="separator">
-                          <span.shrink-0.text-xs.text-black/60.dark:text-white/60> "mar. 8 déc."
-                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1 role="separator">
-                        <ol.grid.grid-cols-[max-content_minmax(0,1fr)].items-start.gap-x-3.gap-y-3>
-                          <li.col-span-2.grid.grid-cols-subgrid.items-start>
-                            <div.col-start-1.flex.flex-col.h-full.items-end.justify-center.gap-0.5.pt-0.5>
-                              <time.text-brand-950.tabular-nums.dark:text-white.text-end.font-mono.text-sm.font-bold> "20:00"
-                              <span.text-black/50.tabular-nums.dark:text-white/50.text-end.font-mono.text-xs> "30min"
-                            <div.col-start-2.min-w-0>
-                              <div.flex.items-center.gap-2>
-                                <div.flex.w-full.min-w-0.items-center.gap-3>
-                      <li.flex.flex-col.gap-4.[&>ol]:grid-cols-[3.5rem_1fr].[&>ol]:gap-x-3.sm:[&>ol]:grid-cols-[4rem_1fr].sm:[&>ol]:gap-x-4.[&_li:has(>div_[data-run-milestone])>div:first-child>span]:hidden>
-                        <div.flex.items-center.gap-2.w-full.tracking-wide.font-mono.text-xs.font-semibold>
-                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1.hidden role="separator">
-                          <span.shrink-0.text-xs.text-black/60.dark:text-white/60> "aujourd’hui"
-                          <span.border-solid.border-t.border-brand-900/20.dark:border-white/15.flex-1 role="separator">
-                        <ol.grid.grid-cols-[max-content_minmax(0,1fr)].items-start.gap-x-3.gap-y-3>
-                          <li.col-span-2.grid.grid-cols-subgrid.items-start>
-                            <div.col-start-1.flex.flex-col.h-full.items-end.justify-center.gap-0.5.pt-0.5>
-                              <time.text-brand-950.tabular-nums.dark:text-white.text-end.font-mono.text-sm.font-bold> "13:00"
-                              <span.text-black/50.tabular-nums.dark:text-white/50.text-end.font-mono.text-xs> "30min"
-                            <div.col-start-2.min-w-0>
-                              <div.flex.items-center.gap-2>
-                                <div.flex.w-full.min-w-0.items-center.gap-3>
-          <section.flex.w-full.flex-col.gap-4>
-            <div.flex.flex-wrap.items-center.gap-2>
-              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
-                <span.relative.inline-flex.shrink-0.items-center>
-                  <svg.lucide.lucide-lightbulb.size-4.sq-bulb>
-                <span> "Suggestions"
-            <div.min-w-0>
-              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
                 <div.flex.animate-fade-in.items-center.gap-4.p-4.text-start>
                   <span.flex.shrink-0>
                     <span.geodesic-badge>
-                      <svg>
+                      <svg data-ryb-chip="ElectroshockMechanism">
+                  <div.flex.min-w-0.flex-col.items-start.gap-1>
+                    <p.text-base.font-semibold> "Rien de prévu"
+                    <p.text-sm.text-brand-900/70.dark:text-white/80> "Ta semaine est étrangement vide. Tout ce que tu réserves apparaîtra ici."
+                    <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.disabled:not-data-loading:pointer-events-none.data-disabled:pointer-events-none.not-data-loading:hover:cursor-pointer.data-loading:cursor-progress.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-(--btn-light-bg).border-(--btn-light-border).text-(--btn-light-text).not-data-loading:hover:bg-(--btn-light-hover-bg).not-data-loading:hover:border-(--btn-light-hover-border).not-data-loading:hover:text-(--btn-light-hover-text).disabled:not-data-loading:bg-(--btn-light-disabled-bg).data-disabled:bg-(--btn-light-disabled-bg).disabled:not-data-loading:border-(--btn-light-disabled-border).data-disabled:border-(--btn-light-disabled-border).disabled:not-data-loading:text-(--btn-disabled-text).data-disabled:text-(--btn-disabled-text).h-7.px-2.text-xs.[:where(&)_svg]:size-3.gap-1.mt-1 data-color="neutral" data-variant="light" data-size="xs" href="/student/agenda/calendar"> "Ouvrir l'agenda"
+          <section.flex.w-full.flex-col.gap-4 data-tour="home-suggestions">
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5.font-sans.font-bold>
+                <span.relative.inline-flex.shrink-0.items-center>
+                  <svg.lucide.lucide-lightbulb.size-4.sq-bulb>
+                <span> "Conseils de l’oyabun"
+            <div.min-w-0>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-0.w-full.rounded-xs.rounded-ss-3xl.overflow-hidden>
+                <div.flex.animate-fade-in.items-center.gap-4.p-4.text-start>
+                  <span.flex.shrink-0>
+                    <span.geodesic-badge>
+                      <svg data-ryb-chip="SandevistanC4">
                   <div.flex.min-w-0.flex-col.items-start.gap-1>
                     <p.text-base.font-semibold> "Rien à faire pour l'instant"
-                    <p.text-sm.text-brand-900/70.dark:text-white/80> "Tu es à jour, de nouvelles suggestions apparaîtront ici dès qu'il y aura quelque"
-                    <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/me/holygraph"> "Ouvrir le Holy Graph"
-          <section.flex.w-full.flex-col.gap-4>
+                    <p.text-sm.text-brand-900/70.dark:text-white/80> "Tu es à jour, de nouvelles suggestions apparaîtront ici dès qu'il y aura quelque chose à faire."
+                    <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.disabled:not-data-loading:pointer-events-none.data-disabled:pointer-events-none.not-data-loading:hover:cursor-pointer.data-loading:cursor-progress.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-(--btn-light-bg).border-(--btn-light-border).text-(--btn-light-text).not-data-loading:hover:bg-(--btn-light-hover-bg).not-data-loading:hover:border-(--btn-light-hover-border).not-data-loading:hover:text-(--btn-light-hover-text).disabled:not-data-loading:bg-(--btn-light-disabled-bg).data-disabled:bg-(--btn-light-disabled-bg).disabled:not-data-loading:border-(--btn-light-disabled-border).data-disabled:border-(--btn-light-disabled-border).disabled:not-data-loading:text-(--btn-disabled-text).data-disabled:text-(--btn-disabled-text).h-7.px-2.text-xs.[:where(&)_svg]:size-3.gap-1.mt-1 data-color="neutral" data-variant="light" data-size="xs" href="/student/me/holygraph"> "Ouvrir le Holy Graph"
+          <section.flex.w-full.flex-col.gap-4 data-tour="home-wip">
             <div.flex.flex-wrap.items-center.gap-2>
-              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5.font-sans.font-bold>
                 <svg.lucide.lucide-rocket>
-                <span> "En cours"
+                <span> "Contrats en cours"
             <div.min-w-0>
               <div.grid.grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))].gap-4.animate-fade-in>
-                <div.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4>
+                <div.rounded-card.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.flex.h-full.flex-col.gap-3>
                   <div.flex.items-start.gap-3>
                     <div.flex.min-w-0.flex-1.flex-col.gap-1>
                       <span.text-sm.truncate.font-semibold> "Exam - Programming Fundamentals"
                       <span.text-xs.text-black/60.dark:text-white/60.truncate> "Programming Fundamentals"
-                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border.forced-colors:border-[CanvasText].[&_svg]:shrink-0.[&_svg]:pointer-events-none.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.bg-black/8.dark:bg-white/16.text-brand-950.dark:text-white.inset-ring-black/8.dark:inset-ring-white/15.data-color:bg-(--c-solid)/30.data-color:text-(--c-text).data-color:inset-ring-(--c-solid).data-[color=neutral]:bg-(--c-soft).[--badge-h:--spacing(5.5)].text-xs.gap-0.75.rounded-badge.[&_svg]:size-3.shrink-0 data-color="blue">
                       <span.text-trim> "Inscrit"
                   <div.flex.flex-1.flex-col.gap-1>
                     <span.text-xs.flex.items-center.gap-1.5>
@@ -135,150 +148,81 @@ https://intra.42.tech/student/home
                       <svg.lucide.lucide-map-pin.size-3.5.shrink-0>
                       <span.truncate> "C2"
                   <div.flex.flex-wrap.items-center.justify-between.gap-2>
-                    <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide href="/student/me/exams?exam=exam---programming-fundamentals"> "Voir l'exam"
+                    <a.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.border-transparent.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.disabled:not-data-loading:pointer-events-none.data-disabled:pointer-events-none.not-data-loading:hover:cursor-pointer.data-loading:cursor-progress.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-transparent.text-(--btn-subtle-text).not-data-loading:hover:bg-(--btn-subtle-hover-bg).not-data-loading:hover:text-(--btn-subtle-hover-text).disabled:not-data-loading:text-(--btn-disabled-text).data-disabled:text-(--btn-disabled-text).h-7.px-2.text-xs.[:where(&)_svg]:size-3.gap-1.ml-auto data-variant="subtle" data-size="xs" href="/student/me/exams?exam=exam---programming-fundamentals"> "Voir l'exam"
                       <span.justify-center.inline-flex.shrink-0.items-center.-me-0.5>
                         <svg.lucide.lucide-arrow-right>
-                <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.flex>
-                  <a.group.relative.-mx-1.5.-my-1.flex.items-center.gap-1.5.rounded-sm href="/student/me/projects/Common_Core-Project-C-GetNextLine">
-                    <span.geodesic-badge.-ms-1>
-                      <svg>
-                    <span.text-base.min-w-0.flex-1.truncate.font-semibold.underline-offset-4.group-hover:underline> "GetNextLine"
-                    <svg.lucide.lucide-chevron-right.text-brand-900/70.dark:text-white/80.-me-1.5.size-4.shrink-0.rtl:-scale-x-100>
-                  <div.flex.flex-wrap.items-center.gap-2>
-                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
-                      <span.text-trim> "Programming Fundamentals"
-                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
-                      <span.text-trim> "En évaluation"
-                  <div.flex-1>
-                    <span.text-xs.text-brand-900/70.dark:text-white/80.flex.items-center.gap-1.5.font-mono.font-medium> "Démarré il y a 10 jours"
-                      <svg.lucide.lucide-rocket.size-3.shrink-0>
-                  <div.shrink-0.border-solid.border-t.border-brand-900/20.dark:border-white/15.w-full role="separator">
-                  <div.flex.flex-wrap.items-center.justify-between.gap-2>
-                    <span.flex.items-center.gap-2>
-                      <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Sujet"
-                        <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
-                          <svg.lucide.lucide-download.size-3>
-                      <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide type="button"> "Git"
-                        <span.justify-center.inline-flex.shrink-0.items-center.-ms-0.5>
-                          <svg.lucide.lucide-git-pull-request.size-3>
-                    <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
-                      <svg.lucide.lucide-user.size-3>
-                      <span.text-trim> "Solo"
         <div.flex.min-w-0.flex-col.gap-8.md:gap-10.enter-children>
-          <section.flex.w-full.flex-col.gap-4>
+          <section.flex.w-full.flex-col.gap-4 data-tour="home-todo">
             <div.flex.flex-wrap.items-center.gap-2>
-              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5.font-sans.font-bold>
                 <svg.lucide.lucide-inbox>
-                <span> "Action requise"
+                <span> "Ordres du clan"
               <div.ms-auto>
-                <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)]>
+                <span.inline-flex.items-center.whitespace-nowrap.select-none.font-sans.font-medium.min-h-(--badge-h).px-[calc((var(--badge-h)_-_1cap)/2_-_0.08em)].inset-ring-[0.5px].forced-colors:border.forced-colors:border-[CanvasText].[&_svg]:shrink-0.[&_svg]:pointer-events-none.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.bg-black/8.dark:bg-white/16.text-brand-950.dark:text-white.inset-ring-black/8.dark:inset-ring-white/15.data-color:bg-(--c-solid)/30.data-color:text-(--c-text).data-color:inset-ring-(--c-solid).data-[color=neutral]:bg-(--c-soft).[--badge-h:--spacing(5.5)].text-xs.gap-0.75.rounded-badge.[&_svg]:size-3 data-color="neutral">
                   <span.font-mono.font-bold> "0"
             <div.min-w-0>
-              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-0.w-full.rounded-xs.rounded-ss-3xl.overflow-hidden>
                 <div.flex.animate-fade-in.flex-col.items-center.gap-3.px-8.py-10.text-center>
                   <span.flex>
                     <span.geodesic-badge>
-                      <svg>
+                      <svg data-ryb-chip="ExDisk">
                   <div.flex.flex-col.gap-1>
                     <p.text-base.font-semibold.text-balance> "Pas de panique"
                     <p.text-sm.text-brand-900/70.dark:text-white/80.text-balance> "Rien ne t'attend pour le moment. Dès que quelque chose arrive, tu le verras ici."
-          <section.flex.w-full.flex-col.gap-4>
+          <section.flex.w-full.flex-col.gap-4 data-tour="home-wins">
             <div.flex.flex-wrap.items-center.gap-2>
-              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5.font-sans.font-bold>
                 <svg.lucide.lucide-flag>
-                <span> "Victoires"
+                <span> "Honneurs"
             <div.min-w-0>
-              <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.w-full>
+              <div.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.p-4.w-full.rounded-xs.rounded-ss-3xl.overflow-hidden.flex.flex-col.gap-2>
                 <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Validés"
                 <div.grid.grid-cols-2.gap-3>
-                  <a.group.flex.min-w-0.cursor-pointer.flex-col.items-center.gap-0.5.rounded-md href="/student/me/projects/Common_Core-Project-C-Printf">
+                  <a.group.flex.min-w-0.cursor-pointer.flex-col.items-center.gap-0.5.rounded-md.px-1.py-2.text-center.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950 href="/student/me/projects/Common_Core-Project-C-GetNextLine">
                     <span.mb-2.block.motion-safe:transition-transform.motion-safe:duration-200.motion-safe:ease-out.group-hover:-translate-y-1.group-focus-visible:-translate-y-1>
                       <span.geodesic-badge>
-                        <svg>
-                    <span.text-base.w-full.font-semibold.break-words> "Printf"
+                        <svg data-ryb-chip="AgileJoints">
+                    <span.text-base.w-full.font-semibold.break-words> "GetNextLine"
                     <span.text-xs.text-green-500> "Projet validé"
-                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "4 déc. 2026"
-                  <a.group.flex.min-w-0.cursor-pointer.flex-col.items-center.gap-0.5.rounded-md href="/student/me/program/memory-management">
+                    <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "10 déc. 2026"
+                  <a.group.flex.min-w-0.cursor-pointer.flex-col.items-center.gap-0.5.rounded-md.px-1.py-2.text-center.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950 href="/student/me/program/memory-management">
                     <span.mb-2.block.motion-safe:transition-transform.motion-safe:duration-200.motion-safe:ease-out.group-hover:-translate-y-1.group-focus-visible:-translate-y-1>
                       <span.geodesic-badge>
-                        <svg>
+                        <svg data-ryb-chip="CamilloRamManager">
                     <span.text-base.w-full.font-semibold.break-words> "Memory management"
                     <span.text-xs.text-green-500> "Module validé"
                     <span.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "20 oct. 2026"
-
---- TEXTE ---
-WAKE UP SAMURAI TOMMILLI
-
-Common core
-
-Ton campus : Marseille
-Marseille
-Heure locale sur ton campus de Marseille
-mer. 09 déc. · 18:48:18
-
-« Savoir lire du code est un super-pouvoir. Entraîne-le chaque jour. »
-
-M2 · 26 jours
-
-AVANT TON OBJECTIF · 4 JANV.
-
-PEGASUS
-À VENIR
-OUVRIR LE CALENDRIER
-Disponible pour des corrections ?
-Ajoute tes créneaux dans le calendrier pour être assigné comme correcteur
-OUVRIR LE CALENDRIER
-MAR. 8 DÉC.
-20:00
-30min
-GetNextLine
-VOUS ÊTES CORRIGÉ·E
-jpanicuc
-SIGNALER UNE ABSENCE
-ACCÉDER AU PROJET
-AUJOURD’HUI
-13:00
-30min
-Libft
-VOUS CORRIGEZ
-jpanicuc
-SIGNALER UNE ABSENCE
-DÉMARRER LA CORRECTION
-SUGGESTIONS
-
-Rien à faire pour l'instant
-
-Tu es à jour, de nouvelles suggestions apparaîtront ici dès qu'il y aura quelque chose à faire.
-
-OUVRIR LE HOLY GRAPH
-EN COURS
-Exam - Programming Fundamentals
-Programming Fundamentals
-Inscrit
-jeu. 17 déc. · 14:00 – 17:00
-C2
-VOIR L'EXAM
-GetNextLine
-Programming Fundamentals
-En évaluation
-DÉMARRÉ IL Y A 10 JOURS
-SUJET
-GIT
-Solo
-ACTION REQUISE
-0
-
-Pas de panique
-
-Rien ne t'attend pour le moment. Dès que quelque chose arrive, tu le verras ici.
-
-VICTOIRES
-
-VALIDÉS
-
-Printf
-Projet validé
-4 DÉC. 2026
-Memory management
-Module validé
-20 OCT. 2026
+          <section.flex.w-full.flex-col.gap-4.ip-node data-html="<section id="ip-home-lt" class="flex w-full flex-col gap-4 ip-node">
+      <div class="flex flex-wrap items-center gap-2">
+            <div.flex.flex-wrap.items-center.gap-2>
+              <h2.tracking-tight.text-trim.text-base.text-brand-950.dark:text-white.flex.items-center.gap-1.5.font-sans.font-bold>
+                <svg>
+                <span> "Log time"
+              <div.ms-auto.flex.items-center.gap-2>
+                <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.not-data-loading:hover:cursor-pointer.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-(--btn-light-bg).border-(--btn-light-border).text-(--btn-light-text).not-data-loading:hover:bg-(--btn-light-hover-bg).not-data-loading:hover:border-(--btn-light-hover-border).not-data-loading:hover:text-(--btn-light-hover-text).h-7.px-2.text-xs.[:where(&)_svg]:size-3.gap-1 type="button" data-color="neutral" data-variant="light" data-size="xs" data-ip="open"> "Historique"
+            <div.min-w-0.ip-body>
+              <div.flex.flex-col.border.bg-white/4.text-brand-950.border-brand-900/20.dark:text-white.dark:border-white/8.w-full.rounded-xs.rounded-ss-3xl.overflow-hidden.p-4.gap-3>
+                <div.flex.items-end.gap-4>
+                  <div>
+                    <p.ip-big> "0h11"
+                    <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Aujourd'hui"
+                  <div.ms-auto.text-end>
+                    <p.ip-big> "11h50"
+                    <p.text-xs.text-brand-900/70.dark:text-white/80.font-mono.font-medium.uppercase> "Semaine"
+                <div.ip-week>
+                  <span> "—"
+                    <i> "L"
+                  <span> "—"
+                    <i> "M"
+                  <span> "—"
+                    <i> "M"
+                  <span> "11h39"
+                    <i> "J"
+                  <span> "—"
+                    <i> "V"
+                  <span> "—"
+                    <i> "S"
+                  <span.ip-today> "0h11"
+                    <i> "D"
+                <p.text-xs.text-brand-900/70.dark:text-white/80> "sur <poste> depuis 16:36 (agent)"
+                  <span.ip-ok> "Session en cours"

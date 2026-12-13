@@ -6751,6 +6751,35 @@
     return clanCampus;
   }
 
+  // Bas du bloc qui suit « Campus » dans le menu : entrées et widgets ajoutés par d'autres
+  // extensions (Intra+ : « LMS+ », « Clusters », widget Time to Learn…), pour ne pas les couvrir.
+  // On parcourt ce qui vient après « Campus », niveau par niveau jusqu'au menu, tant que les
+  // éléments se suivent : un grand écart veut dire qu'on arrive au pied du menu (profil, réglages).
+  function clanMenuBottom(campus) {
+    const c = campus.getBoundingClientRect();
+    let bottom = c.bottom;
+    // jusqu'au panneau latéral entier : Intra+ place son widget à côté du <nav>, pas dedans
+    const stop = campus.closest('aside') || document.body;
+    const maxH = innerHeight * .4;
+    // on part du lien lui-même : Intra+ v2 insère ses entrées juste après la ligne de « Campus »,
+    // à l'intérieur du <li> ; Intra+ ajoute les siennes après le <li>
+    let node = campus;
+
+    while (node && node !== stop && node !== document.body) {
+      for (let el = node.nextElementSibling; el; el = el.nextElementSibling) {
+        if (el.id?.startsWith('ryb-')) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;                 // caché
+        if (r.right <= c.left || r.left >= c.right) continue; // hors de la colonne du menu
+        if (!el.textContent.trim() && !el.querySelector('img, svg')) continue;  // espaceur vide
+        if (r.top > bottom + 24 || r.height > maxH) return bottom;            // pied du menu
+        bottom = Math.max(bottom, r.bottom);
+      }
+      node = node.parentElement;
+    }
+    return bottom;
+  }
+
   function clanPickerPlace() {
     const picker = document.getElementById(CLAN_PICKER_ID);
     if (!picker) return;
@@ -6761,7 +6790,7 @@
     if (r && r.width) {
       const side = campus.closest('nav, aside')?.getBoundingClientRect();
       const right = side && side.right > r.left + 120 ? side.right - 8 : r.right;
-      const top = r.bottom + 10;
+      const top = clanMenuBottom(campus) + 10;
 
       // menu réduit : le libellé « Campus » est caché, ou le menu n'est plus qu'une colonne d'icônes
       const label = clanCampusText?.getBoundingClientRect();
@@ -10382,11 +10411,37 @@
     await showTakemura(m.thread, m.contact, m.who);
   }
 
-  // ---------- agenda : on mémorise les événements vus dans le calendrier ----------
+  // ---------- agenda : on mémorise les événements vus dans le calendrier et sur l'accueil ----------
   const MSG_TIME_RE = /,\s*(\d{1,2}):(\d{2})\s*[–-]\s*\d{1,2}:\d{2}\s*$/;
+  const MSG_MONTHS = ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'];
+  const MSG_HOME_WHEN_RE = /(\d{1,2})\s+([a-zéû]+)\.?(?:\s+(\d{4}))?\s*·\s*(\d{1,2}:\d{2}\s*[–-]\s*\d{1,2}:\d{2})/i;
+
+  // Accueil : cartes « Contrats en cours » (exams, événements où l'on est inscrit)
+  // ex. « Exam - Programming Fundamentals » + « jeu. 17 déc. · 14:00 – 17:00 »
+  function msgHomeContracts(main, add) {
+    const now = new Date();
+    main.querySelectorAll('[data-tour="home-wip"] .rounded-card').forEach(card => {
+      const title = card.querySelector('.font-semibold')?.textContent.trim();
+      const when = [...card.querySelectorAll('span')].map(s => s.textContent).find(t => MSG_HOME_WHEN_RE.test(t));
+      const m = MSG_HOME_WHEN_RE.exec(when || '');
+      if (!title || !m) return;
+
+      const tok = m[2].toLowerCase();
+      const month = MSG_MONTHS.findIndex(x => x === tok || x.startsWith(tok) || tok.startsWith(x));
+      if (month < 0) return;
+
+      // sans année : la date à venir la plus proche (déc. → janv.)
+      let year = m[3] ? Number(m[3]) : now.getFullYear();
+      const date = new Date(year, month, Number(m[1]));
+      if (!m[3] && date.getTime() < now.getTime() - 60 * 86400000) date.setFullYear(year + 1);
+
+      add(date, `${title}, ${m[4]}`, true);
+    });
+  }
 
   function msgCollectAgenda() {
-    if (document.documentElement.getAttribute('data-ryb-page') !== 'calendar') return;
+    const page = document.documentElement.getAttribute('data-ryb-page');
+    if (page !== 'calendar' && page !== 'home') return;
 
     const main = document.querySelector('main');
     if (!main) return;
@@ -10394,14 +10449,16 @@
     const found = [];
     const now = new Date();
 
-    const add = (date, label) => {
+    const add = (date, label, home = false) => {
       const m = MSG_TIME_RE.exec(label || '');
       if (!date || !m) return;
       const title = label.slice(0, m.index).replace(/\s*\(lieu\s*:[^)]*\)\s*$/i, '').trim();
       date.setHours(Number(m[1]), Number(m[2]), 0, 0);
-      found.push({ t: date.getTime(), title });
+      found.push(home ? { t: date.getTime(), title, home: 1 } : { t: date.getTime(), title });
     };
 
+    if (page === 'home') msgHomeContracts(main, add);
+    else {
     // vue Mois : la case porte la date
     main.querySelectorAll('[data-schedule-part="event-chip"]').forEach(chip => {
       const key = chip.closest('[data-day-key]')?.getAttribute('data-day-key');
@@ -10428,16 +10485,21 @@
       }
       if (best) add(best.c, chip.getAttribute('aria-label'));
     });
+    }
 
     if (!found.length) return;
 
+    const before = GM_getValue(MSG_AGENDA_KEY, '[]');
     const keep = msgJson(MSG_AGENDA_KEY, []).filter(e => e.t > Date.now() - 3600000);
     for (const e of found) {
-      if (e.t > Date.now() - 3600000 && !keep.some(k => k.t === e.t && k.title === e.title)) keep.push(e);
+      // une carte de l'accueil ne double pas un événement déjà vu au calendrier à la même heure
+      const dup = keep.some(k => k.t === e.t && (k.title === e.title || e.home || k.home));
+      if (e.t > Date.now() - 3600000 && !dup) keep.push(e);
     }
 
     keep.sort((a, b) => a.t - b.t);
-    GM_setValue(MSG_AGENDA_KEY, JSON.stringify(keep.slice(0, 80)));
+    const after = JSON.stringify(keep.slice(0, 80));
+    if (after !== before) GM_setValue(MSG_AGENDA_KEY, after);   // pas d'écriture inutile
 
     // logins des correcteurs / corrigés, pour les messages
     const logins = msgJson(MSG_LOGINS_KEY, []);
@@ -10524,9 +10586,12 @@
 
   let msgScanTimer = 0;
 
+  // Une lecture au plus toutes les 1,2 s. On ne relance pas l'attente à chaque mutation :
+  // sur l'accueil, l'horloge et le compte à rebours changent chaque seconde, et la lecture ne partait jamais.
   function ensureMessages() {
-    clearTimeout(msgScanTimer);
+    if (msgScanTimer) return;
     msgScanTimer = setTimeout(() => {
+      msgScanTimer = 0;
       msgCollectAgenda();
       msgCollectProgress();
     }, 1200);
