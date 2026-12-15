@@ -1,0 +1,593 @@
+https://intra.42.tech/student/notifications#attendance-plus
+
+<main.[grid-area:main].min-h-0.overflow-y-auto.relative.flex.flex-col.flex-1.has-[[data-skills-page]]:[scrollbar-gutter:stable] data-iplus-attendance="">
+  <header.flex.h-14.shrink-0.items-center.gap-4.max-md:hidden.px-4.md:px-8>
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.md:flex>
+      <span.sr-only> "Ton campus : Marseille"
+      <svg.lucide.lucide-map-pin.size-4>
+      <span.text-brand-950.dark:text-white.font-semibold> "Marseille"
+    <div.text-brand-900/70.dark:text-white/80.gap-2.hidden.items-center.font-mono.text-xs.tabular-nums.md:flex>
+      <span.sr-only> "Heure locale sur ton campus de Marseille"
+      <svg.lucide.lucide-clock.size-4>
+      <span> "mar. 15 déc. ·"
+        <span.text-brand-950.dark:text-white.font-semibold> "20:27:00"
+  <section>
+    <div.pa-head>
+      <h1> "Présence+"
+      <button type="button"> "Actualiser"
+    <p role="status"> "Du 16/09/2026 au 15/12/2026 · Europe/Paris"
+    <div.pa-grid>
+      <div.pa-col>
+        <div.pa-burnout role="status">
+          <div.pa-burnout-icon>
+            <svg>
+          <div>
+            <strong> "Attention au burnout"
+            <p>
+        <section.pa-card>
+          <h2> "Présence journalière"
+            <div.pa-pager>
+              <button type="button" aria-label="Période précédente"> "‹"
+              <button type="button" aria-label="Période suivante"> "›"
+          <div>
+            <p.pa-caption> "mai 2026 – décembre 2026"
+            <div.pa-calendar>
+              <div.pa-months>
+                <span> "mai"
+                <span>
+                <span>
+                <span>
+                <span>
+                <span> "juin"
+                <span>
+                <span>
+                <span>
+                <span> "juil"
+                <span>
+                <span>
+                <span>
+                <span> "aoû"
+                <span>
+                <span>
+                <span>
+                <span>
+                <span> "sep"
+                <span>
+                <span>
+                <span>
+                <span> "oct"
+                <span>
+                <span>
+                <span>
+                <span> "nov"
+                <span>
+                <span>
+                <span>
+                <span>
+                <span> "déc"
+                <span>
+                <span>
+                <span>
+                <span>
+              <div.pa-labels>
+                <span> "L"
+                <span> "M"
+                <span> "M"
+                <span> "J"
+                <span> "V"
+                <span> "S"
+                <span> "D"
+              <div.pa-map>
+                <span>
+                <span>
+                <span>
+                <span>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <button type="button" aria-label="16/09/2026 · 0 h 00">
+                <button type="button" aria-label="17/09/2026 · 0 h 00">
+                <button type="button" aria-label="18/09/2026 · 0 h 00">
+                <button type="button" aria-label="19/09/2026 · 0 h 00">
+                <button type="button" aria-label="20/09/2026 · 0 h 00">
+                <button type="button" aria-label="21/09/2026 · 0 h 00">
+                <button type="button" aria-label="22/09/2026 · 0 h 00">
+                <button type="button" aria-label="23/09/2026 · 0 h 00">
+                <button type="button" aria-label="24/09/2026 · 0 h 00">
+                <button type="button" aria-label="25/09/2026 · 0 h 00">
+                <button type="button" aria-label="26/09/2026 · 0 h 00">
+                <button type="button" aria-label="27/09/2026 · 0 h 00">
+                <button type="button" aria-label="28/09/2026 · 11 h 34">
+                <button type="button" aria-label="29/09/2026 · 12 h 35">
+                <button type="button" aria-label="30/09/2026 · 12 h 51">
+                <button type="button" aria-label="01/10/2026 · 13 h 14">
+                <button type="button" aria-label="02/10/2026 · 11 h 04">
+                <button type="button" aria-label="03/10/2026 · 15 h 23">
+                <button type="button" aria-label="04/10/2026 · 13 h 44">
+                <button type="button" aria-label="05/10/2026 · 13 h 41">
+                <button type="button" aria-label="06/10/2026 · 11 h 08">
+                <button type="button" aria-label="07/10/2026 · 10 h 23">
+                <button type="button" aria-label="08/10/2026 · 13 h 18">
+                <button type="button" aria-label="09/10/2026 · 6 h 18">
+                <button type="button" aria-label="10/10/2026 · 10 h 57">
+                <button type="button" aria-label="11/10/2026 · 13 h 09">
+                <button type="button" aria-label="12/10/2026 · 13 h 37">
+                <button type="button" aria-label="13/10/2026 · 11 h 17">
+                <button type="button" aria-label="14/10/2026 · 13 h 38">
+                <button type="button" aria-label="15/10/2026 · 13 h 15">
+                <button type="button" aria-label="16/10/2026 · 10 h 03">
+                <button type="button" aria-label="17/10/2026 · 0 h 00">
+                <button type="button" aria-label="18/10/2026 · 5 h 43">
+                <button type="button" aria-label="19/10/2026 · 12 h 35">
+                <button type="button" aria-label="20/10/2026 · 13 h 32">
+                <button type="button" aria-label="21/10/2026 · 13 h 06">
+                <button type="button" aria-label="22/10/2026 · 11 h 28">
+                <button type="button" aria-label="23/10/2026 · 4 h 10">
+                <button type="button" aria-label="24/10/2026 · 0 h 00">
+                <button type="button" aria-label="25/10/2026 · 0 h 00">
+                <button type="button" aria-label="26/10/2026 · 0 h 00">
+                <button type="button" aria-label="27/10/2026 · 0 h 00">
+                <button type="button" aria-label="28/10/2026 · 0 h 00">
+                <button type="button" aria-label="29/10/2026 · 0 h 00">
+                <button type="button" aria-label="30/10/2026 · 0 h 00">
+                <button type="button" aria-label="31/10/2026 · 0 h 00">
+                <button type="button" aria-label="01/11/2026 · 0 h 00">
+                <button type="button" aria-label="02/11/2026 · 0 h 00">
+                <button type="button" aria-label="03/11/2026 · 0 h 00">
+                <button type="button" aria-label="04/11/2026 · 0 h 00">
+                <button type="button" aria-label="05/11/2026 · 0 h 00">
+                <button type="button" aria-label="06/11/2026 · 0 h 00">
+                <button type="button" aria-label="07/11/2026 · 0 h 00">
+                <button type="button" aria-label="08/11/2026 · 0 h 00">
+                <button type="button" aria-label="09/11/2026 · 0 h 01">
+                <button type="button" aria-label="10/11/2026 · 7 h 43">
+                <button type="button" aria-label="11/11/2026 · 6 h 29">
+                <button type="button" aria-label="12/11/2026 · 8 h 03">
+                <button type="button" aria-label="13/11/2026 · 8 h 27">
+                <button type="button" aria-label="14/11/2026 · 0 h 00">
+                <button type="button" aria-label="15/11/2026 · 0 h 00">
+                <button type="button" aria-label="16/11/2026 · 8 h 42">
+                <button type="button" aria-label="17/11/2026 · 7 h 49">
+                <button type="button" aria-label="18/11/2026 · 10 h 33">
+                <button type="button" aria-label="19/11/2026 · 7 h 41">
+                <button type="button" aria-label="20/11/2026 · 5 h 08">
+                <button type="button" aria-label="21/11/2026 · 8 h 23">
+                <button type="button" aria-label="22/11/2026 · 0 h 00">
+                <button type="button" aria-label="23/11/2026 · 8 h 30">
+                <button type="button" aria-label="24/11/2026 · 6 h 18">
+                <button type="button" aria-label="25/11/2026 · 10 h 47">
+                <button type="button" aria-label="26/11/2026 · 6 h 37">
+                <button type="button" aria-label="27/11/2026 · 9 h 04">
+                <button type="button" aria-label="28/11/2026 · 0 h 00">
+                <button type="button" aria-label="29/11/2026 · 8 h 09">
+                <button type="button" aria-label="30/11/2026 · 1 h 13">
+                <button type="button" aria-label="01/12/2026 · 8 h 10">
+                <button type="button" aria-label="02/12/2026 · 0 h 00">
+                <button type="button" aria-label="03/12/2026 · 9 h 12">
+                <button type="button" aria-label="04/12/2026 · 14 h 00">
+                <button type="button" aria-label="05/12/2026 · 0 h 00">
+                <button type="button" aria-label="06/12/2026 · 0 h 00">
+                <button type="button" aria-label="07/12/2026 · 9 h 13">
+                <button type="button" aria-label="08/12/2026 · 9 h 04">
+                <button type="button" aria-label="09/12/2026 · 0 h 00">
+                <button type="button" aria-label="10/12/2026 · 10 h 06">
+                <button type="button" aria-label="11/12/2026 · 0 h 00">
+                <button type="button" aria-label="12/12/2026 · 0 h 00">
+                <button type="button" aria-label="13/12/2026 · 2 h 36">
+                <button type="button" aria-label="14/12/2026 · 0 h 00">
+                <button type="button" aria-label="15/12/2026 · 6 h 01">
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+                <span.pa-unknown>
+            <div.pa-row>
+              <p> "15/12/2026 · 6 h 01"
+              <div.pa-legend>
+                <span> "0 h"
+                  <i>
+                <span> "3 h"
+                  <i>
+                <span> "6 h"
+                  <i>
+                <span> "12 h"
+                  <i>
+                <span> "18 h"
+                  <i>
+                <span> "24 h"
+                  <i>
+            <div.pa-inset>
+              <strong> "Courbe mensuelle (heures + minutes)"
+              <svg.pa-curve>
+              <div.pa-values>
+                <div> "mai"
+                  <strong> "—"
+                <div> "juin"
+                  <strong> "—"
+                <div> "juil"
+                  <strong> "—"
+                <div> "aoû"
+                  <strong> "—"
+                <div> "sep *"
+                  <strong> "37h00"
+                <div> "oct"
+                  <strong> "254h52"
+                <div> "nov"
+                  <strong> "129h41"
+                <div> "déc *"
+                  <strong> "68h24"
+              <small> "* Mois partiel"
+              <small> "· — Hors relevé"
+              <div.pa-row>
+                <span> "Temps de présence aujourd’hui"
+                <strong> "6 h 01"
+        <section.pa-card>
+          <h2> "Présence hebdomadaire"
+            <div.pa-pager>
+              <button type="button" aria-label="Période précédente"> "‹"
+              <button type="button" aria-label="Période suivante"> "›"
+          <div>
+            <div.pa-row>
+              <span> "Cette semaine"
+              <strong> "6 h 01"
+            <div.pa-weeks>
+              <div.pa-week>
+                <div>
+                <span> "16/11"
+              <div.pa-week>
+                <div>
+                <span> "23/11"
+              <div.pa-week>
+                <div>
+                <span> "30/11"
+              <div.pa-week>
+                <div>
+                <span> "07/12"
+            <div.pa-row>
+              <span> "Moyenne des semaines précédentes"
+              <strong> "40 h 20"
+            <div.pa-inset>
+              <strong> "Synthèse hebdomadaire"
+              <div.pa-row>
+                <span> "14/12/2026 · partielle"
+                <strong> "6 h 01"
+              <div.pa-row>
+                <span> "07/12/2026"
+                <strong> "30 h 59"
+              <div.pa-row>
+                <span> "30/11/2026"
+                <strong> "32 h 36"
+              <div.pa-row>
+                <span> "23/11/2026"
+                <strong> "49 h 27"
+              <div.pa-row>
+                <span> "Total cumulé"
+                <strong> "119 h 05"
+      <div.pa-col>
+        <section.pa-card.pa-summary>
+          <h2> "Sur la période"
+          <div.pa-head>
+            <img src="https://groxy.prod.42.tech/whois/v1/user/<uuid>/picture">
+            <div>
+              <strong> "489 h 59"
+              <p> "51 jours de présence"
+          <div.pa-row>
+            <span> "Moyenne par jour de présence"
+            <strong> "9 h 36"
+          <div.pa-row>
+            <span> "décembre 2026"
+            <strong> "68 h 24"
+          <div.pa-row>
+            <span> "Campus"
+            <strong> "marseille"
+        <section.pa-card data-stage="0">
+          <div.pa-head>
+            <strong> "Objectif 154 h"
+            <div.pa-ft-tools>
+              <img src="https://cdn.francetravail.fr/studio/logos/marque/Logo_France_Travail_RVB_Horizontal_Coul_Positif.svg">
+              <button type="button" aria-label="Voir les jours fériés et offerts"> "+"
+          <div.pa-track>
+            <div>
+          <div.pa-row>
+            <span> "68 h 24 / 154 h"
+            <strong> "44,42 %"
+          <div.pa-row>
+            <span> "décembre 2026"
+            <strong> "22 j ouvrés"
+          <div.pa-row>
+            <span> "Heures restantes"
+            <strong> "85 h 35"
+          <div.pa-row>
+            <span> "17 jours restants"
+            <strong> "5 h 02 / jour"
+          <div.pa-row>
+            <span> "12 jours ouvrés restants"
+            <strong> "7 h 07 / jour ouvré"
+        <section.pa-card>
+          <h2> "Heures par jour"
+          <select aria-label="Mois">
+            <option> "décembre 2026"
+            <option> "novembre 2026"
+            <option> "octobre 2026"
+            <option> "septembre 2026"
+          <div.pa-days>
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "8 h 10"
+              <span> "01"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "0 h 00"
+              <span> "02"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "9 h 12"
+              <span> "03"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "14 h 00"
+              <span> "04"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "0 h 00"
+              <span> "05"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "0 h 00"
+              <span> "06"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "9 h 13"
+              <span> "07"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "9 h 04"
+              <span> "08"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "0 h 00"
+              <span> "09"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "10 h 06"
+              <span> "10"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "0 h 00"
+              <span> "11"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "0 h 00"
+              <span> "12"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "2 h 36"
+              <span> "13"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "0 h 00"
+              <span> "14"
+            <div.pa-day>
+              <div.pa-bar>
+                <span> "6 h 01"
+              <span> "15"
+          <label> "Ignorer les jours à 0 h"
+            <input type="checkbox">
+          <p> "Moyenne · 4 h 33 · Jours comptés : 15"
+        <section.pa-card>
+          <h2> "Meilleurs temps sur la période"
+          <div.pa-row>
+            <span> "Jour 03/10/2026"
+            <strong> "15 h 23"
+          <div.pa-row>
+            <span> "Semaine du 28/09/2026"
+            <strong> "90 h 27"
+          <div.pa-row>
+            <span> "Mois octobre 2026"
+            <strong> "254 h 52"
+          <div.pa-row>
+            <span> "Total sur la période"
+            <strong> "489 h 59"
+  <div.min-h-0.flex-1>
+    <main.gap-8.p-4.md:p-8.mx-auto.flex.max-w-6xl.flex-col.max-md:h-full.max-md:min-h-0.max-md:p-0>
+      <section.flex.flex-col.gap-6.text-brand-950.dark:text-white.max-md:h-full.max-md:min-h-0.max-md:gap-0>
+        <header.flex.items-center.justify-between.gap-4.max-md:shrink-0.max-md:px-4.max-md:py-3>
+          <h1.text-4xl.font-semibold.max-md:text-base> "Notifications"
+          <button.rounded-md.border.bg-brand-900/6.dark:bg-white/8.px-4.py-2.text-sm.font-semibold.uppercase.text-brand-950.dark:text-white.disabled:opacity-50.max-md:hidden type="button"> "Tout marquer comme lu"
+        <div.flex.w-fit.gap-1.rounded-lg.border.bg-brand-900/6.dark:bg-white/8.p-1.max-md:mx-4.max-md:shrink-0 role="tablist">
+          <button.rounded-md.px-4.py-2.text-sm.font-medium.bg-brand-500.text-white type="button" role="tab" aria-selected="true"> "Non lues · 2"
+          <button.rounded-md.px-4.py-2.text-sm.font-medium.text-black/50.dark:text-white/50.hover:text-brand-950.dark:hover:text-white type="button" role="tab" aria-selected="false"> "Toutes"
+        <div.flex.flex-wrap.gap-2.max-md:shrink-0.max-md:px-4.max-md:py-3>
+          <button.rounded-full.border.px-4.py-1.5.text-sm.font-medium.border-brand-400.bg-brand-900/6.dark:bg-white/8.text-brand-950.dark:text-white type="button"> "Toutes les catégories"
+          <button.rounded-full.border.px-4.py-1.5.text-sm.font-medium.bg-brand-900/6.dark:bg-white/8.text-black/50.dark:text-white/50.hover:text-brand-950.dark:hover:text-white type="button"> "Événements"
+            <span.ml-2.text-xs.opacity-70> "2"
+          <button.rounded-full.border.px-4.py-1.5.text-sm.font-medium.bg-brand-900/6.dark:bg-white/8.text-black/50.dark:text-white/50.hover:text-brand-950.dark:hover:text-white type="button"> "Compétences"
+            <span.ml-2.text-xs.opacity-70> "0"
+        <div.contents.max-md:block.max-md:min-h-0.max-md:flex-1.max-md:overflow-y-auto.max-md:px-4.max-md:pb-3>
+          <div>
+            <h3.px-3.pt-2.pb-1.text-xs.font-medium.uppercase.tracking-wide.text-black/50.dark:text-white/50> "Aujourd'hui"
+            <ul.rounded-2xl.border.bg-brand-900/6.dark:bg-white/8>
+              <li.border-b.last:border-b-0>
+                <div.group/row.flex.items-start.rounded-lg.transition-colors.hover:bg-brand-900/6.dark:hover:bg-white/8>
+                  <a.flex.min-w-0.flex-1.gap-4.py-4.pl-4 href="/student/events/<uuid>">
+                    <span.flex.size-9.shrink-0.items-center.justify-center.rounded-md.border.border-warning-primary.text-warning-primary>
+                      <svg.lucide.lucide-calendar-days.size-4>
+                    <span.block.min-w-0.flex-1.text-left>
+                      <span.block.text-sm.font-semibold.text-foreground> "Ton inscription à [Inside Tech] Dans les coulisses des data centers : entrepreneuriat, IA et enjeux environnementaux 🌍 a été annulée"
+                        <span.mr-2.rounded-full.border.border-warning-primary.px-2.py-0.5.text-[10px].font-bold.uppercase.text-warning-primary> "Urgent"
+                      <div.mt-0.5.text-brand-900/70.text-sm.dark:text-white/80> "Le staff a annulé ton inscription à l'événement du 15 déc. 2026, 10:30."
+                      <span.mt-1.block.text-black/50.text-xs.dark:text-white/50> "Événements · il y a 8 h"
+                      <span.mt-1.block.text-sm.font-medium.text-brand-400.underline.underline-offset-2> "Ouvrir"
+                  <button.mt-3.mr-3.flex.size-8.shrink-0.items-center.justify-center.rounded-full.border.border-transparent.group/ack.text-orange-400.hover:border-orange-400 type="button" aria-label="Confirmer la lecture">
+                    <svg.lucide.lucide-circle-alert.size-5.group-hover/ack:hidden.group-focus-visible/ack:hidden>
+                    <svg.lucide.lucide-check.hidden.size-4.group-hover/ack:block.group-focus-visible/ack:block>
+          <div>
+            <h3.px-3.pt-2.pb-1.text-xs.font-medium.uppercase.tracking-wide.text-black/50.dark:text-white/50> "Plus tôt"
+            <ul.rounded-2xl.border.bg-brand-900/6.dark:bg-white/8>
+              <li.border-b.last:border-b-0>
+                <div.group/row.flex.items-start.rounded-lg.transition-colors.hover:bg-brand-900/6.dark:hover:bg-white/8>
+                  <a.flex.min-w-0.flex-1.gap-4.py-4.pl-4 href="/student/events/<uuid>">
+                    <span.flex.size-9.shrink-0.items-center.justify-center.rounded-md.border.border-primary.text-primary>
+                      <svg.lucide.lucide-calendar-days.size-4>
+                    <span.block.min-w-0.flex-1.text-left>
+                      <span.block.text-sm.font-semibold.text-foreground> "[Inside Tech] Dans les coulisses des data centers : entrepreneuriat, IA et enjeux environnementaux 🌍 a commencé il y a 9 heures"
+                      <div.mt-0.5.text-brand-900/70.text-sm.dark:text-white/80> "L'événement commence le 15 déc. 2026, 10:30. Consulte la page de l'événement pour le lieu et la façon de rejoindre."
+                      <span.mt-1.block.text-black/50.text-xs.dark:text-white/50> "Événements · hier"
+                      <span.mt-1.block.text-sm.font-medium.text-brand-400.underline.underline-offset-2> "Ouvrir"
+                  <button.mt-3.mr-3.flex.size-8.shrink-0.items-center.justify-center.rounded-full.border.border-transparent.group-hover/row:border-current.group-focus-within/row:border-current.focus-visible:border-current.text-brand-950.dark:text-white type="button" aria-label="Marquer comme lu">
+                    <span.block.size-2.rounded-full.bg-brand-950.dark:bg-white.group-hover/row:hidden.group-focus-within/row:hidden>
+                    <svg.lucide.lucide-check.hidden.size-4.group-hover/row:block.group-focus-within/row:block>
+        <div.flex.shrink-0.items-center.gap-2.border-t.border-white/15.p-2.md:hidden>
+          <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.disabled:not-data-loading:pointer-events-none.data-disabled:pointer-events-none.not-data-loading:hover:cursor-pointer.data-loading:cursor-progress.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-(--btn-light-bg).border-(--btn-light-border).text-(--btn-light-text).not-data-loading:hover:bg-(--btn-light-hover-bg).not-data-loading:hover:border-(--btn-light-hover-border).not-data-loading:hover:text-(--btn-light-hover-text).disabled:not-data-loading:bg-(--btn-light-disabled-bg).data-disabled:bg-(--btn-light-disabled-bg).disabled:not-data-loading:border-(--btn-light-disabled-border).data-disabled:border-(--btn-light-disabled-border).disabled:not-data-loading:text-(--btn-disabled-text).data-disabled:text-(--btn-disabled-text).h-9.px-4.text-md.[:where(&)_svg]:size-4.gap-2 type="button" data-color="neutral" data-variant="light" data-size="md"> "Retour"
+            <span.justify-center.inline-flex.shrink-0.items-center>
+              <svg.lucide.lucide-arrow-left>
+          <div.ms-auto.flex.items-center.gap-2>
+            <button.inline-flex.items-center.justify-center.whitespace-nowrap.select-none.font-medium.uppercase.tracking-wide.no-underline.rounded-button.border.transition-colors-radius.focus-visible:outline-none.focus-visible:ring-2.focus-visible:ring-brand-500.focus-visible:ring-offset-2.focus-visible:ring-offset-brand-50.dark:focus-visible:ring-offset-brand-950.disabled:not-data-loading:pointer-events-none.data-disabled:pointer-events-none.not-data-loading:hover:cursor-pointer.data-loading:cursor-progress.[:where(&)_svg]:shrink-0.[:where(&)_svg]:pointer-events-none.bg-(--btn-light-bg).border-(--btn-light-border).text-(--btn-light-text).not-data-loading:hover:bg-(--btn-light-hover-bg).not-data-loading:hover:border-(--btn-light-hover-border).not-data-loading:hover:text-(--btn-light-hover-text).disabled:not-data-loading:bg-(--btn-light-disabled-bg).data-disabled:bg-(--btn-light-disabled-bg).disabled:not-data-loading:border-(--btn-light-disabled-border).data-disabled:border-(--btn-light-disabled-border).disabled:not-data-loading:text-(--btn-disabled-text).data-disabled:text-(--btn-disabled-text).h-9.px-4.text-md.[:where(&)_svg]:size-4.gap-2 type="button" data-color="neutral" data-variant="light" data-size="md"> "Tout marquer comme lu"
+              <span.justify-center.inline-flex.shrink-0.items-center>
+                <svg.lucide.lucide-check-check>
