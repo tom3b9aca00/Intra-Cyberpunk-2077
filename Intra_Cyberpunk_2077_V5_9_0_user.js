@@ -1,8 +1,8 @@
 
 // ==UserScript==
-// @name         Intra Cyberpunk 2077 V5.8.2
+// @name         Intra Cyberpunk 2077 V5.9.0
 // @namespace    rybough
-// @version      5.8.2
+// @version      5.9.0
 // @description  Thème Cyberpunk + Night City TV, bordures animées et fond animé
 // @match        https://intra.42.tech/*
 // @match        https://code.42.tech/*

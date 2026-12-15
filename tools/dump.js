@@ -11,8 +11,11 @@
   const DROP = new Set(['data-html']);   // HTML recopié par Intra+ : du bruit
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
 
-  const login = LOGIN || (location.pathname === '/student/home'
-    && document.querySelector('main h1 span')?.textContent.trim()) || '';
+  // Le login est lu sur le Home, puis gardé pour anonymiser les autres pages.
+  const homeLogin = location.pathname === '/student/home'
+    && document.querySelector('main h1 span')?.textContent.trim();
+  if (homeLogin) localStorage.setItem('dump-login', homeLogin);
+  const login = LOGIN || homeLogin || localStorage.getItem('dump-login') || '';
 
   const anon = s => !ANON ? s : s
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '<uuid>')
@@ -20,7 +23,7 @@
     // logins des autres étudiants dans les corrections
     .replace(/(corrig\S*\s+(?:par\s+)?)(?!<)([a-z][\w-]{1,15})(\s+sur\b)/gi, '$1<login-autre>$3')
     .replace(/\b(?!Tu\b)([a-z][\w-]{1,15})(\s+va\s+te\s+corriger)/gi, '<login-autre>$2')
-    .replace(login ? new RegExp(`\\b${login.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g') : /$^/, '<login>');
+    .replace(login ? new RegExp(`\\b${login.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi') : /$^/, '<login>');
 
   const attr = v => v.startsWith('data:')
     ? v.slice(0, 40) + '…'

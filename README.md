@@ -1,6 +1,6 @@
 # Intra Cyberpunk 2077
 
-Userscript **Tampermonkey** qui transforme l'intra de 42 (`intra.42.tech`) en interface façon **Cyberpunk 2077**.
+Userscript **Tampermonkey** qui transforme l'intra de 42 (`intra.42.tech`) en interface façon **Cyberpunk 2077**. Le thème s'applique aussi à `code.42.tech`.
 
 Il propose six clans de Night City, chacun avec sa direction artistique. Il ajoute aussi des messages de personnages du jeu, une Street Cred, un terminal de netrunner, et d'autres choses encore.
 
@@ -11,9 +11,10 @@ Il propose six clans de Night City, chacun avec sa direction artistique. Il ajou
 ## Installation
 
 1. Installe l'extension **[Tampermonkey](https://www.tampermonkey.net/)** dans ton navigateur (Chrome, Firefox, Edge…).
-2. Dans Tampermonkey, va dans **Tableau de bord → Utilitaires → Importer depuis un fichier**, puis choisis `Intra_Cyberpunk_2077_V5_8_2_user.js`.
+2. Dans Tampermonkey, va dans **Tableau de bord → Utilitaires → Importer depuis un fichier**, puis choisis `Intra_Cyberpunk_2077_V5_9_0_user.js`.
    Tu peux aussi ouvrir **Créer un nouveau script** et coller tout le contenu du fichier.
-3. Ouvre ou recharge l'intra.
+3. Si une ancienne version du script est installée, désactive-la ou supprime-la : chaque version porte son propre nom, et deux versions actives en même temps se gênent.
+4. Ouvre ou recharge l'intra.
 
 Le fichier est **autonome** : toutes les images sont intégrées dedans. Seule la TV du Home a besoin d'Internet, pour lire des vidéos YouTube.
 
