@@ -1,8 +1,8 @@
 
 // ==UserScript==
-// @name         Intra Cyberpunk 2077 V5.10.0
+// @name         Intra Cyberpunk 2077 V5.9.0
 // @namespace    rybough
-// @version      5.10.0
+// @version      5.9.0
 // @description  Thème Cyberpunk + Night City TV, bordures animées et fond animé
 // @match        https://intra.42.tech/*
 // @match        https://code.42.tech/*
@@ -6819,8 +6819,7 @@
     '/student/agenda/calendar': 'calendar',
     '/student/agenda/absences': 'absences',
     '/student/me/skills': 'skills',
-    '/student/me/program': 'program',
-    '/student/notifications': 'notifications'
+    '/student/me/program': 'program'
   };
 
   function rybPageOf(path) {
@@ -11464,9 +11463,7 @@
     cal: '/student/agenda/calendar', agenda: '/student/agenda/calendar', calendrier: '/student/agenda/calendar',
     abs: '/student/agenda/absences', absences: '/student/agenda/absences',
     prog: '/student/me/program', programme: '/student/me/program',
-    skills: '/student/me/skills', comp: '/student/me/skills', competences: '/student/me/skills',
-    notif: '/student/notifications', notifs: '/student/notifications', notifications: '/student/notifications',
-    presence: '/student/notifications#attendance-plus'
+    skills: '/student/me/skills', comp: '/student/me/skills', competences: '/student/me/skills'
   };
 
   const TERM_CLANS = {
@@ -11479,7 +11476,7 @@
   };
 
   const TERM_HELP = [
-    'accueil · profil · exam · cal · abs · prog · skills · notif · presence   → aller à la page',
+    'accueil · profil · exam · cal · abs · prog · skills   → aller à la page',
     'clan <nom>      → nc, maelstrom, tyger, mox, voodoo, valentinos',
     'msg             → historique des messages',
     'cred            → ta Street Cred',
@@ -11490,14 +11487,11 @@
     'clear           → effacer · Échap → fermer'
   ];
 
-  const TERM_CMDS = ['accueil', 'profil', 'exam', 'cal', 'abs', 'prog', 'skills', 'notif', 'presence', 'clan ', 'msg', 'cred', 'semaine', 'reglages', 'lexique ', 'tag', 'aide', 'clear'];
+  const TERM_CMDS = ['accueil', 'profil', 'exam', 'cal', 'abs', 'prog', 'skills', 'clan ', 'msg', 'cred', 'semaine', 'reglages', 'lexique ', 'tag', 'aide', 'clear'];
   let termHist = [];
 
   // navigation sans recharger : lien existant, sinon l'historique du navigateur
   function termGo(path) {
-    // avec une ancre (#attendance-plus d'Intra+), le navigateur gère seul : hashchange, ou chargement
-    if (path.includes('#')) { location.assign(path); return; }
-
     const link = document.querySelector(`a[href="${path}"]`);
     if (link) { link.click(); return; }
 
@@ -13281,341 +13275,6 @@
 
     @media (prefers-reduced-motion: reduce) {
       #${TAG_ID}, #${TAG_ID} b::after { animation: none !important; }
-    }
-  `);
-
-  // ============================================================
-  // 14ac. NOTIFICATIONS ET PRÉSENCE+ : DA PAR CLAN (/student/notifications)
-  //       CSS uniquement : la liste vient de React, le panneau Présence+
-  //       de l'extension Intra+ ; on ne touche à aucun des deux.
-  // ============================================================
-
-  // Une fiche par clan : couleurs, panneaux, textes ajoutés en CSS (::before / ::after).
-  // hue : teinte cible de la carte de présence (degrés), pour le filtre sepia + hue-rotate.
-  const NT_CLANS = {
-    nightcity: {
-      accent: '#defe47', accent2: '#00b3fe', ink: '#e8f6ff', dim: '#e8f6ff99', bg: '#09090c',
-      panel: 'linear-gradient(180deg, #111118, #09090c)',
-      border: '#defe4744', radius: '0', clip: 'polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%)',
-      font: "'Kode Mono', monospace",
-      band: 'NIGHT CITY  //  FLUX ENTRANT  //  CRYPTÉ', bandInk: '#000', bandBg: '#defe47',
-      pre: '// ', group: '// ', open: 'OUVRIR LE DOSSIER', urgent: 'PRIORITÉ',
-      pres: 'POINTAGE', burnout: 'ALERTE CYBERPSYCHOSE', hue: 70
-    },
-    maelstrom: {
-      accent: '#ff1a1a', accent2: '#00e5ff', ink: '#f2f2f2', dim: '#f2f2f299', bg: '#08080a',
-      panel: `radial-gradient(circle at 10px 10px, #77787e 0 2px, #0000 2.6px),
-        radial-gradient(circle at calc(100% - 10px) 10px, #77787e 0 2px, #0000 2.6px),
-        radial-gradient(circle at 10px calc(100% - 10px), #77787e 0 2px, #0000 2.6px),
-        radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #77787e 0 2px, #0000 2.6px),
-        repeating-linear-gradient(97deg, #ffffff05 0 1px, #0000 1px 6px),
-        linear-gradient(180deg, #141417, #08080a)`,
-      border: '#3c3c42', radius: '0', clip: 'none',
-      font: "'Kode Mono', monospace",
-      band: 'MAELSTROM  //  TRANSMISSIONS INTERCEPTÉES  //  TOTENTANZ', bandInk: '#000', bandBg: '#ff1a1a',
-      pre: '▲ ', group: '▲ ', open: 'DÉCRYPTER', urgent: 'ALERTE ROUGE',
-      pres: 'TEMPS DE SERVICE', burnout: 'SURCHAUFFE DU CHROME', hue: 0
-    },
-    tyger: {
-      accent: '#ff3d8b', accent2: '#e0202e', ink: '#f3eadc', dim: '#f3eadc99', bg: '#0b0609',
-      panel: 'radial-gradient(circle at 100% 0, #e0202e18, transparent 40%), linear-gradient(180deg, #1a0d12, #0b0609)',
-      border: '#d9b25f55', radius: '2px', clip: 'none',
-      font: TC_JP,
-      band: '虎爪  //  伝言  //  MESSAGES DU CLAN', bandInk: '#f3eadc', bandBg: '#e0202e',
-      pre: '通知 ', group: '◆ ', open: '開く · OUVRIR', urgent: '急 URGENT',
-      pres: '出席', burnout: '休め · REPOSE-TOI', hue: 336
-    },
-    mox: {
-      accent: '#e0497c', accent2: '#49acb2', ink: '#ece6e8', dim: '#ece6e899', bg: '#0a090b',
-      panel: 'repeating-linear-gradient(0deg, #ffffff04 0 1px, #0000 1px 3px), linear-gradient(180deg, #151417, #0a090b)',
-      border: '#ffffff17', radius: '2px', clip: 'none',
-      font: "'Kode Mono', monospace",
-      band: 'MOX  //  MOTS DE LA CREW \\2665  //  KABUKI', bandInk: '#e0497c', bandBg: '#09080a',
-      pre: '\\2665  ', group: '\\2665  ', open: 'LIRE \\2665 ', urgent: 'SOS',
-      pres: 'HEURES AU LIZZIE’S', burnout: 'PRENDS SOIN DE TOI \\2665', hue: 340
-    },
-    voodoo: {
-      accent: '#3fe0ff', accent2: '#3a86b8', ink: '#d4e8f0', dim: '#d4e8f099', bg: '#03070b',
-      panel: VB_PANEL,
-      border: '#3a86b866', radius: '0', clip: 'none',
-      font: "'Kode Mono', monospace",
-      band: 'VOODOO BOYS  //  FLUX DU NET  //  PACIFICA', bandInk: '#03070b', bandBg: '#3fe0ff',
-      pre: '⌁ ', group: '⌁ ', open: 'SE CONNECTER', urgent: 'BRÈCHE',
-      pres: 'TEMPS DE CONNEXION', burnout: 'SURCHARGE NEURALE', hue: 191
-    },
-    valentinos: {
-      accent: '#f5a21b', accent2: '#d4203c', ink: '#f6e7c9', dim: '#f6e7c999', bg: '#0b0706',
-      panel: VA_PANEL,
-      border: '#f5a21b55', radius: '0', clip: 'none',
-      font: VA_FONT,
-      band: 'VALENTINOS  //  CARTAS DE LA FAMILIA  //  HEYWOOD', bandInk: '#170b09', bandBg: '#f5a21b',
-      pre: '\\271D  ', group: '\\271D  ', open: 'ABRIR', urgent: '¡URGENTE!',
-      pres: 'HORAS CON LA FAMILIA', burnout: 'DESCANSA, MIJO', hue: 37
-    }
-  };
-
-  function ntClanCss(clan, t) {
-    const P = `html[data-ryb-clan="${clan}"][data-ryb-page="notifications"]`;
-    const mono = "'Kode Mono', monospace";
-    // une couleur quelconque -> la teinte du clan, en gardant sa luminosité
-    const tint = `grayscale(1) sepia(1) saturate(4) hue-rotate(${t.hue - 35}deg) brightness(1.05)`;
-
-    return `
-    /* ---------------- ${clan} : liste des notifications ---------------- */
-    ${P} main section > header { position: relative; padding-top: 22px; }
-    ${P} main section > header::before {
-      content: "${t.band}";
-      position: absolute;
-      top: 0;
-      left: 0;
-      padding: 3px 10px 2px;
-      color: ${t.bandInk};
-      background: ${t.bandBg};
-      border: 1px solid ${t.accent};
-      font: 700 10px ${mono};
-      letter-spacing: .2em;
-      white-space: pre;
-      pointer-events: none;
-    }
-
-    ${P} main section > header h1 {
-      color: ${t.ink} !important;
-      font-family: ${t.font};
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      text-shadow: 0 0 6px ${t.accent}, 0 0 18px ${t.accent}66;
-    }
-    ${P} main section > header h1::before { content: "${t.pre}"; color: ${t.accent2}; text-shadow: 0 0 10px ${t.accent2}; }
-
-    ${P} main section > header > button {
-      border-radius: ${t.radius} !important;
-      border-color: ${t.accent}88 !important;
-      background: ${t.bg} !important;
-      color: ${t.accent} !important;
-      font-family: ${mono};
-      letter-spacing: .12em;
-    }
-    ${P} main section > header > button:hover { background: ${t.accent} !important; color: ${t.bg} !important; }
-
-    /* onglets « Non lues / Toutes » */
-    ${P} main [role="tablist"] {
-      border-radius: ${t.radius} !important;
-      border-color: ${t.border} !important;
-      background: ${t.bg} !important;
-    }
-    ${P} main [role="tab"] { border-radius: ${t.radius} !important; font-family: ${mono}; letter-spacing: .08em; text-transform: uppercase; }
-    ${P} main [role="tab"][aria-selected="true"] { background: ${t.accent} !important; color: ${t.bg} !important; box-shadow: 0 0 14px ${t.accent}66; }
-
-    /* filtres par catégorie */
-    ${P} main section button.rounded-full.border {
-      border-radius: ${t.radius === '0' ? '0' : '999px'} !important;
-      border-color: ${t.border} !important;
-      background: ${t.bg} !important;
-      font-family: ${mono};
-      letter-spacing: .06em;
-    }
-    ${P} main section button.rounded-full.border.border-brand-400 { border-color: ${t.accent} !important; color: ${t.accent} !important; box-shadow: inset 0 0 0 1px ${t.accent}55; }
-
-    /* groupes « Aujourd'hui », « Plus tôt » */
-    ${P} main section h3 { color: ${t.accent} !important; font-family: ${mono}; letter-spacing: .18em; }
-    ${P} main section h3::before { content: "${t.group}"; color: ${t.accent2}; }
-
-    ${P} main section ul.rounded-2xl {
-      border-radius: ${t.radius} !important;
-      border: 1px solid ${t.border} !important;
-      border-left: 3px solid ${t.accent} !important;
-      background: ${t.panel} !important;
-      clip-path: ${t.clip};
-      box-shadow: 0 8px 26px #000a, 0 0 24px ${t.accent}14;
-    }
-    ${P} main section ul.rounded-2xl > li { border-color: ${t.accent}22 !important; }
-    ${P} main section ul.rounded-2xl [class~="group/row"] { border-radius: 0 !important; }
-    ${P} main section ul.rounded-2xl [class~="group/row"]:hover { background: ${t.accent}12 !important; }
-
-    /* icône, titre, texte, date, lien */
-    ${P} main section ul.rounded-2xl a > span:first-child {
-      border-radius: ${t.radius} !important;
-      border-color: ${t.accent2} !important;
-      color: ${t.accent2} !important;
-      box-shadow: 0 0 10px ${t.accent2}44;
-    }
-    ${P} main section ul.rounded-2xl a > span:first-child.border-warning-primary { border-color: ${t.accent} !important; color: ${t.accent} !important; box-shadow: 0 0 12px ${t.accent}66; }
-    ${P} main section ul.rounded-2xl .font-semibold.text-foreground { color: ${t.ink} !important; }
-    ${P} main section ul.rounded-2xl a .text-xs { color: ${t.dim} !important; font-family: ${mono}; letter-spacing: .08em; text-transform: uppercase; }
-
-    ${P} main section ul.rounded-2xl span.underline { font-size: 0 !important; text-decoration: none !important; }
-    ${P} main section ul.rounded-2xl span.underline::before {
-      content: "${t.open} ›";
-      color: ${t.accent2};
-      font: 700 11px ${mono};
-      letter-spacing: .16em;
-    }
-    ${P} main section ul.rounded-2xl a:hover span.underline::before { color: ${t.accent}; text-shadow: 0 0 8px ${t.accent}; }
-
-    /* pastille « Urgent » (le texte d'origine reste lu par les lecteurs d'écran) */
-    ${P} main section ul.rounded-2xl span.rounded-full.border-warning-primary {
-      font-size: 0 !important;
-      border-radius: ${t.radius} !important;
-      border-color: ${t.accent} !important;
-      background: ${t.accent}22;
-      animation: nt-pulse 1.6s ease-in-out infinite;
-    }
-    ${P} main section ul.rounded-2xl span.rounded-full.border-warning-primary::before {
-      content: "${t.urgent}";
-      color: ${t.accent};
-      font: 700 10px ${mono};
-      letter-spacing: .14em;
-    }
-
-    /* bouton « lu » et pastille non lue */
-    ${P} main section ul.rounded-2xl li button { border-radius: ${t.radius === '0' ? '0' : '50%'} !important; }
-    ${P} main section ul.rounded-2xl li button:hover { border-color: ${t.accent} !important; color: ${t.accent} !important; }
-    ${P} main section ul.rounded-2xl li button span.rounded-full { background: ${t.accent} !important; box-shadow: 0 0 8px ${t.accent}; }
-
-    /* ---------------- ${clan} : panneau Présence+ (Intra+) ---------------- */
-    ${P} .pa-head h1 { color: ${t.ink} !important; font-family: ${t.font}; letter-spacing: .08em; text-shadow: 0 0 8px ${t.accent}88; }
-    ${P} .pa-head h1::after {
-      content: "  //  ${t.pres}";
-      color: ${t.accent};
-      font: 700 .45em ${mono};
-      letter-spacing: .2em;
-      vertical-align: middle;
-      white-space: pre;
-    }
-    ${P} .pa-head > button {
-      border-radius: ${t.radius} !important;
-      border-color: ${t.accent}88 !important;
-      color: ${t.accent} !important;
-      font-family: ${mono};
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    ${P} .pa-card {
-      border-radius: ${t.radius} !important;
-      border: 1px solid ${t.border} !important;
-      border-top: 2px solid ${t.accent} !important;
-      background: ${t.panel} !important;
-      box-shadow: 0 8px 26px #000a, 0 0 22px ${t.accent}12 !important;
-    }
-    ${P} .pa-card h2 { color: ${t.accent} !important; font-family: ${mono}; letter-spacing: .14em; text-transform: uppercase; }
-    ${P} .pa-card h2::before { content: "${t.group}"; color: ${t.accent2}; }
-    ${P} .pa-row strong, ${P} .pa-values strong, ${P} .pa-summary .pa-head strong { color: ${t.accent} !important; font-family: ${mono}; }
-    ${P} .pa-inset { border-radius: ${t.radius} !important; border-color: ${t.accent}33 !important; background: ${t.bg}cc !important; }
-    ${P} .pa-inset > strong { color: ${t.accent2} !important; font-family: ${mono}; letter-spacing: .1em; text-transform: uppercase; }
-    ${P} .pa-summary .pa-head img { border-radius: ${t.radius === '0' ? '0' : '50%'} !important; outline: 2px solid ${t.accent}; outline-offset: 2px; }
-
-    /* alerte burnout */
-    ${P} .pa-burnout { border-radius: ${t.radius} !important; border-color: ${t.accent} !important; background: ${t.accent}14 !important; }
-    ${P} .pa-burnout strong { color: ${t.accent} !important; font-family: ${mono}; letter-spacing: .08em; text-transform: uppercase; }
-    ${P} .pa-burnout strong::before { content: "${t.burnout}  //  "; color: ${t.ink}; white-space: pre; }
-    ${P} .pa-burnout-icon { color: ${t.accent} !important; filter: drop-shadow(0 0 6px ${t.accent}); }
-
-    /* carte de présence : chaque case prend la teinte du clan (les jours à 0 h restent neutres) */
-    ${P} .pa-map button:not([aria-label$=" 0 h 00"]),
-    ${P} .pa-legend span:not(:first-child) i { filter: ${tint}; }
-    ${P} .pa-map button { border-radius: ${t.radius} !important; }
-    ${P} .pa-map button:hover { outline: 1px solid ${t.accent}; outline-offset: 1px; }
-
-    /* barres, objectif et courbe */
-    ${P} .pa-week > div, ${P} .pa-bar, ${P} .pa-track > div {
-      border-radius: ${t.radius} !important;
-      background: linear-gradient(180deg, ${t.accent}, ${t.accent}88) !important;
-      box-shadow: 0 0 10px ${t.accent}55;
-    }
-    ${P} .pa-bar span { color: ${t.bg} !important; font-family: ${mono}; }
-    ${P} .pa-track { border-radius: ${t.radius} !important; background: ${t.accent}1c !important; }
-    ${P} .pa-curve path, ${P} .pa-curve polyline { stroke: ${t.accent} !important; }
-    ${P} .pa-curve circle { fill: ${t.accent2} !important; stroke: ${t.accent2} !important; }
-    ${P} .pa-days > .pa-day > span, ${P} .pa-week > span, ${P} .pa-months span, ${P} .pa-labels span { color: ${t.dim} !important; font-family: ${mono}; }
-    ${P} .pa-card select { border-radius: ${t.radius} !important; border-color: ${t.accent}66 !important; background: ${t.bg} !important; color: ${t.ink} !important; font-family: ${mono}; }
-    ${P} .pa-card input[type="checkbox"] { accent-color: ${t.accent}; }
-    `;
-  }
-
-  GM_addStyle(Object.entries(NT_CLANS).map(([clan, t]) => ntClanCss(clan, t)).join('') + `
-    /* ---------------- touches propres à certains clans ---------------- */
-    /* Maelstrom : le titre tremble comme un signal capté */
-    html[data-ryb-clan="maelstrom"][data-ryb-page="notifications"] main section > header h1 {
-      text-shadow: -2px 0 #00e5ff88, 2px 0 #fff5, 0 0 14px #ff1a1a88;
-      animation: ms-jitter 4.2s steps(1) infinite;
-    }
-
-    /* Tyger Claws : un sceau rouge sur chaque notification urgente */
-    html[data-ryb-clan="tyger"][data-ryb-page="notifications"] main section ul.rounded-2xl li { position: relative; }
-    html[data-ryb-clan="tyger"][data-ryb-page="notifications"] main section ul.rounded-2xl li:has(.border-warning-primary)::after {
-      content: "急";
-      position: absolute;
-      right: 64px;
-      top: 50%;
-      width: 34px;
-      height: 34px;
-      margin-top: -17px;
-      display: grid;
-      place-items: center;
-      color: #e0202e;
-      border: 2px solid #e0202e;
-      border-radius: 50%;
-      font: 700 17px/1 ${TC_JP};
-      rotate: -12deg;
-      opacity: .8;
-      pointer-events: none;
-    }
-
-    /* Mox : la liste est scotchée au mur avec du gaffer */
-    html[data-ryb-clan="mox"][data-ryb-page="notifications"] main section ul.rounded-2xl,
-    html[data-ryb-clan="mox"][data-ryb-page="notifications"] .pa-card { position: relative; overflow: visible !important; box-shadow: 8px 8px 0 #000c !important; }
-    html[data-ryb-clan="mox"][data-ryb-page="notifications"] main section ul.rounded-2xl::before,
-    html[data-ryb-clan="mox"][data-ryb-page="notifications"] .pa-card::before {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      top: -9px;
-      left: -12px;
-      width: 74px;
-      height: 18px;
-      rotate: -24deg;
-      background: repeating-linear-gradient(90deg, #ffffff10 0 1px, #0000 1px 4px), linear-gradient(#55555c, #3b3b40);
-      opacity: .85;
-      clip-path: polygon(2% 0, 98% 6%, 100% 100%, 0 94%);
-      pointer-events: none;
-    }
-
-    /* Voodoo Boys : le vèvè en filigrane derrière le panneau Présence+ */
-    html[data-ryb-clan="voodoo"][data-ryb-page="notifications"] .pa-summary { position: relative; }
-    html[data-ryb-clan="voodoo"][data-ryb-page="notifications"] .pa-summary::after {
-      content: "";
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      width: 90px;
-      aspect-ratio: 136 / 141;
-      background: url("${VB_LOGO}") center / contain no-repeat;
-      opacity: .12;
-      pointer-events: none;
-    }
-
-    /* Valentinos : titres en lettres d'or */
-    html[data-ryb-clan="valentinos"][data-ryb-page="notifications"] main section > header h1,
-    html[data-ryb-clan="valentinos"][data-ryb-page="notifications"] .pa-head h1 {
-      background: ${VA_GOLD_TEXT};
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: none;
-      text-shadow: none;
-      filter: drop-shadow(0 0 6px #f5a21b66);
-    }
-    html[data-ryb-clan="valentinos"][data-ryb-page="notifications"] main section > header h1::before { -webkit-text-fill-color: #d4203c; }
-
-    @keyframes nt-pulse { 50% { opacity: .55; } }
-
-    html.ryb-calm[data-ryb-page="notifications"] main section ul.rounded-2xl span.rounded-full.border-warning-primary,
-    html.ryb-calm[data-ryb-clan="maelstrom"][data-ryb-page="notifications"] main section > header h1 { animation: none !important; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html[data-ryb-page="notifications"] main section ul.rounded-2xl span.rounded-full.border-warning-primary,
-      html[data-ryb-page="notifications"] main section > header h1 { animation: none !important; }
     }
   `);
 

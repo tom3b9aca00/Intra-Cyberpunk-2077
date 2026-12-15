@@ -11,7 +11,7 @@ Il propose six clans de Night City, chacun avec sa direction artistique. Il ajou
 ## Installation
 
 1. Installe l'extension **[Tampermonkey](https://www.tampermonkey.net/)** dans ton navigateur (Chrome, Firefox, Edge…).
-2. Dans Tampermonkey, va dans **Tableau de bord → Utilitaires → Importer depuis un fichier**, puis choisis `Intra_Cyberpunk_2077_V5_10_0_user.js`.
+2. Dans Tampermonkey, va dans **Tableau de bord → Utilitaires → Importer depuis un fichier**, puis choisis `Intra_Cyberpunk_2077_V5_9_0_user.js`.
    Tu peux aussi ouvrir **Créer un nouveau script** et coller tout le contenu du fichier.
 3. Si une ancienne version du script est installée, désactive-la ou supprime-la : chaque version porte son propre nom, et deux versions actives en même temps se gênent.
 4. Ouvre ou recharge l'intra.
@@ -32,7 +32,7 @@ Le fichier est **autonome** : toutes les images sont intégrées dedans. Seule l
 
 Le clan se choisit dans le **panneau CLAN** du menu de gauche, sous **Campus**. On peut aussi taper `clan <nom>` dans le terminal.
 
-Chaque clan change la DA de **toutes les pages** : Home, profil, examens, calendrier (Week, Month et Year), absences, programme, modules, compétences et notifications. Chaque clan joue aussi une **intro animée**, une fois par session ou au moment où on le choisit.
+Chaque clan change la DA de **toutes les pages** : Home, profil, examens, calendrier (Week, Month et Year), absences, programme, modules et compétences. Chaque clan joue aussi une **intro animée**, une fois par session ou au moment où on le choisit.
 
 | Clan | Quartier | Univers visuel | Intro |
 |---|---|---|---|
@@ -119,16 +119,6 @@ La lumière suit l'heure réelle : aube (6h–9h), jour (9h–17h), crépuscule 
 
 ---
 
-## Notifications et Présence+
-
-La page **Notifications** prend la DA du clan : bandeau, titre, onglets, filtres et liste de messages. La pastille « Urgent » et le lien « Ouvrir » sont renommés selon le clan (« ALERTE ROUGE » chez Maelstrom, « 急 URGENT » chez les Tyger Claws, « ¡URGENTE! » chez les Valentinos…).
-
-Si l'extension **Intra+** est installée, son panneau **Présence+** est lui aussi habillé : cartes, carte de présence et barres aux couleurs du clan, alerte burnout renommée (« SURCHAUFFE DU CHROME », « DESCANSA, MIJO »…). Les jours à 0 h restent neutres.
-
-Tout est fait en CSS : ni la liste ni le panneau d'Intra+ ne sont modifiés.
-
----
-
 ## Compte à rebours (Home)
 
 Un bandeau façon JT de Night City s'affiche en bas de la TV du Home :
@@ -202,8 +192,7 @@ Le panneau s'ouvre depuis **⚙ RÉGLAGES** dans le panneau CLAN, avec la comman
 
 | Commande | Action |
 |---|---|
-| `accueil` `profil` `exam` `cal` `abs` `prog` `skills` `notif` | Aller à la page |
-| `presence` | Ouvrir le panneau Présence+ (extension Intra+) |
+| `accueil` `profil` `exam` `cal` `abs` `prog` `skills` | Aller à la page |
 | `clan <nom>` | Changer de clan : `nc`, `maelstrom`, `tyger`, `mox`, `voodoo`, `valentinos` |
 | `msg` | Historique des messages |
 | `cred` | Détail de la Street Cred |
@@ -296,7 +285,6 @@ Le script est un seul fichier, découpé en sections numérotées.
 | 14z | Compte à rebours sur la TV du Home |
 | 14aa | Lexique de l'argot (`LEXICON`) |
 | 14ab | Tags des clans rivaux |
-| 14ac | Notifications et panneau Présence+ par clan (`NT_CLANS`) |
 | fin | `onRoute()` : appelée à chaque changement de page, elle applique tout |
 
 ### Principes à respecter
