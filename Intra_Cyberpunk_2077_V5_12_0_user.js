@@ -1,8 +1,8 @@
 
 // ==UserScript==
-// @name         Intra Cyberpunk 2077 V5.11.0
+// @name         Intra Cyberpunk 2077 V5.12.0
 // @namespace    rybough
-// @version      5.11.0
+// @version      5.12.0
 // @description  Thème Cyberpunk + Night City TV, bordures animées et fond animé
 // @match        https://intra.42.tech/*
 // @match        https://code.42.tech/*
@@ -13283,11 +13283,16 @@
   // ============================================================
   // 14ac. CURSEUR CYBERPUNK PAR CLAN
   //   Curseur normal : logo « Cyber » ; liens : main « PUNK » (le jaune
-  //   prend la couleur du clan) ; Mox : crâne néon et Judy. Le reste vient d'un pack de curseurs 48 px
+  //   prend la couleur du clan) ; Night City, Tyger Claws et Mox ont
+  //   leurs propres images. Le reste vient d'un pack de curseurs 48 px
   //   dont le cyan est recoloré ; la croix « indisponible » reste rouge.
   //   Sources PNG dans images/cursors/, recolorées dans le navigateur.
   //   Le curseur natif de chaque élément survolé (pointer, text, wait…) est
   //   lu puis remplacé par son équivalent du pack, sans toucher au site.
+  //   Tyger Claws : la lame s'allume et tremble sur les liens, et tranche au clic
+  //   (clic maintenu : entaille le long du geste)
+  //   Mox : Judy décroche sur les liens, cœur néon au clic, batte cloutée au
+  //   clic maintenu. Rien de tout ça avec « Animations : Réduites ».
   // ============================================================
 
   const CUR_BASE = {
@@ -13309,8 +13314,18 @@
   };
 
   // images propres à un clan, à la place des précédentes (couleurs d'origine) :
-  // Mox = crâne néon en curseur normal, Judy sur les liens
+  // Night City = flèche SAMURAI et masque oni sur les liens,
+  // Tyger Claws = katana, tranchant allumé sur les liens,
+  // Mox = crâne néon et Judy sur les liens
   const CUR_CLAN = {
+    nightcity: {
+      cyber: 'data:image/webp;base64,UklGRtQEAABXRUJQVlA4TMgEAAAvH8AHEPXIlf/ftJ11fQ+vbW2svY9u7OQBbFa2bXV30jmpbNu2bdu2vdcj/OPkAe6k3mWM1k6rbgWVze5MZuTYtrW8zXnfp+Wh2INgqrzcOVAJwszMzNBnpUs692ESs/RjeBCCH4MfJLdtBEmsrqQ67tn7/v+lJTfbtmVPElwWoKSHbMEK9jFEPB2lW+1Qu7uWGQB3t9b1ee6TgdtGima9DIevCGv81gl+DujcOWqwc9rv51wP+TF3dO47z7tzD3vzlGvNa6Y4X/j+/OI685htzmpkjKIrFoBkwp9na+jL4b5/s9+yJdpU9Js2u4WHw8ymnn5oVgrzfvDWfGZLZwxhBBkLQDr0zrfTY28Vwt/0Y7V3oJcNdWCgERqhPC90i16eBb/4jUHqDQuBIHTut9/taLPQas0EizRp9DJIgTMLwv+Q5y/Bzz4I/WkpkITOzTHPw+1Uo8yyFRwgHEZpTH9w2LTbaAVbPnOQoGgRSQh+Trpu3U75abbAEEBggBCQHQrVeieY6kwTEb257rS+vUPQAPaCB8hlYKTCL7hxyFeZ+oOtvjMkRG/uOm8pFkp7ZeitaS/kNSwFSmfqxe6XaApVBvtD0sSfM6+Z3U7Z/lY1IhklzIfxcHIHNBQsZXFJRJWvMtjBVt9ZaXx37jus7nhdaoFPX5a7S81EJoFS6APHtYb6MFcIDm7csruOSTfZ6jzi20Pw57XO/bbgz+F+pvnEN14wUahqqAGUFlQgxLmw62ZYJTNSuNZ8xdb7KeT1WQPsx2w2WonNyerUgWwzlFScpyuAEZJrAoIbdW6XqR9SuOb7MLj4t/bA5+CKM+idxO1sd/FINggDhFmwCeYAnS94BaLYvusmW35njwy3f6sAbVgIUZ5YDNzbGURvojjXXXEoTYW+wntKF0ANjXEkTtmqm0fecMivYAbuQw+mfoKOPZ0tENpXMdbwrCbQlpqHLvldBnsccRIZowAAB5pcsYdIrzPdGSLpI8tiWcrCFhgELoKFRpWIU36X0YojH3aYB5HodHVEJNOgpzAAXECOgLPKWFS5KqP1CatmVpoZuA8zfLE90505WE3LCXIxoN2hviJkeKPIVZn6wZRnmkik9kx3jeB2Bi5nGAxtoSPQaZrA8Y0yV3XzDomvgp9oz3ZXDGUjbFEUgTVQHXgYo5fQ8c3bY2H1zJDA784geon24ulq45umwsvVhnqQEXbDg4cOhaqbTPlME00a7AQdf7pMoDca+grLYBEsgdxCCU3YSBQ7q4xWMOV3iuQ6P3Vu4nem2z+VTgLtBxlhJNBZipDgxmlH1bFzZGxPd9cOdHdILIyH4TAGqL/iocOuKr0TbOVMABDQO4nifHfW6IYuEVIZOkF+iCmMUoSFN047dv1ja+84EcFPe98+nTHVSkUWgcaD3rAODMJDz8Md7MwvIMG/Oxv0Ttr21mnHP0L7CDfWQkyQZfX8LuwNIEhmYErZYLTS3je7qyY3U4B2MKjUYmGwn1r/cXdw3ZwHIGr+F71pm1sn1RPpZLDUIFBMrv+4PbA1Vzye/a8EQtz7s0n0wuNmQ2hZMfX8v4Kt3AgoWAZAivmYDaL3/fN9cDiu7fCdwPZcCbhqGTwlZQa2mPWiN28FPz9xf477PrZ8fwY=',
+      punk: 'data:image/webp;base64,UklGRmwHAABXRUJQVlA4TF8HAAAvGcAHEBVR0v7/kO18D/pWu7vcZZyq+jfujW3b5kgj27Zt27aHl7PYdqbW9b1b+O4nzizjs4DMswJnAZ5mnCc7yAY8vNpHFnBXkLFESZJN2+q9r23btm3btm3btm3fZ9v2O3r/YONqS2wbSZIkKnJ2F3f+e/sVJUi2TdvWPXi2bRtN2z3btm3bNr9t27Zt23/vtXICOOGADAmhn3pV854AlCIB2Um97Lr2HulAThrXd9+RoGQI/NSzyuzzmu5P2e1up6yqDKAmduVYMfscM5P2PMeLJlmS3+3eLAso67T6sP0kNbeuBhRmDtrVLHrvD0D1oG8/Nwp2JwkoOdZ3BLQawK8ZyaKxqe13UbPvZUDT3ZvlWfG+MV7rB6CoGrwDfnN/AT/1Qb0My+r2VrWtIyLkprOgaLDidj+XtTZzEgS+m4BbLT3R6Q69aJbsG0nhnuSkRvb91ci5l1hScUdBxjZCV2EaMTuiuO55LugsD0r2Wz22j2s2A05NWNXrfUAXs8jlFi2f+IP7JMdnTEnD8YLKLgGa5ziMAzQD1PiDNFI/Z5TQe3jS/wSUsSskkqyr/wMU0SL7pIfTID1r97eYk76WZs/3f3Y+WsT/E8CvmkXVntLC9g9UleEkQOPvzABzzch+ohqkFKAq3dbe8vr27C9lnXvW6b0vw+UT7ew/8QbxPuGyoIZGUtLTiHN33W1qdoUBEj3GgpyFeYl3E6AAUEKS6A7AQEB1xXm/mt7qyoGmiVvTK2JmI39PtuiTMRbEu2TPELSljcIBXAb0TM+OltL/gGgXAAFNNP8920jeTkAbsmK0I7L7nVecnKpod8u30Wa/y6H9qaf5ocVcTB8Xsxf5LHtdaL6O2+plu+E+G0hDTS5ICqXNR0VALz26u92aHilp7ZtuTiNz+NMyJ6VlMLA/a947CmgH6Nuo6DfxcPouJHsz2atkL+fn9HqSm2kx02JOm0HJFC1OYpVEErdR9vm/xC32v5H4+bhqQd1pIa+841qMPfFcChJ9qvr2vV1OkyEIWjF7E0EftxC/chqhiaYi3hfsvIJ4Fqc5sltBUkkweq92k1tcNf98rgTqXdEstVOTXT51l/6KZqWSTaJTJz496f3E62SPJugfrzqm15NsJ1mPeIWdlvQK6SXsmjQKFtOrS7p5zAe0AhQAuiperu7QBcljsRQxoUrRzS6KDyPejxWJZkDf7oiXZPeT3hy/ccTTCNY0WWm+fIK+Rbt5oq39C17VWNLa2wVx1fMC3SFpniMp6VDyeQHPsYLol2m/I7sVrybiXbKX83swECcV8XYEbfx63JLYJbGKBTXcfz3ceoGSNSLv7ZKMW6pp93JbPJf/f2FjcAFy1q9odZMsJH0wv6WPT9+FEW/Gb028kU+DltT+RREgbCFeLXqdyal9tSegEGCr0+A3q/wT1vlT3Jl4zuDgAEEiqSnHTIceQU84m6Aj07JHabImmkHmflTORxV80mtHPCMcDfg1JfPiW5udjXdfMjNPbj54jhNmieizwdEjcWIlpG8n8XKcFJLTiCcJe3CSYmhH/vMYxqSPF8STcYrvJ0BpAjIlnRvevD/xbYkuwI7HnIznEjI3ss/efx7ZmfT2NGkTb4+TO5oRNSqaWmTuyLwJ6hD3SuOrgaRphJM8ATXjoX6obRcO/SfeQGQr6jkX2Q7PHgQ6O2Zgoq20mPG74kTHL4qTMV4RUT9RzQRnhJn7WeeTrRwJWYL3d9W6Xf+YPbO0cOGcE24meAoMRg4kOI4i/ZNiQlqP4/bHCEo8lHAy0ci4BSg50UazjYzw2AHbEo4AMqBk3lF8DS5r9VqPThSjJTODmQh6wUbgRYLjT6jJkVw+Hfq4g2MmJl1O0J94ZmHh2MXbeLj1gCNJyRCwBozgJALqNcL6RRIJIF2e4B7wGhhOcv8fGo5Jbk+8m2T/SFYpx5+YNUsWZeRPhuIlN5LidZA+D+nqMJmErsLMCRhflu7Fsk5OOPDnIwTngDsIHj6gppJgcsq6qAWZNeEs7rZQDEOXcMdFJ755hWAT6rkZ3AT/AqqQbENhytFqQcmBHY589CbEwRBvATcSrH9AyTFuPmr9uZWDl3hf0swdkEZ8vBHh4kXw5eXw88awnGO/E/836OwDr40EIyFuCeYHi7Iz3+FTsDpueaCY4YeMhPROmcLsih4FFCUBFUiOhMzqkGvD/n0pPz1G8O8934VNjlmWjV4qAP39/aucZFaSK34y8pB/L4V/tobbZoZ+3B3yJAGZBHpvR5qz/cn/DbMr74Ok4wCSmz9yJTsz+cTOpBo4e/Fn2FeAEq3hzGPWH/vDdacRbtsOLqYw4IPdIctxQ1KrcKGf0vMjUvzf6cdZOmF3/K2ZZ6k4U7bUn4k4O3AylBMIyP26OxQmoJldc88kT8/nXmcxuZKgu+jvJnr24bTtHklcD0DBCCg0EnK3Qx6QHRdJRMgRkFdcrHLbPv991WRNi/nh1ux32XHLSDTJciK/+4B1e6v94fvd7rgvvYG+z6vfGM76UqHpHC8A'
+    },
+    tyger: {
+      cyber: 'data:image/webp;base64,UklGRoYFAABXRUJQVlA4THkFAAAvJ8AIECLJta2traMwM8cMv5hZ+kX/rzAzJyNmZio9KzN/ruArJqO3VIFadHevC3chV4AAAqha+wJ7a3KTbdu2bdu2bdv2s23bxsEWALBs1Ke7e51tnm3b9k1n267m1Up6fr6fnFzZtk3bKtu2bdv3PiOyFdm2kb6Mn2ArtG3b9ltzzq7AjRSFBc4VeURG/kj8GP9Vwl9LP5JZWIJ64xwQv8PfjxMqsXd3qfk6lf1Ec/E6/15zIPv89Uerq5p+iF2U8TgV0tvkV6p4DlX0bz99UGpqoA9rTWqzitq/DgM+mUMVs3/0Xam607JLler/q0SqcYo2EqMCPso+oblwZihr/dt3TOM80s2wYL4IIFU5RR2JwQCPk59oPnjw2PuHsALxirEYZRppkUNRJsxHQdRqp6jDESrA8/RXshzMBdmSAvGr0juFmGDXw+FGjPsB1Ea3KJ2rVMjvcrKNQG4wJ98zR/ipDMwgpTjkaKQZ/XYIrcMjUsMcJdK3Ero3mEsK7QXSR31qDSnVKZ1YM8qtIPqgS0n5KDnCXwY9AhsBxAPCLeYkKyvAU2N1CzHF5XpxVpRrboxRj5KcPrJfDAxxGjYCRQ8Yxx8fsxnwhn10DEnyumGWDfWzB2vNZ+O0FqVfC3DkNbgUQD1hg8GD43gOOOVduoFk+5zy0IH42IV97LdxUo0kr9LUgG2CFuKN11n2gnF6YzuEA/eGd98gOWEZJjisP+DAueO3SVLQBTdfqYGHvJv70bDtFygIIN4csCV5m4EUNeg43Grdaiv2fT8k1+ucrTMY4Dr9RRQBeYkMaRn9SiE39DONdmgn24pxz4dc4xK1P0KF9IHDDMA/oJ5CFuoJ4NUGGfzo/A//Wx1eQIx1SifGgnLZizbkEVI2Cv1KGUNZitjATizItZQoz62tXUiyx3UDzZBTB9aWSyfJjRY/JuCoO4FbtBj9QNM58KR/65FpbKWQRZPJv13YFwI2zfKLs3sBA94uSNfATN3gkdmpQA7ckbxOI9W0WTfQoJ1yC+bdAKTY7uSOJSrEHwxuPGK7CjkROcpM+p1xesccRz0MIvsGOFExTD/eqIc86sm/UxxD3Xz98CoAIRAoevzHAqpHhfTc3jtgHOtzJ0L7qROG2a1aZjvkTBpef4LCXcngZ3tn9wMXS9AW9PtDKkM9Fj54Y5BbqUZs0PqhbtYIImwWKpUiNUL9kSaH24geqg9sC8EB8apRNmWfKCaNnSrbe1WWr2CTeAkX9FbldGT8v/+ZtJOAlbiygJmaIQ3P/jF03FohYi7bIa3hlOsOT2yubKOC2fw/KTjKApgFV1ssoCaUiN+6hcO6T9Zox1wivAlP89Tlwh7mPmn4iiCB23v9G0iCGcZD9cHjfAyKPqD07cJ2wnbDTpmvWeK9zImwKN+jU8JPUTyyz06j9AG5eLtykr8ZynKEQ2omZ2QvoCb1oPu2qW45hOc2wZeYV7k++I79CbMSeeUfAcQTG4D9GPKufb4h183vlwr4MvpK/lUHFwi920SKGcU1G+Nb0LO+LMcteYYRwx69CEifnRdI/2ZPyEPr0O9pjvNRzhFaKuQn+ukBWlijO+M4I5dM1zlruGSfE9/dyRMUl/Sr48gDZua/FD0wJTfwBH+rC+gxiOmbu8Saj93BGxSlahzXd8hcs26r1Ob4EPAst0cw3G8EHHEGAjMAcpQpOcJB/+07RscskVeXZdrTPHU404c1b+b+wOFIU2em6yx7tQ3iEhFPAEbm8B+lmUWKyBGtrWN8Dcvpoz7S3N/4YwSiaZDDF+aw38bVvQT1bXIyIq4Pgi81ePN+H8FoMYeeWPxkf0tzc2hpTUSN21Do83NI4P+qFVRXhXzZe/j0nP7NPSxhJwEA',
+      punk: 'data:image/webp;base64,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'
+    },
     mox: {
       cyber: 'data:image/webp;base64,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',
       punk: 'data:image/webp;base64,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'
@@ -13319,7 +13334,11 @@
 
   // point actif (par défaut le centre du réticule : 23 23)
   const CUR_HOT = { cyber: [0, 1], punk: [4, 0], handwriting: [7, 41] };
-  const CUR_CLAN_HOT = { mox: { cyber: [4, 4], punk: [11, 1] } };
+  const CUR_CLAN_HOT = {
+    nightcity: { cyber: [1, 0], punk: [17, 0] },
+    tyger: { cyber: [0, 0], punk: [1, 0] },
+    mox: { cyber: [4, 4], punk: [11, 1] }
+  };
 
   // images dont c'est le jaune (et non le cyan) qui prend la couleur du clan
   const CUR_YELLOW = ['cyber', 'punk'];
@@ -13414,10 +13433,11 @@
         return;
       }
       const yellow = CUR_YELLOW.includes(name);
-      // Night City garde le jaune d'origine du logo
-      set[name] = yellow && clan === 'nightcity' ? src : await curRecolor(src, rgb, yellow);
+      set[name] = await curRecolor(src, rgb, yellow);
     }));
 
+    if (clan === 'tyger') await katBuild(set.punk);
+    if (clan === 'mox') await moxBuild(set.cyber, set.punk);
     curSets[clan] = set;
   }
 
@@ -13456,16 +13476,629 @@
     if (!name) return;
 
     el.style.setProperty('cursor', curValue(name, keyword), 'important');
-    el.setAttribute('data-ryb-cur', '');
+    el.setAttribute('data-ryb-cur', name);
   }
 
   function curOver(e) {
     curLast = e.target;
     curStyle(curLast);
+    linkHover(e);
+  }
+
+  // ---------- effets du curseur sur les liens et au clic (Tyger Claws et Mox) ----------
+  // clan -> { intro: [image], ms, loop: n => [image ou null, durée], flash: image } ; image = [data:…, marge]
+  const linkFrames = {};
+  const linkKeep = [];       // images décodées d'avance, sinon le curseur du système apparaît entre deux
+
+  // Tyger Claws : la lame s'allume, tremble, et blanchit au clic
+  const KAT_STEPS = 5;       // images de l'allumage (garde -> pointe)
+  const KAT_MS = 45;         // durée de chacune
+  const KAT_PAD = 2;         // marge des images du tremblement (la pointe y déborde)
+  const KAT_SHAKE = [-1, 1, -2, 1, -1, 2];   // décalages de la pointe, en px
+  let linkEl = null;        // lien survolé
+  let linkNode = null;        // élément qui porte le curseur du lien
+  let linkTimer = null;
+
+  function curFxOn() {
+    return !!linkFrames[curApplied] && rybSet.effects !== 'reduced' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  // Images intermédiaires tirées du katana allumé : son tranchant jaune est
+  // éteint au-dessus d'une hauteur donnée (allumage) ou passé au blanc (clic).
+  async function katBuild(src) {
+    try {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+
+      const c = document.createElement('canvas');
+      const w = c.width = img.naturalWidth;
+      const h = c.height = img.naturalHeight;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+
+      const frame = paint => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0);
+        const data = ctx.getImageData(0, 0, w, h);
+        const p = data.data;
+        for (let i = 0; i < p.length; i += 4) {
+          if (!p[i + 3] || Math.min(p[i], p[i + 1]) - p[i + 2] < 70) continue;   // jaune seulement
+          const rgb = paint(Math.floor(i / 4 / w));
+          if (rgb) [p[i], p[i + 1], p[i + 2]] = rgb;
+        }
+        ctx.putImageData(data, 0, 0);
+        return c.toDataURL('image/png');
+      };
+
+      const blade = h * .65;   // le tranchant occupe les deux tiers du haut
+      const lit = Array.from({ length: KAT_STEPS }, (_, n) => {
+        const edge = blade * (1 - (n + .5) / KAT_STEPS);
+        return frame(y => y < edge - 2 ? [120, 22, 24] : y < edge + 2 ? [255, 255, 235] : null);
+      });
+      const flash = frame(() => [255, 255, 255]);
+
+      // tremblement : chaque ligne glisse d'autant plus qu'elle est près de la pointe
+      const shake = {};
+      c.width = w + 2 * KAT_PAD;
+      c.height = h + 2 * KAT_PAD;
+      for (const px of new Set(KAT_SHAKE)) {
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (let y = 0; y < h; y++) {
+          const dx = Math.round(px * Math.max(0, 1 - y / blade));
+          ctx.drawImage(img, 0, y, w, 1, KAT_PAD + dx, KAT_PAD + y, w, 1);
+        }
+        shake[px] = c.toDataURL('image/png');
+      }
+
+      linkAdd('tyger', {
+        intro: lit.map(url => [url, 0]),
+        ms: KAT_MS,
+        loop: n => [[shake[KAT_SHAKE[n % KAT_SHAKE.length]], KAT_PAD], rand(45, 75)],
+        flash: [flash, 0]
+      }, Object.values(shake));
+    } catch { /* pas d'effet, le curseur fixe suffit */ }
+  }
+
+  function linkAdd(clan, frames, more) {
+    for (const url of [...frames.intro.map(f => f[0]), frames.flash[0], ...more]) {
+      linkKeep.push(Object.assign(new Image(), { src: url }));
+    }
+    linkFrames[clan] = frames;
+  }
+
+  // Mox : le crâne grésille, laisse place à Judy, puis son image décroche
+  // par à-coups, comme une braindance mal calée
+  async function moxBuild(skullSrc, judySrc) {
+    try {
+      const [skull, judy] = await Promise.all([skullSrc, judySrc].map(async src => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        return img;
+      }));
+
+      const pad = 6;
+      const w = judy.naturalWidth + 2 * pad;
+      const h = judy.naturalHeight + 2 * pad;
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      const hot = CUR_CLAN_HOT.mox;
+
+      // crâne calé sur le point de clic de Judy
+      const neon = (alpha, light) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.globalAlpha = alpha;
+        ctx.filter = `brightness(${light})`;
+        ctx.drawImage(skull, pad + hot.punk[0] - hot.cyber[0], pad + hot.punk[1] - hot.cyber[1]);
+        ctx.filter = 'none';
+        ctx.globalAlpha = 1;
+        return [c.toDataURL('image/png'), pad];
+      };
+
+      // split : écart rouge / bleu ; slips : [ligne de début, ligne de fin, décalage]
+      const glitch = (split, slips) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(judy, pad, pad);
+        const src = ctx.getImageData(0, 0, w, h);
+        const out = ctx.createImageData(w, h);
+        const at = (x, y) => x < 0 || x >= w ? -1 : (y * w + x) * 4;
+
+        for (let y = 0; y < h; y++) {
+          const slip = slips.find(k => y - pad >= k[0] && y - pad < k[1])?.[2] || 0;
+          for (let x = 0; x < w; x++) {
+            const o = (y * w + x) * 4;
+            [-split, 0, split].forEach((d, k) => {
+              const i = at(x - slip + d, y);
+              const a = i < 0 ? 0 : src.data[i + 3];
+              out.data[o + k] = a ? src.data[i + k] : 0;
+              out.data[o + 3] = Math.max(out.data[o + 3], a);
+            });
+          }
+        }
+        ctx.putImageData(out, 0, 0);
+        return [c.toDataURL('image/png'), pad];
+      };
+
+      const jumps = [
+        glitch(2, [[8, 13, 3]]),
+        glitch(1, [[18, 23, -4], [4, 7, 2]]),
+        glitch(3, [[12, 16, -3], [24, 28, 4]]),
+        glitch(1, [])
+      ];
+
+      linkAdd('mox', {
+        intro: [neon(.35, .7), neon(1, 1.5), neon(.25, .6), neon(1, 1.7), jumps[2], jumps[0]],
+        ms: 50,
+        // Judy reste nette 1 à 2 s entre deux décrochages
+        loop: n => n % 5 ? [jumps[n % 5 - 1], rand(45, 90)] : [null, rand(900, 2000)],
+        flash: jumps[2]
+      }, jumps.map(f => f[0]));
+    } catch { /* pas d'effet, le curseur fixe suffit */ }
+  }
+
+  // image d'un effet, ou null pour revenir à l'image fixe
+  function linkShow(frame) {
+    if (!curApplied || linkNode?.getAttribute('data-ryb-cur') !== 'punk') return;
+    const [x, y] = CUR_CLAN_HOT[curApplied]?.punk || CUR_HOT.punk;
+    linkNode.style.setProperty('cursor', frame
+      ? `url("${frame[0]}") ${x + frame[1]} ${y + frame[1]}, pointer`
+      : curValue('punk', 'pointer'), 'important');
+  }
+
+  function linkStop() {
+    if (!linkTimer) return;
+    clearTimeout(linkTimer);
+    linkTimer = null;
+    linkShow(null);
+  }
+
+  // tant qu'on reste sur le lien : la lame vibre, ou Judy décroche
+  function linkLoop() {
+    let n = 0;
+    const step = () => {
+      if (!curFxOn() || document.hidden || !linkNode?.isConnected || linkNode.getAttribute('data-ryb-cur') !== 'punk') {
+        linkStop();
+        return;
+      }
+      const [frame, ms] = linkFrames[curApplied].loop(n++);
+      linkShow(frame);
+      linkTimer = setTimeout(step, ms);
+    };
+    step();
+  }
+
+  // la souris quitte la fenêtre : plus de survol, donc plus d'effet
+  function linkOut(e) {
+    if (e.relatedTarget) return;
+    linkStop();
+    linkEl = linkNode = null;
+  }
+
+  function linkHover(e) {
+    const node = curFxOn() && e.target instanceof Element ? e.target.closest('[data-ryb-cur]') : null;
+
+    if (node?.getAttribute('data-ryb-cur') !== 'punk') {
+      linkStop();
+      linkEl = linkNode = null;
+      return;
+    }
+
+    const link = e.target.closest('a, button, [role="button"], label, summary') || node;
+    if (node !== linkNode) {
+      if (linkTimer) linkShow(null);       // l'ancien élément retrouve son image fixe
+      linkNode = node;
+    }
+    if (link === linkEl) return;      // on se déplace dans le même lien
+
+    linkStop();
+    linkEl = link;
+
+    const { intro, ms } = linkFrames[curApplied];
+    let n = 0;
+    const step = () => {
+      if (n >= intro.length) { linkLoop(); return; }
+      linkShow(intro[n++]);
+      linkTimer = setTimeout(step, ms);
+    };
+    step();
+    curFx(e.clientX, e.clientY, 0, 3);
+  }
+
+  // Trait de coupe (len = 0 : aucun) et étincelles, retirés dès la fin de l'animation
+  function curFx(x, y, len, sparks) {
+    const box = document.createElement('div');
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:0;height:0;pointer-events:none;z-index:2147483647`;
+
+    const add = (css, frames, options) => {
+      const el = document.createElement('i');
+      el.style.cssText = 'position:absolute;display:block;pointer-events:none;' + css;
+      box.appendChild(el);
+      return () => el.animate(frames, { fill: 'both', ...options });
+    };
+    const start = [];
+
+    if (len) {
+      const turn = `rotate(${(-45 + rand(-14, 14)).toFixed(1)}deg)`;
+      const cut = (height, color, glow, delay) => start.push(add(
+        `left:${-len / 2}px;top:${-height / 2}px;width:${len}px;height:${height}px;` +
+        `background:${color};border-radius:50%;box-shadow:0 0 8px ${glow}`,
+        [
+          { transform: `${turn} scale(0, 1)`, opacity: 1, easing: 'cubic-bezier(.2, .9, .2, 1)' },
+          { transform: `${turn} scale(1, 1)`, opacity: 1, offset: .4, easing: 'ease-in' },
+          { transform: `${turn} scale(1.12, .1)`, opacity: 0 }
+        ],
+        { duration: 320, delay }
+      ));
+      cut(9, '#ff3d8b', '#ff3d8b', 30);
+      cut(4, '#fff6c2', '#ffd21a', 0);
+    }
+
+    for (let i = 0; i < sparks; i++) {
+      const a = rand(0, Math.PI * 2);
+      const d = rand(12, len ? 38 : 20);
+      const size = rand(2, 3.5).toFixed(1);
+      const color = pick(curApplied === 'mox' ? ['#ff5fb8', '#b45cff', '#ffe3f4'] : ['#ffd21a', '#fff6c2', '#ff3d8b']);
+      start.push(add(
+        `left:0;top:0;width:${size}px;height:${size}px;background:${color};box-shadow:0 0 6px ${color}`,
+        [
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${(Math.cos(a) * d).toFixed(1)}px, ${(Math.sin(a) * d + 8).toFixed(1)}px) scale(.2)`, opacity: 0 }
+        ],
+        { duration: rand(240, 400), easing: 'ease-out' }
+      ));
+    }
+
+    document.body.appendChild(box);
+    start.forEach(run => run());
+    setTimeout(() => box.remove(), 450);
+  }
+
+  // ---------- clic maintenu : grande marque le long du geste ----------
+  //   Tyger Claws : entaille de katana ; Mox : batte cloutée qui fissure l'écran.
+  //   Rien n'est bloqué : sélection de texte et glisser-déposer marchent toujours.
+  const CUT_FADE = { tyger: 750, mox: 1500 };   // la marque s'efface (ms)
+  const CUT_HOLD = 350;      // maintien sans bouger : coup chargé à partir de là (ms)
+  let curCut = null;         // geste en cours
+
+  function curCutStart(e) {
+    curCutEnd();
+    const t = e.target;
+    if (!(t instanceof Element) || t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+
+    // barre de défilement : ce n'est pas un coup de sabre
+    const box = t.getBoundingClientRect();
+    if (t.clientWidth && t.scrollHeight > t.clientHeight && e.clientX >= box.left + t.clientLeft + t.clientWidth) return;
+
+    curCut = { pts: [[e.clientX, e.clientY]], t0: performance.now(), end: 0, drag: false, cv: null, clan: curApplied };
+    if (curApplied === 'mox') moxBatReady(curCut);
+  }
+
+  function curCutMove(e) {
+    const cut = curCut;
+    if (!cut) return;
+    if (e.type === 'pointermove' && !(e.buttons & 1)) { curCutEnd(); return; }
+
+    cut.at = [e.clientX, e.clientY];
+    cut.bat?.move(e.clientX, e.clientY);
+
+    const [x, y] = cut.pts[cut.pts.length - 1];
+    // seuil plus grand au départ : un clic un peu tremblé ne laisse pas de marque
+    if (Math.hypot(e.clientX - x, e.clientY - y) < (cut.cv ? 5 : 14)) return;
+
+    cut.pts.push([e.clientX, e.clientY]);
+    if (cut.pts.length > 400) cut.pts.shift();
+    if (!cut.cv) curCutOpen(cut);
+  }
+
+  function curCutOpen(cut) {
+    const cv = cut.cv = document.createElement('canvas');
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = innerWidth * ratio;
+    cv.height = innerHeight * ratio;
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646';
+    const ctx = cv.getContext('2d');
+    ctx.scale(ratio, ratio);
+    document.body.appendChild(cv);
+
+    const draw = () => {
+      const left = cut.end ? Math.min(1, 1 - (performance.now() - cut.end) / CUT_FADE[cut.clan]) : 1;
+      if (left <= 0 || !cv.isConnected) { cv.remove(); return; }
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      if (cut.clan === 'mox') moxCrackDraw(ctx, cut, left);
+      else katCutDraw(ctx, cut.pts, left);
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
+
+  // forme effilée aux deux bouts : halo rose, bord jaune, cœur blanc
+  function katCutDraw(ctx, raw, left) {
+    // moyenne avec les voisins, pour arrondir les angles du geste
+    const pts = raw.map((p, i) => {
+      const a = raw[i - 1], b = raw[i + 1];
+      return a && b ? [(a[0] + 2 * p[0] + b[0]) / 4, (a[1] + 2 * p[1] + b[1]) / 4] : p;
+    });
+
+    const at = [0];
+    for (let i = 1; i < pts.length; i++) at.push(at[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const total = at[at.length - 1];
+    if (!total) return;
+    const max = Math.min(8, 3 + total / 60) * left;   // demi-largeur au milieu
+
+    const sides = pts.map(([x, y], i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      const u = at[i] / total;
+      const half = max * Math.min(1, u / .35, (1 - u) / .12);
+      return [x, y, -(b[1] - a[1]) / d * half, (b[0] - a[0]) / d * half];
+    });
+
+    for (const [scale, color, alpha] of [[3, '#ff3d8b', .14], [2, '#ff3d8b', .28], [1.25, '#ff3d8b', 1], [.85, '#ffd21a', 1], [.5, '#fffbe6', 1]]) {
+      ctx.globalAlpha = alpha * Math.min(1, left * 1.6);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      sides.forEach(([x, y, nx, ny]) => ctx.lineTo(x + nx * scale, y + ny * scale));
+      sides.slice().reverse().forEach(([x, y, nx, ny]) => ctx.lineTo(x - nx * scale, y - ny * scale));
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
+  function curCutEnd(e) {
+    const cut = curCut;
+    if (!cut) return;
+    // glisser-déposer d'un lien : le navigateur annule le pointeur, « dragover » prend la suite
+    if (e?.type === 'pointercancel' && cut.drag) return;
+
+    curCut = null;
+    cut.end = performance.now();
+    const [x, y] = cut.pts[cut.pts.length - 1];
+
+    const held = cut.end - cut.t0;
+
+    if (cut.clan === 'mox') {
+      clearTimeout(cut.batTimer);
+      if (curApplied === 'mox' && (cut.cv || (e?.type === 'pointerup' && held >= CUT_HOLD))) moxSmash(cut, e?.clientX || x, e?.clientY || y, held);
+      else cut.bat?.drop();
+      return;
+    }
+
+    if (cut.cv) {
+      curFx(x, y, 0, 10);
+      return;
+    }
+    if (e?.type === 'pointerup' && held >= CUT_HOLD) curFx(x, y, Math.min(520, 200 + held / 4), 14);
+  }
+
+  // ---------- Mox : batte cloutée ----------
+  const BAT_LEN = 160;       // du bout du manche au milieu de la tête
+  const BAT_HIT = -50;       // angle à l'impact (degrés) : la tête tombe sur la souris
+  const BAT_MS = 90;         // durée de la frappe
+
+  const BAT_SVG = `<svg width="60" height="200" viewBox="0 0 60 200" style="display:block;overflow:visible;filter:drop-shadow(0 0 5px #ff5fb8)">
+    <g stroke="#dfe6f2" stroke-width="2.4" stroke-linecap="round">
+      <path d="M9 20 51 28M8 36 50 32M10 50 49 44M13 63 46 58M20 5 38 52M41 6 24 40"/>
+    </g>
+    <path d="M26 188 27.500 96C27 70 17 52 17 28 17 6 43 6 43 28 43 52 33 70 32.500 96L34 188Z" fill="#6b3a4e" stroke="#ff5fb8" stroke-width="2.500"/>
+    <path d="M23 20C21 34 27 56 29.500 78" fill="none" stroke="#a8667f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M27 128 33 122M27 138 33 132M26.500 148 33.500 142M26.500 158 33.500 152M26.500 168 33.500 162M26.500 178 33.500 172" stroke="#b45cff" stroke-width="4"/>
+    <rect x="22" y="186" width="16" height="7" rx="3" fill="#b45cff" stroke="#ff5fb8" stroke-width="1.500"/>
+    <g fill="#f4f7ff" stroke="#59324a" stroke-width=".8">
+      <circle cx="30" cy="23" r="2.600"/><circle cx="24" cy="35" r="2.600"/><circle cx="36" cy="38" r="2.600"/><circle cx="29" cy="50" r="2.600"/>
+    </g>
+  </svg>`;
+
+  // la batte n'apparaît qu'après un court maintien : un clic normal ne la montre pas
+  function moxBatReady(cut) {
+    cut.batTimer = setTimeout(() => {
+      if (curCut !== cut) return;
+      const [x, y] = cut.at || cut.pts[0];
+      cut.bat = moxBat(x, y);
+    }, 180);
+  }
+
+  function moxBat(x0, y0) {
+    const rad = BAT_HIT * Math.PI / 180;
+    const el = document.createElement('div');
+    el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = 'position:fixed;left:0;top:0;width:60px;height:200px;pointer-events:none;z-index:2147483647';
+    el.innerHTML = `<div style="transform-origin:30px 190px">${BAT_SVG}</div>`;
+    const arm = el.firstChild;
+
+    const move = (x, y) => {
+      el.style.transform = `translate(${x - BAT_LEN * Math.sin(rad) - 30}px, ${y + BAT_LEN * Math.cos(rad) - 190}px)`;
+    };
+    move(x0, y0);
+    document.body.appendChild(el);
+
+    // la batte s'arme, puis tremble
+    const back = BAT_HIT + 80;
+    const load = arm.animate([
+      { transform: `rotate(${BAT_HIT + 30}deg)`, opacity: 0 },
+      { transform: `rotate(${back}deg)`, opacity: 1 }
+    ], { duration: 260, easing: 'ease-out', fill: 'both' });
+    const shake = arm.animate([
+      { transform: `rotate(${back}deg)` }, { transform: `rotate(${back + 2.5}deg)` }, { transform: `rotate(${back}deg)` }
+    ], { duration: 90, delay: 260, iterations: Infinity });
+
+    const leave = (frames, duration) => {
+      const from = getComputedStyle(arm).transform;
+      load.cancel();
+      shake.cancel();
+      arm.animate([{ transform: from, opacity: 1 }, ...frames], { duration, fill: 'both' });
+      setTimeout(() => el.remove(), duration + 30);
+    };
+
+    return {
+      move,
+      drop: () => leave([{ transform: `rotate(${back}deg)`, opacity: 0 }], 150),
+      hit: () => leave([
+        { transform: `rotate(${BAT_HIT}deg)`, opacity: 1, offset: BAT_MS / 450 },
+        { transform: `rotate(${BAT_HIT + 9}deg)`, opacity: 1, offset: .45 },
+        { transform: `rotate(${BAT_HIT + 14}deg)`, opacity: 0 }
+      ], 450)
+    };
+  }
+
+  function moxSmash(cut, x, y, held) {
+    if (!cut.bat) cut.bat = moxBat(x, y);      // geste plus rapide que l'apparition
+    cut.bat.move(x, y);
+    cut.bat.hit();
+    cut.end += BAT_MS;
+    cut.hit = moxCrack(x, y, Math.min(300, 110 + held / 8));
+    if (!cut.cv) curCutOpen(cut);
+    setTimeout(() => { if (curApplied === 'mox') curFx(x, y, 0, 18); }, BAT_MS);
+  }
+
+  // toile d'araignée : rayons brisés, éclats entre les rayons, trous des clous
+  function moxCrack(x, y, size) {
+    const rays = [];
+    const count = Math.round(rand(10, 14));
+    for (let i = 0; i < count; i++) {
+      let a = (i + rand(-.3, .3)) / count * Math.PI * 2;
+      const len = size * rand(.55, 1);
+      const line = [[x, y]];
+      for (let k = 1; k <= 6; k++) {
+        const [px, py] = line[k - 1];
+        a += rand(-.24, .24);
+        line.push([px + Math.cos(a) * len / 6, py + Math.sin(a) * len / 6]);
+      }
+      rays.push(line);
+    }
+
+    const lines = rays.slice();
+    rays.forEach((ray, i) => {
+      const next = rays[(i + 1) % count];
+      if (Math.random() < .85) lines.push([ray[1], next[1]]);
+      if (Math.random() < .6) lines.push([ray[3], next[3]]);
+      if (Math.random() < .5) {
+        const [px, py] = ray[4], a = Math.atan2(py - y, px - x) + pick([-1, 1]) * rand(.5, .9), d = size * rand(.12, .28);
+        lines.push([ray[4], [px + Math.cos(a) * d, py + Math.sin(a) * d]]);
+      }
+    });
+
+    const holes = [[0, 0], [-13, -8], [11, -12], [-6, 13], [15, 8]].map(([dx, dy]) => [x + dx + rand(-3, 3), y + dy + rand(-3, 3)]);
+    return { lines, holes };
+  }
+
+  // fissure du geste : zigzag, petites branches et rangée de trous ; figée point par point
+  function moxTrail(cut) {
+    const trail = cut.trail ||= { line: [cut.pts[0]], branches: [], holes: [], seen: 1, gap: 0, last: cut.pts[0] };
+    const fresh = cut.pts.slice(cut.pts.indexOf(trail.last) + 1);
+    for (const p of fresh) {
+      const [px, py] = trail.last;
+      const d = Math.hypot(p[0] - px, p[1] - py) || 1;
+      const nx = -(p[1] - py) / d, ny = (p[0] - px) / d;
+      trail.last = p;
+      trail.gap += d;
+      if (trail.gap < 14) continue;
+      const n = trail.seen++;
+      const side = n % 2 ? 1 : -1;
+      const off = side * rand(2, 7);
+      const q = [p[0] + nx * off, p[1] + ny * off];
+      trail.gap = 0;
+      trail.line.push(q);
+      if (n % 2) {
+        const b = rand(7, 21) * pick([-1, 1]);     // d'un côté ou de l'autre
+        const mid = [q[0] + nx * b + ny * 6, q[1] + ny * b - nx * 6];
+        trail.branches.push([q, mid, [mid[0] + nx * b, mid[1] + ny * b]]);
+      }
+      if (n % 3 === 0) trail.holes.push([p[0] - nx * off * 1.6, p[1] - ny * off * 1.6]);
+    }
+    return trail;
+  }
+
+  function moxCrackDraw(ctx, cut, left) {
+    const lines = [], holes = [];
+
+    if (cut.pts.length > 1) {
+      const trail = moxTrail(cut);
+      lines.push([...trail.line, trail.last], ...trail.branches);
+      holes.push(...trail.holes);
+    }
+
+    // l'impact s'ouvre depuis le centre, une fois la batte arrivée
+    const open = cut.hit ? Math.max(0, Math.min(1, (performance.now() - cut.end) / 110)) : 0;
+    if (open) {
+      const [cx, cy] = cut.hit.holes[0];
+      const grow = ([x, y]) => [cx + (x - cx) * open, cy + (y - cy) * open];
+      lines.push(...cut.hit.lines.map(line => line.map(grow)));
+      holes.push(...cut.hit.holes);
+    }
+
+    const alpha = Math.min(1, left * 1.7);
+    ctx.lineJoin = ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (const line of lines) line.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    for (const [width, color, a] of [[11, '#b45cff', .14], [6, '#ff5fb8', .3], [2.6, '#ff5fb8', 1], [1, '#fff0f8', 1]]) {
+      ctx.globalAlpha = a * alpha;
+      ctx.lineWidth = width;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#12060d';
+    ctx.strokeStyle = '#ff9fd3';
+    ctx.lineWidth = 1.4;
+    for (const [x, y] of holes) {
+      ctx.beginPath();
+      ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+
+  // clic : un cœur en tube néon grésille puis éclate
+  function moxHeart(x, y, size) {
+    const el = document.createElement('div');
+    el.setAttribute('aria-hidden', 'true');
+    el.style.cssText = `position:fixed;left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;pointer-events:none;z-index:2147483647`;
+    el.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" style="display:block;overflow:visible;filter:drop-shadow(0 0 4px #ff5fb8)">
+      <path d="M12 21C5 15 2 11.500 2 7.500 2 4.500 4.300 2.500 7 2.500c2 0 3.800 1 5 3 1.200-2 3-3 5-3 2.700 0 5 2 5 5 0 4-3 7.500-10 13.500Z" stroke="#ff5fb8" stroke-width="2.600"/>
+      <path d="M12 21C5 15 2 11.500 2 7.500 2 4.500 4.300 2.500 7 2.500c2 0 3.800 1 5 3 1.200-2 3-3 5-3 2.700 0 5 2 5 5 0 4-3 7.500-10 13.500Z" stroke="#fff0f8" stroke-width=".9"/>
+    </svg>`;
+    document.body.appendChild(el);
+    el.animate([
+      { transform: 'scale(.5)', opacity: 1 },
+      { transform: 'scale(1)', opacity: 1, offset: .25 },
+      { transform: 'scale(1)', opacity: .25, offset: .35 },
+      { transform: 'scale(1.03)', opacity: 1, offset: .45 },
+      { transform: 'scale(1.05)', opacity: .5, offset: .55 },
+      { transform: 'scale(1.08)', opacity: 1, offset: .65 },
+      { transform: 'scale(1.7)', opacity: 0 }
+    ], { duration: 420, fill: 'both' });
+    setTimeout(() => el.remove(), 450);
+  }
+
+  function curClick(e) {
+    if (e.button !== 0 || e.pointerType !== 'mouse' || !curFxOn()) return;
+    curCutStart(e);
+
+    const mox = curApplied === 'mox';
+    if (mox) moxHeart(e.clientX, e.clientY, linkNode ? 46 : 26);
+
+    if (!linkNode) {
+      curFx(e.clientX, e.clientY, mox ? 0 : 60, 3);
+      return;
+    }
+
+    linkStop();
+    linkShow(linkFrames[curApplied].flash);
+    linkTimer = setTimeout(linkLoop, 140);
+    curFx(e.clientX, e.clientY, mox ? 0 : 130, 8);
   }
 
   function curClear() {
     curApplied = '';
+    linkStop();
+    curCutEnd();
+    linkEl = linkNode = null;
     document.documentElement.style.removeProperty('cursor');
     document.querySelectorAll('[data-ryb-cur]').forEach(el => {
       el.style.removeProperty('cursor');
@@ -13499,6 +14132,12 @@
   }
 
   document.addEventListener('mouseover', curOver, { passive: true, capture: true });
+  document.addEventListener('mouseout', linkOut, { passive: true, capture: true });
+  document.addEventListener('pointerdown', curClick, { passive: true, capture: true });
+  for (const type of ['pointermove', 'dragover']) document.addEventListener(type, curCutMove, { passive: true, capture: true });
+  for (const type of ['pointerup', 'pointercancel', 'dragend']) document.addEventListener(type, curCutEnd, { passive: true, capture: true });
+  document.addEventListener('dragstart', () => { if (curCut) curCut.drag = true; }, { passive: true, capture: true });
+  window.addEventListener('blur', () => { if (!curCut?.drag) curCutEnd(); });
 
   function onRoute() {
     ensureFx();

@@ -11,7 +11,7 @@ Il propose six clans de Night City, chacun avec sa direction artistique. Il ajou
 ## Installation
 
 1. Installe l'extension **[Tampermonkey](https://www.tampermonkey.net/)** dans ton navigateur (Chrome, Firefox, Edge…).
-2. Dans Tampermonkey, va dans **Tableau de bord → Utilitaires → Importer depuis un fichier**, puis choisis `Intra_Cyberpunk_2077_V5_11_0_user.js`.
+2. Dans Tampermonkey, va dans **Tableau de bord → Utilitaires → Importer depuis un fichier**, puis choisis `Intra_Cyberpunk_2077_V5_12_0_user.js`.
    Tu peux aussi ouvrir **Créer un nouveau script** et coller tout le contenu du fichier.
 3. Si une ancienne version du script est installée, désactive-la ou supprime-la : chaque version porte son propre nom, et deux versions actives en même temps se gênent.
 4. Ouvre ou recharge l'intra.
@@ -212,7 +212,7 @@ Raccourcis dans le terminal :
 ## Autres éléments
 
 - **Fond animé** (grille, pluie de code) et **bordures animées**.
-- **Curseur cyberpunk** aux couleurs du clan : logo « Cyber » en curseur normal, main « PUNK » sur les liens (chez les Mox : crâne néon et visage de Judy), et réticules pour le reste (sablier, barre de texte, crayon dans les zones de saisie, flèches de redimensionnement…). Sources dans `images/cursors/`. La croix « indisponible » reste rouge.
+- **Curseur cyberpunk** aux couleurs du clan : logo « Cyber » en curseur normal, main « PUNK » sur les liens (Night City : flèche SAMURAI et masque oni ; Tyger Claws : katana, au tranchant allumé sur les liens ; Mox : crâne néon et visage de Judy), et réticules pour le reste (sablier, barre de texte, crayon dans les zones de saisie, flèches de redimensionnement…). Sources dans `images/cursors/`. La croix « indisponible » reste rouge. Chez les Tyger Claws, la lame s'allume de la garde à la pointe quand on passe sur un lien, sa pointe tremble tant qu'on y reste, et chaque clic donne un coup de sabre ; en maintenant le clic, une grande entaille suit la souris. Chez les Mox, Judy « glitche » sur les liens, chaque clic allume un cœur néon et, en maintenant le clic, une batte cloutée s'arme puis fissure l'écran au relâchement (en bougeant, la fissure suit la souris). Ces effets sont désactivés avec « Animations : Réduites ».
 - **Night City TV** sur le Home.
 - **Salutation et devise** du Home adaptées au clan.
 - **Station orbitale** (« Crystal Palace ») à la place de la sphère du Home.
